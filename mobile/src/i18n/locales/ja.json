@@ -572,7 +572,10 @@
       "pausedState": "一時停止中",
       "queuedState": "キュー待ち",
       "resume": "再開",
-      "resumeSending": "キュー内のメッセージの送信を再開"
+      "resumeSending": "キュー内のメッセージの送信を再開",
+      "showLess": "表示を減らす",
+      "moreCount_one": "他 {{count}} 件",
+      "moreCount_other": "他 {{count}} 件"
     },
     "offlineQueue": {
       "failed": "送信できませんでした — 「送信」をタップして再試行",
@@ -2494,7 +2497,8 @@
       "usage": "使用状況",
       "agents": "Agent",
       "bots": "Bots",
-      "chooseComputer": "{{desktop}}、別のデスクトップを選択"
+      "chooseComputer": "{{desktop}}、別のデスクトップを選択",
+      "chat": "チャット"
     },
     "usage": {
       "active": "使用中",
@@ -3602,7 +3606,10 @@
       "steerHint": "モデルを中断せずに送信します",
       "interrupt": "中断して送信",
       "interruptHint": "Agent の現在のターンを停止し、このメッセージを今すぐ送信します",
-      "sendNow": "今すぐ送信"
+      "sendNow": "今すぐ送信",
+      "send": "送信",
+      "sendHint": "このメッセージを送信",
+      "steer": "今すぐ送信"
     },
     "queuedMessageComposer": {
       "commandsNotAllowed": "キュー内のメッセージにコマンドは保存できません。",
@@ -4324,7 +4331,7 @@
       "heading": "文字起こしの場所",
       "automatic": "自動",
       "phone": "この端末",
-      "computer": "コンピューター",
+      "computer": "コンピュータ",
       "phoneReady": "この端末で使用可能",
       "phoneNeedsDownload": "言語のダウンロードが必要",
       "phoneDownloading": "ダウンロード中… {{progress}}%",
@@ -5569,7 +5576,8 @@
       "existingHint": "新しいコミットはこのブランチに追加されます。",
       "newHint": "新しいローカルブランチを作成",
       "newName": "新しいブランチ名",
-      "title": "このワークツリーのブランチ"
+      "title": "このワークツリーのブランチ",
+      "hostUpdateRequired": "ブランチを再利用するか、別のブランチを明示的に作成するには、ワークスペースのホストで Orca を更新してください。"
     },
     "activity": {
       "permission": "許可が必要"
@@ -6244,7 +6252,7 @@
       "agent": "Agent",
       "agentAndModel": "Agent とモデル",
       "chatDefault": "チャットのデフォルト",
-      "computer": "コンピューター",
+      "computer": "コンピュータ",
       "schedule": "スケジュール",
       "items": "アイテム",
       "access": "アクセス",
@@ -7255,7 +7263,12 @@
       "nudgeMany": "{{app}} に {{count}} 件のボットが見つかりました。",
       "more": "その他の操作",
       "makeNew": "代わりに新規ボットを作成",
-      "needsNewerOrca": "ボットをインポートするには新しいバージョンが必要です。"
+      "needsNewerOrca": "ボットをインポートするには新しいバージョンが必要です。",
+      "onHost": "{{host}} 上",
+      "selectFolder": "フォルダーを選択",
+      "chooseFolderTitle": "フォルダーを選択",
+      "loadingFolders": "フォルダーを読み込み中…",
+      "noFolders": "フォルダーがありません"
     },
     "saveFailed": "保存できませんでした",
     "sheet": {
@@ -7884,7 +7897,7 @@
         "expired": "Slack のサインインが完了しませんでした。",
         "expiredNext": "誰かが接続を承認する前に Slack のリンクの有効期限が切れました。",
         "code": "コード",
-        "computer": "コンピューター",
+        "computer": "コンピュータ",
         "workspace": "ワークスペース"
       },
       "reconnect": {
@@ -8403,5 +8416,29 @@
     "hostUnavailable": "そのコンピューターに接続できません",
     "cloneAccessFailed": "このリポジトリが見つからないか、非公開です。{{host}} で {{service}} にサインインしてから再試行してください。",
     "cloneFailedLine": "{{name}} をクローンできませんでした。"
+  },
+  "localChat": {
+    "newChat": "新規チャット",
+    "deleteTitle": "このチャットを削除しますか？",
+    "cancel": "キャンセル",
+    "delete": "削除",
+    "emptyTitle": "Macに何でも質問しましょう",
+    "emptyBody": "モデル：{{model}}。コンピュータは電源オフのままでも使えます。",
+    "placeholder": "メッセージ",
+    "stop": "停止",
+    "send": "送信",
+    "thinking": "考え中…",
+    "waiting": "Mac の応答を待っています…",
+    "failed": "モデルに接続できませんでした：{{reason}}",
+    "retry": "再試行",
+    "settingsTitle": "チャットの設定",
+    "tabEmptyTitle": "Mac とチャット",
+    "tabEmptyBody": "Mac 上のモデルと直接通信します。コンピュータは電源を切ったままで構いません。鉛筆アイコンをタップして始めましょう。",
+    "serverSection": "サーバ",
+    "serverFooter": "OpenAI に対応した形式のアドレスを入力します（例：Mac 上の LM Studio）。iPhone からアクセスできる必要があります（ご家庭の Wi-Fi または Tailscale）。",
+    "modelSection": "モデル",
+    "modelsFailed": "サーバに接続できませんでした：{{reason}}",
+    "modelFooter": "新しいチャットでこのモデルが使用されます。",
+    "emptyReply": "モデルから空の応答が返されました。"
   }
 }

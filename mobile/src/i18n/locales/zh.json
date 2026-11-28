@@ -572,7 +572,10 @@
       "pausedState": "已暂停",
       "queuedState": "已排队",
       "resume": "继续",
-      "resumeSending": "继续发送排队的消息"
+      "resumeSending": "继续发送排队的消息",
+      "showLess": "收起",
+      "moreCount_one": "另外 {{count}} 条",
+      "moreCount_other": "另外 {{count}} 条"
     },
     "offlineQueue": {
       "failed": "无法发送 — 点按“发送”重试",
@@ -2495,7 +2498,8 @@
       "usage": "使用情况",
       "agents": "智能体",
       "bots": "Bots",
-      "chooseComputer": "{{desktop}}，选择其他电脑"
+      "chooseComputer": "{{desktop}}，选择其他电脑",
+      "chat": "聊天"
     },
     "usage": {
       "active": "使用中",
@@ -3607,7 +3611,10 @@
       "steerHint": "提交且不中断模型",
       "interrupt": "中断并发送",
       "interruptHint": "停止智能体当前这一轮，并立即发送这条消息",
-      "sendNow": "立即发送"
+      "sendNow": "立即发送",
+      "send": "发送",
+      "sendHint": "发送此消息",
+      "steer": "立即发送"
     },
     "queuedMessageComposer": {
       "commandsNotAllowed": "排队消息中不能保存命令",
@@ -5577,7 +5584,8 @@
       "existingHint": "新提交将添加到此分支",
       "newHint": "创建新的本地分支",
       "newName": "新分支名称",
-      "title": "此工作树使用的分支"
+      "title": "此工作树使用的分支",
+      "hostUpdateRequired": "请更新工作区主机上的 Orca，以复用分支或明确选择创建独立分支"
     },
     "activity": {
       "permission": "需要授权"
@@ -7694,7 +7702,12 @@
       "chooseFolderRow": "选择文件夹…",
       "more": "更多操作",
       "makeNew": "改为新建 bot",
-      "needsNewerOrca": "导入机器人需要更新的版本。"
+      "needsNewerOrca": "导入机器人需要更新的版本。",
+      "onHost": "位于 {{host}}",
+      "selectFolder": "选择文件夹",
+      "chooseFolderTitle": "选择文件夹",
+      "loadingFolders": "正在加载文件夹…",
+      "noFolders": "没有文件夹"
     },
     "host": {
       "errors": {
@@ -8852,5 +8865,29 @@
     "hostUnavailable": "无法连接到那台电脑",
     "cloneAccessFailed": "找不到此仓库，或它是私有的。请在 {{host}} 上登录 {{service}} 后重试。",
     "cloneFailedLine": "无法克隆 {{name}}。"
+  },
+  "localChat": {
+    "newChat": "新建对话",
+    "deleteTitle": "要删除此对话吗？",
+    "cancel": "取消",
+    "delete": "删除",
+    "emptyTitle": "向你的 Mac 提出任何问题",
+    "emptyBody": "模型：{{model}}。电脑可以保持关机。",
+    "placeholder": "消息",
+    "stop": "停止",
+    "send": "发送",
+    "thinking": "正在思考…",
+    "waiting": "正在等待 Mac…",
+    "failed": "无法连接到模型：{{reason}}",
+    "retry": "重试",
+    "settingsTitle": "聊天设置",
+    "tabEmptyTitle": "与你的 Mac 聊天",
+    "tabEmptyBody": "直接与 Mac 上的模型对话。电脑可以保持关机。轻点笔形按钮即可开始。",
+    "serverSection": "服务器",
+    "serverFooter": "兼容 OpenAI 的地址，例如 Mac 上的 LM Studio。iPhone 必须能够连接到它（家庭 Wi-Fi 或 Tailscale）。",
+    "modelSection": "模型",
+    "modelsFailed": "无法连接到服务器：{{reason}}",
+    "modelFooter": "新对话使用此模型。",
+    "emptyReply": "模型返回了空回复。"
   }
 }
