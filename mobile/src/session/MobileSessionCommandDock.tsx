@@ -29,6 +29,7 @@ import { MobileDictationLiveContext } from '../dictation/mobile-dictation-live-c
 import { getResponsiveLayoutMetrics } from '../layout/responsive-layout-metrics'
 import { useTerminalInInstalledApp } from '../terminal/session/accessory-keys/terminal-in-installed-app'
 import { usePhoneDockExpansion } from '../terminal/session/accessory-keys/use-phone-dock-expansion'
+import { useMediaPicker } from '../platform/media-picking/media-picker'
 
 // Native iOS reports the lift as the keyboard starts its 250 ms move; Android and the page (even on an iPhone) report it once it has landed.
 const IOS_KEYBOARD_MOTION_MS = 250
@@ -82,6 +83,7 @@ export function MobileSessionCommandDock({
   useLayoutEffect(() => {
     onOverlapChange?.(overlap)
   }, [onOverlapChange, overlap])
+  const { canTakePhoto } = useMediaPicker()
   const {
     dictationMode,
     dictationEnabled,
@@ -143,6 +145,7 @@ export function MobileSessionCommandDock({
           buttonStyle={inputStyles.controlButton}
           disabledButtonStyle={inputStyles.disabled}
           onAttachImage={() => void attachImage('library')}
+          onTakePhoto={canTakePhoto ? () => void attachImage('camera') : undefined}
           onAttachFile={() => void attachImage('files')}
           onDismissKeyboard={controller.dismissSoftwareKeyboard}
         />
