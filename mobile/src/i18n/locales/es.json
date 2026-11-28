@@ -844,7 +844,8 @@
       "attachFailed": "No se pudo adjuntar",
       "disconnected": "No se pudo adjuntar (sin conexión)",
       "imageTooLarge": "Imagen demasiado grande para adjuntarla",
-      "permissionDenied": "Permiso de acceso a las fotos denegado"
+      "permissionDenied": "Permiso de acceso a las fotos denegado",
+      "cameraPermissionDenied": "Acceso a la cámara denegado"
     },
     "textAttachmentPreview": {
       "unreadableReply": "La respuesta del adjunto no se puede leer. Inténtalo de nuevo.",
@@ -3657,6 +3658,7 @@
       "goal": "Establecer un objetivo",
       "files": "Archivos",
       "photos": "Fotos",
+      "takePhoto": "Hacer foto",
       "skills": "Habilidades",
       "workspaceFile": "Archivo del espacio de trabajo"
     },
@@ -3933,7 +3935,8 @@
       "attachFailed": "No se pudo adjuntar",
       "disconnected": "No se pudo adjuntar (desconectado)",
       "imageTooLarge": "Imagen demasiado grande para adjuntarla",
-      "permissionDenied": "Acceso a las fotos denegado"
+      "permissionDenied": "Acceso a las fotos denegado",
+      "cameraPermissionDenied": "Acceso a la cámara denegado"
     },
     "useMarkdownActions": {
       "copyFailed": "No se pudo copiar",
@@ -4115,6 +4118,7 @@
       "sendKey": "Enviar {{label}}",
       "paste": "Pegar",
       "photo": "Foto",
+      "takePhoto": "Hacer foto",
       "file": "Archivo",
       "desktopWidth": "Ancho de escritorio",
       "phoneWidth": "Ancho de teléfono",

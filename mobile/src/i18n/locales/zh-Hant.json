@@ -817,7 +817,8 @@
       "attachFailed": "附加失敗",
       "disconnected": "附加失敗（連線已中斷）",
       "imageTooLarge": "圖片太大，無法附加",
-      "permissionDenied": "照片存取權限遭拒"
+      "permissionDenied": "照片存取權限遭拒",
+      "cameraPermissionDenied": "相機存取權限遭拒"
     },
     "textAttachmentPreview": {
       "unreadableReply": "無法讀取附件回應。請重試。",
@@ -3531,6 +3532,7 @@
       "goal": "設定目標",
       "files": "檔案",
       "photos": "照片",
+      "takePhoto": "拍照",
       "skills": "技能",
       "workspaceFile": "工作區檔案"
     },
@@ -3806,7 +3808,8 @@
       "attachFailed": "附加失敗",
       "disconnected": "加入附件失敗（已中斷連線）",
       "imageTooLarge": "圖片太大，無法附加",
-      "permissionDenied": "照片存取權限遭拒"
+      "permissionDenied": "照片存取權限遭拒",
+      "cameraPermissionDenied": "相機存取權限遭拒"
     },
     "useMarkdownActions": {
       "copyFailed": "無法複製",
@@ -3988,6 +3991,7 @@
       "sendKey": "傳送 {{label}}",
       "paste": "貼上",
       "photo": "照片",
+      "takePhoto": "拍照",
       "file": "檔案",
       "desktopWidth": "桌面寬度",
       "phoneWidth": "手機寬度",

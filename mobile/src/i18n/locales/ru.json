@@ -884,7 +884,8 @@
       "attachFailed": "Не удалось прикрепить",
       "disconnected": "Не удалось прикрепить (нет соединения)",
       "imageTooLarge": "Изображение слишком большое для прикрепления",
-      "permissionDenied": "Нет доступа к фото"
+      "permissionDenied": "Нет доступа к фото",
+      "cameraPermissionDenied": "Нет доступа к камере"
     },
     "textAttachmentPreview": {
       "unreadableReply": "Не удалось прочитать ответ для вложения. Повторите попытку.",
@@ -3771,6 +3772,7 @@
       "goal": "Задать цель",
       "files": "Файлы",
       "photos": "Фото",
+      "takePhoto": "Сделать фото",
       "skills": "Навыки",
       "workspaceFile": "Файл рабочего пространства"
     },
@@ -4048,7 +4050,8 @@
       "attachFailed": "Не удалось прикрепить изображение",
       "disconnected": "Не удалось прикрепить (нет подключения)",
       "imageTooLarge": "Изображение слишком большое для прикрепления",
-      "permissionDenied": "Нет доступа к фото"
+      "permissionDenied": "Нет доступа к фото",
+      "cameraPermissionDenied": "Нет доступа к камере"
     },
     "useMarkdownActions": {
       "copyFailed": "Не удалось скопировать",
@@ -4230,6 +4233,7 @@
       "sendKey": "Отправить {{label}}",
       "paste": "Вставить",
       "photo": "Фото",
+      "takePhoto": "Сделать фото",
       "file": "Файл",
       "desktopWidth": "Ширина компьютера",
       "phoneWidth": "Ширина телефона",
