@@ -95,7 +95,7 @@ function Bar({ hosts, updates }: Scenario): React.JSX.Element | null {
   }
   // A status bar row at the narrowest window: a quiet stand-in for the usage meters on the left.
   return (
-    <div className="flex h-[22rem] flex-col justify-end bg-background">
+    <div className="flex h-[30rem] flex-col justify-end bg-background">
       <div className="relative flex h-6 min-h-[24px] items-center gap-4 overflow-clip border-t border-border bg-[var(--bg-titlebar,var(--card))] px-3 text-xs whitespace-nowrap">
         <div className="flex min-w-0 flex-1 items-center gap-3 text-muted-foreground">
           <span>Used</span>
