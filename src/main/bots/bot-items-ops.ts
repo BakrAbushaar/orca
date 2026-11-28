@@ -22,6 +22,7 @@ export const BOT_ITEMS_OPS = [
   'comment',
   'close',
   'link',
+  'withdrawAsk',
   'linkStartedWorker',
   'usageLimitWait',
   'usageLimitWaitUids',

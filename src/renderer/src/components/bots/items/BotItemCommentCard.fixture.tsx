@@ -282,6 +282,18 @@ export const skipped = defineFixture({
   )
 })
 
+// The bot took its question back: its lines read muted, marked Withdrawn, no quick replies.
+function Withdrawn(): React.JSX.Element {
+  return (
+    <Feed>
+      <Card event={ask('q1', MERGE)} waiting={false} ended="withdrawn" />
+    </Feed>
+  )
+}
+
+export const withdrawn = defineFixture({ width: 340, render: () => <Withdrawn /> })
+export const withdrawnWide = defineFixture({ width: 560, render: () => <Withdrawn /> })
+
 // The recommended reply among its siblings: the same pill, filled, a star before the label.
 const ROTATED: BotItemAsk = {
   context: 'The deploy token showed up in the run transcript.',
