@@ -7,6 +7,7 @@ import { TerminalMoreKeysSheet } from './TerminalMoreKeysSheet'
 import { MobileSessionAccessoryKeys } from './MobileSessionAccessoryKeys'
 import type { MobileSessionController } from '../../../session/use-mobile-session-controller'
 import { PHONE_DOCK_SHORTCUTS, sendPhoneDockShortcut } from './phone-dock-shortcuts'
+import { useMediaPicker } from '../../../platform/media-picking/media-picker'
 
 const ARROW_IDS = ['arrowUp', 'arrowDown', 'arrowLeft', 'arrowRight']
 // Built-in keys the Duo's side rail already shows; the ⋯ sheet offers the rest.
@@ -55,6 +56,7 @@ export function MobileTerminalMoreKeysSheet({
     dockKeys: keys,
     handlePaste
   } = controller
+  const { canTakePhoto } = useMediaPicker()
   const runsAgent =
     activeSessionTab?.type === 'terminal' && isMobileTerminalTabRunningAgent(activeSessionTab)
   const fromPhoneBar = phoneBar && !besideRail
@@ -84,6 +86,7 @@ export function MobileTerminalMoreKeysSheet({
       customKeys={customKeys}
       onPaste={() => void handlePaste()}
       onAttachImage={() => void attachImage('library')}
+      onTakePhoto={canTakePhoto ? () => void attachImage('camera') : undefined}
       onAttachFile={() => void attachImage('files')}
       onToggleDisplay={() => {
         if (activeHandle) {
