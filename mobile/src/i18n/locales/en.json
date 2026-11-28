@@ -877,7 +877,8 @@
       "usage": "Usage",
       "agents": "Agents",
       "bots": "Bots",
-      "chooseComputer": "{{desktop}}, choose another computer"
+      "chooseComputer": "{{desktop}}, choose another computer",
+      "chat": "Chat"
     },
     "usage": {
       "refresh": "Refresh usage",
@@ -2233,7 +2234,8 @@
       "existingHint": "New commits go on this branch.",
       "newHint": "Create a new local branch",
       "newName": "New branch name",
-      "automaticName": "Automatic name"
+      "automaticName": "Automatic name",
+      "hostUpdateRequired": "Update Orca on the workspace host to reuse a branch or explicitly create a separate branch."
     },
     "activity": {
       "permission": "Needs permission"
@@ -2555,7 +2557,10 @@
       "steerHint": "Submit without interrupting the model",
       "moreActions": "More actions",
       "you": "You",
-      "sendNow": "Send now"
+      "sendNow": "Send now",
+      "sendHint": "Send this message",
+      "steer": "Steer",
+      "send": "Send"
     },
     "queuedMessageComposer": {
       "commandsNotAllowed": "Commands can't be saved in a queued message.",
@@ -3570,7 +3575,10 @@
       "queuedCount_other": "{{count}} queued messages",
       "foldNeedsAttention": "{{more}}, a message needs attention",
       "foldedNextFrom": "{{summary}}, next from {{sender}}: {{message}}",
-      "foldedNext": "{{summary}}, next: {{message}}"
+      "foldedNext": "{{summary}}, next: {{message}}",
+      "showLess": "Show less",
+      "moreCount_one": "{{count}} more",
+      "moreCount_other": "{{count}} more"
     },
     "offlineQueue": {
       "failed": "Couldn't send — tap Send to retry",
@@ -7359,7 +7367,12 @@
       "nudgeMany": "We found {{count}} bots in {{app}}.",
       "more": "More actions",
       "makeNew": "Make a new bot instead",
-      "needsNewerOrca": "Importing bots needs a newer version."
+      "needsNewerOrca": "Importing bots needs a newer version.",
+      "chooseFolderTitle": "Choose a folder",
+      "onHost": "On {{host}}",
+      "loadingFolders": "Loading folders…",
+      "selectFolder": "Select folder",
+      "noFolders": "No folders"
     },
     "host": {
       "errors": {
@@ -8903,5 +8916,29 @@
     "hostUnavailable": "That computer isn’t reachable",
     "cloneAccessFailed": "Couldn’t find this repository, or it’s private. Sign in to {{service}} on {{host}} and retry.",
     "cloneFailedLine": "Couldn’t clone {{name}}."
+  },
+  "localChat": {
+    "newChat": "New chat",
+    "deleteTitle": "Delete this chat?",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "emptyTitle": "Ask your Mac anything",
+    "emptyBody": "Model: {{model}}. Your computer can stay off.",
+    "placeholder": "Message",
+    "stop": "Stop",
+    "send": "Send",
+    "thinking": "Thinking…",
+    "waiting": "Waiting for the Mac…",
+    "failed": "Couldn't reach the model: {{reason}}",
+    "retry": "Retry",
+    "settingsTitle": "Chat settings",
+    "tabEmptyTitle": "Chat with your Mac",
+    "tabEmptyBody": "Talks straight to the model on your Mac. Your computer can stay off. Tap the pen to start.",
+    "serverSection": "Server",
+    "serverFooter": "An OpenAI-compatible address, such as LM Studio on your Mac. The phone must be able to reach it (home Wi-Fi or Tailscale).",
+    "modelSection": "Model",
+    "modelsFailed": "Couldn't reach the server: {{reason}}",
+    "modelFooter": "New chats use this model.",
+    "emptyReply": "The model sent an empty reply."
   }
 }

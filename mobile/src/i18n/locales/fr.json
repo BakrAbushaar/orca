@@ -581,7 +581,11 @@
       "resume": "Reprendre",
       "resumeSending": "Reprendre l'envoi des messages en file d'attente",
       "foldedNextFrom": "{{summary}}, suivant de {{sender}} : {{message}}",
-      "foldedNext": "{{summary}}, suivant : {{message}}"
+      "foldedNext": "{{summary}}, suivant : {{message}}",
+      "showLess": "Afficher moins",
+      "moreCount_one": "{{count}} de plus",
+      "moreCount_other": "{{count}} de plus",
+      "moreCount_many": "{{count}} de plus"
     },
     "offlineQueue": {
       "failed": "Échec de l'envoi — touchez Envoyer pour réessayer",
@@ -2556,7 +2560,8 @@
       "usage": "Utilisation",
       "agents": "Agents",
       "bots": "Bots",
-      "chooseComputer": "{{desktop}}, choisir un autre ordinateur"
+      "chooseComputer": "{{desktop}}, choisir un autre ordinateur",
+      "chat": "Discussion"
     },
     "usage": {
       "active": "Actif",
@@ -3723,7 +3728,10 @@
       "you": "Vous",
       "sendAgainHint": "Renvoyer ce message",
       "steerHint": "Envoyer sans interrompre le modèle",
-      "sendNow": "Envoyer maintenant"
+      "sendNow": "Envoyer maintenant",
+      "send": "Envoyer",
+      "sendHint": "Envoyer ce message",
+      "steer": "Envoyer maintenant"
     },
     "queuedMessageComposer": {
       "commandsNotAllowed": "Les commandes ne peuvent pas être enregistrées dans un message en attente.",
@@ -5743,7 +5751,8 @@
       "existingHint": "Les nouveaux commits sont ajoutés à cette branche.",
       "newHint": "Créer une nouvelle branche locale",
       "newName": "Nom de la nouvelle branche",
-      "title": "Branche pour cet arbre de travail"
+      "title": "Branche pour cet arbre de travail",
+      "hostUpdateRequired": "Mettez à jour Orca sur l'hôte de l'espace de travail pour réutiliser une branche ou créer explicitement une branche distincte."
     },
     "activity": {
       "permission": "Autorisation requise"
@@ -7445,7 +7454,12 @@
       "more": "Plus d’actions",
       "makeNew": "Créer plutôt un nouveau bot",
       "folderItems_many": "{{count}} éléments",
-      "needsNewerOrca": "L’import de bots nécessite une version plus récente."
+      "needsNewerOrca": "L’import de bots nécessite une version plus récente.",
+      "onHost": "Sur {{host}}",
+      "selectFolder": "Sélectionner un dossier",
+      "chooseFolderTitle": "Choisir un dossier",
+      "loadingFolders": "Chargement des dossiers…",
+      "noFolders": "Aucun dossier"
     },
     "saveFailed": "Impossible d’enregistrer",
     "sheet": {
@@ -8602,5 +8616,29 @@
     "hostUnavailable": "Cet ordinateur est injoignable",
     "cloneAccessFailed": "Dépôt introuvable ou privé. Connectez-vous à {{service}} sur {{host}} puis réessayez.",
     "cloneFailedLine": "Impossible de cloner {{name}}."
+  },
+  "localChat": {
+    "newChat": "Nouvelle discussion",
+    "deleteTitle": "Supprimer cette discussion ?",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "emptyTitle": "Posez toutes vos questions à votre Mac",
+    "emptyBody": "Modèle : {{model}}. Votre ordinateur peut rester éteint.",
+    "placeholder": "Message",
+    "stop": "Interrompre",
+    "send": "Envoyer",
+    "thinking": "Réflexion en cours…",
+    "waiting": "En attente du Mac…",
+    "failed": "Impossible de contacter le modèle : {{reason}}",
+    "retry": "Réessayer",
+    "settingsTitle": "Réglages de la discussion",
+    "tabEmptyTitle": "Discutez avec votre Mac",
+    "tabEmptyBody": "Dialogue directement avec le modèle sur votre Mac. Votre ordinateur peut rester éteint. Touchez le stylo pour commencer.",
+    "serverSection": "Serveur",
+    "serverFooter": "Une adresse compatible OpenAI, comme LM Studio sur votre Mac. L'iPhone doit pouvoir y accéder (Wi-Fi à domicile ou Tailscale).",
+    "modelSection": "Modèle",
+    "modelsFailed": "Impossible de contacter le serveur : {{reason}}",
+    "modelFooter": "Les nouvelles discussions utilisent ce modèle.",
+    "emptyReply": "Le modèle a envoyé une réponse vide."
   }
 }

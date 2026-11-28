@@ -573,7 +573,10 @@
       "resume": "Fortsetzen",
       "resumeSending": "Senden der Nachrichten in der Warteschlange fortsetzen",
       "foldedNextFrom": "{{summary}}, als Nächstes von {{sender}}: {{message}}",
-      "foldedNext": "{{summary}}, als Nächstes: {{message}}"
+      "foldedNext": "{{summary}}, als Nächstes: {{message}}",
+      "showLess": "Weniger anzeigen",
+      "moreCount_one": "{{count}} weitere",
+      "moreCount_other": "{{count}} weitere"
     },
     "offlineQueue": {
       "failed": "Nicht gesendet – zum erneuten Versuch auf Senden tippen",
@@ -2493,7 +2496,8 @@
       "usage": "Nutzung",
       "agents": "Agenten",
       "bots": "Bots",
-      "chooseComputer": "{{desktop}}, anderen Desktop auswählen"
+      "chooseComputer": "{{desktop}}, anderen Desktop auswählen",
+      "chat": "Chat"
     },
     "usage": {
       "active": "Aktiv",
@@ -3608,7 +3612,10 @@
       "you": "Du",
       "sendAgainHint": "Diese Nachricht erneut senden",
       "steerHint": "Ohne Unterbrechung des Modells übermitteln",
-      "sendNow": "Jetzt senden"
+      "sendNow": "Jetzt senden",
+      "send": "Senden",
+      "sendHint": "Diese Nachricht senden",
+      "steer": "Steuern"
     },
     "queuedMessageComposer": {
       "commandsNotAllowed": "Befehle können nicht in einer Nachricht in der Warteschlange gespeichert werden.",
@@ -5590,7 +5597,8 @@
       "existingHint": "Neue Commits werden diesem Branch hinzugefügt.",
       "newHint": "Einen neuen lokalen Branch erstellen",
       "newName": "Name des neuen Branches",
-      "title": "Branch für diesen Worktree"
+      "title": "Branch für diesen Worktree",
+      "hostUpdateRequired": "Orca auf dem Host des Arbeitsbereichs aktualisieren, um einen Branch wiederzuverwenden oder explizit einen separaten Branch zu erstellen."
     },
     "activity": {
       "permission": "Genehmigung erforderlich"
@@ -7270,7 +7278,12 @@
       "nudgeMany": "Wir haben {{count}} Bots in {{app}} gefunden.",
       "more": "Weitere Aktionen",
       "makeNew": "Stattdessen neuen Bot erstellen",
-      "needsNewerOrca": "Das Importieren von Bots erfordert eine neuere Version."
+      "needsNewerOrca": "Das Importieren von Bots erfordert eine neuere Version.",
+      "onHost": "Auf {{host}}",
+      "selectFolder": "Ordner auswählen",
+      "chooseFolderTitle": "Ordner auswählen",
+      "loadingFolders": "Ordner werden geladen…",
+      "noFolders": "Keine Ordner"
     },
     "saveFailed": "Speichern fehlgeschlagen",
     "sheet": {
@@ -8420,5 +8433,29 @@
     "hostUnavailable": "Dieser Computer ist nicht erreichbar",
     "cloneAccessFailed": "Repository nicht gefunden oder privat. Melde dich auf {{host}} bei {{service}} an und versuche es erneut.",
     "cloneFailedLine": "{{name}} konnte nicht geklont werden."
+  },
+  "localChat": {
+    "newChat": "Neuer Chat",
+    "deleteTitle": "Diesen Chat löschen?",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "emptyTitle": "Fragen Sie Ihren Mac alles",
+    "emptyBody": "Modell: {{model}}. Ihr Computer kann ausgeschaltet bleiben.",
+    "placeholder": "Nachricht",
+    "stop": "Stopp",
+    "send": "Senden",
+    "thinking": "Denkt nach…",
+    "waiting": "Warten auf den Mac…",
+    "failed": "Das Modell ist nicht erreichbar: {{reason}}",
+    "retry": "Erneut versuchen",
+    "settingsTitle": "Chat-Einstellungen",
+    "tabEmptyTitle": "Mit Ihrem Mac chatten",
+    "tabEmptyBody": "Spricht direkt mit dem Modell auf Ihrem Mac. Ihr Computer kann ausgeschaltet bleiben. Tippen Sie auf den Stift, um zu beginnen.",
+    "serverSection": "Server",
+    "serverFooter": "Eine OpenAI-kompatible Adresse, z. B. LM Studio auf Ihrem Mac. Das iPhone muss sie erreichen können (Wi-Fi zu Hause oder Tailscale).",
+    "modelSection": "Modell",
+    "modelsFailed": "Der Server ist nicht erreichbar: {{reason}}",
+    "modelFooter": "Neue Chats verwenden dieses Modell.",
+    "emptyReply": "Das Modell hat eine leere Antwort gesendet."
   }
 }

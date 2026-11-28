@@ -583,7 +583,12 @@
       "resume": "Продолжить",
       "resumeSending": "Возобновить отправку сообщений из очереди",
       "foldedNextFrom": "{{summary}}, следующее от {{sender}}: {{message}}",
-      "foldedNext": "{{summary}}, следующее: {{message}}"
+      "foldedNext": "{{summary}}, следующее: {{message}}",
+      "showLess": "Показать меньше",
+      "moreCount_one": "Ещё {{count}}",
+      "moreCount_other": "Ещё {{count}}",
+      "moreCount_few": "Ещё {{count}}",
+      "moreCount_many": "Ещё {{count}}"
     },
     "offlineQueue": {
       "failed": "Не отправлено — нажмите «Отправить», чтобы повторить",
@@ -2613,7 +2618,8 @@
       "usage": "Использование",
       "agents": "Агенты",
       "bots": "Боты",
-      "chooseComputer": "{{desktop}}, выбрать другой компьютер"
+      "chooseComputer": "{{desktop}}, выбрать другой компьютер",
+      "chat": "Чат"
     },
     "usage": {
       "active": "Активна",
@@ -3838,7 +3844,10 @@
       "you": "Вы",
       "sendAgainHint": "Отправить это сообщение ещё раз",
       "steerHint": "Отправить сообщение, не прерывая работу модели",
-      "sendNow": "Отправить сейчас"
+      "sendNow": "Отправить сейчас",
+      "send": "Отправить",
+      "sendHint": "Отправить это сообщение",
+      "steer": "Сейчас"
     },
     "queuedMessageComposer": {
       "commandsNotAllowed": "Команды нельзя сохранять в сообщении в очереди.",
@@ -5896,7 +5905,8 @@
       "existingHint": "Новые коммиты добавляются в эту ветку.",
       "newHint": "Создать новую локальную ветку",
       "newName": "Имя новой ветки",
-      "title": "Ветка для этого рабочего дерева"
+      "title": "Ветка для этого рабочего дерева",
+      "hostUpdateRequired": "Обновите Orca на сервере рабочего пространства, чтобы повторно использовать ветку или явно выбрать создание отдельной ветки."
     },
     "activity": {
       "permission": "Требуется разрешение"
@@ -7818,7 +7828,12 @@
       "update": "Обновить {{bot}}",
       "updateDraft": "Перенеси сюда всё новое из {{name}} ({{app}}).",
       "makeNew": "Создать вместо этого нового бота",
-      "needsNewerOrca": "Для импорта ботов нужна более новая версия."
+      "needsNewerOrca": "Для импорта ботов нужна более новая версия.",
+      "onHost": "На {{host}}",
+      "selectFolder": "Выбрать папку",
+      "chooseFolderTitle": "Выбрать папку",
+      "loadingFolders": "Загрузка папок…",
+      "noFolders": "Нет папок"
     },
     "saveFailed": "Не удалось сохранить",
     "chats": {
@@ -9193,5 +9208,29 @@
     "hostUnavailable": "Этот компьютер недоступен",
     "cloneAccessFailed": "Репозиторий не найден или он закрытый. Войдите в {{service}} на {{host}} и повторите попытку.",
     "cloneFailedLine": "Не удалось клонировать {{name}}."
+  },
+  "localChat": {
+    "newChat": "Новый чат",
+    "deleteTitle": "Удалить этот чат?",
+    "cancel": "Отмена",
+    "delete": "Удалить",
+    "emptyTitle": "Спросите у Mac что угодно",
+    "emptyBody": "Модель: {{model}}. Компьютер можно выключить.",
+    "placeholder": "Сообщение",
+    "stop": "Остановить",
+    "send": "Отправить",
+    "thinking": "Думаю…",
+    "waiting": "Ожидание Mac…",
+    "failed": "Не удалось связаться с моделью: {{reason}}",
+    "retry": "Повторить",
+    "settingsTitle": "Настройки чата",
+    "tabEmptyTitle": "Общайтесь с Mac",
+    "tabEmptyBody": "Связывается напрямую с моделью на вашем Mac. Компьютер можно выключить. Нажмите значок карандаша, чтобы начать.",
+    "serverSection": "Сервер",
+    "serverFooter": "Адрес, совместимый с OpenAI, например LM Studio на вашем Mac. Телефон должен иметь к нему доступ (домашний Wi-Fi или Tailscale).",
+    "modelSection": "Модель",
+    "modelsFailed": "Не удалось связаться с сервером: {{reason}}",
+    "modelFooter": "Новые чаты используют эту модель.",
+    "emptyReply": "Модель прислала пустой ответ."
   }
 }

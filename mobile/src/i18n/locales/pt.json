@@ -581,7 +581,11 @@
       "resume": "Retomar",
       "resumeSending": "Retomar o envio das mensagens na fila",
       "foldedNextFrom": "{{summary}}, próxima de {{sender}}: {{message}}",
-      "foldedNext": "{{summary}}, próxima: {{message}}"
+      "foldedNext": "{{summary}}, próxima: {{message}}",
+      "showLess": "Mostrar menos",
+      "moreCount_one": "Mais {{count}}",
+      "moreCount_other": "Mais {{count}}",
+      "moreCount_many": "Mais {{count}}"
     },
     "offlineQueue": {
       "failed": "Não foi possível enviar — toque em Enviar para tentar de novo",
@@ -2550,7 +2554,8 @@
       "usage": "Uso",
       "agents": "Agentes",
       "bots": "Bots",
-      "chooseComputer": "{{desktop}}, escolher outro desktop"
+      "chooseComputer": "{{desktop}}, escolher outro desktop",
+      "chat": "Conversa"
     },
     "usage": {
       "active": "Ativa",
@@ -3723,7 +3728,10 @@
       "you": "Você",
       "sendAgainHint": "Enviar esta mensagem novamente",
       "steerHint": "Enviar sem interromper o modelo",
-      "sendNow": "Enviar agora"
+      "sendNow": "Enviar agora",
+      "send": "Enviar",
+      "sendHint": "Enviar esta mensagem",
+      "steer": "Orientar"
     },
     "queuedMessageComposer": {
       "commandsNotAllowed": "Comandos não podem ser salvos em uma mensagem na fila.",
@@ -5743,7 +5751,8 @@
       "existingHint": "Novos commits são adicionados a esta branch.",
       "newHint": "Criar uma nova branch local",
       "newName": "Nome da nova branch",
-      "title": "Branch para esta árvore de trabalho"
+      "title": "Branch para esta árvore de trabalho",
+      "hostUpdateRequired": "Atualize o Orca no host do espaço de trabalho para reutilizar uma branch ou criar explicitamente uma branch separada."
     },
     "activity": {
       "permission": "Precisa de permissão"
@@ -7445,7 +7454,12 @@
       "more": "Mais ações",
       "makeNew": "Criar um novo bot em vez disso",
       "folderItems_many": "{{count}} itens",
-      "needsNewerOrca": "Importar bots requer uma versão mais recente."
+      "needsNewerOrca": "Importar bots requer uma versão mais recente.",
+      "onHost": "Em {{host}}",
+      "selectFolder": "Selecionar pasta",
+      "chooseFolderTitle": "Escolher uma pasta",
+      "loadingFolders": "Carregando pastas…",
+      "noFolders": "Nenhuma pasta"
     },
     "saveFailed": "Não foi possível salvar",
     "sheet": {
@@ -8602,5 +8616,29 @@
     "hostUnavailable": "Esse computador não está acessível",
     "cloneAccessFailed": "Não foi possível encontrar este repositório, ou ele é privado. Entre no {{service}} em {{host}} e tente novamente.",
     "cloneFailedLine": "Não foi possível clonar {{name}}."
+  },
+  "localChat": {
+    "newChat": "Nova conversa",
+    "deleteTitle": "Apagar esta conversa?",
+    "cancel": "Cancelar",
+    "delete": "Apagar",
+    "emptyTitle": "Pergunte qualquer coisa ao seu Mac",
+    "emptyBody": "Modelo: {{model}}. Seu computador pode ficar desligado.",
+    "placeholder": "Mensagem",
+    "stop": "Parar",
+    "send": "Enviar",
+    "thinking": "Pensando…",
+    "waiting": "Aguardando o Mac…",
+    "failed": "Não foi possível acessar o modelo: {{reason}}",
+    "retry": "Tentar Novamente",
+    "settingsTitle": "Ajustes da conversa",
+    "tabEmptyTitle": "Converse com seu Mac",
+    "tabEmptyBody": "Fala diretamente com o modelo no seu Mac. Seu computador pode ficar desligado. Toque no ícone do lápis para começar.",
+    "serverSection": "Servidor",
+    "serverFooter": "Um endereço compatível com o OpenAI, como o LM Studio no seu Mac. O iPhone precisa conseguir acessá-lo (Wi-Fi de casa ou Tailscale).",
+    "modelSection": "Modelo",
+    "modelsFailed": "Não foi possível acessar o servidor: {{reason}}",
+    "modelFooter": "As novas conversas usam este modelo.",
+    "emptyReply": "O modelo enviou uma resposta vazia."
   }
 }

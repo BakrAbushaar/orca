@@ -44,6 +44,7 @@ import { MobileHomeFab } from './tabs/MobileHomeFab'
 import { MobileHomeFeedTab } from './tabs/MobileHomeFeedTab'
 import { MobileHomeTabBar } from './tabs/MobileHomeTabBar'
 import { MobileHomeUsageTab } from './tabs/MobileHomeUsageTab'
+import { MobileHomeChatTab } from '../local-chat/MobileHomeChatTab'
 
 // The floating button's height plus its gap above the tab bar.
 const FAB_CLEARANCE = 56 + spacing.lg
@@ -242,6 +243,8 @@ export function MobileHomeScreen() {
                     onOpenTasks={openTasks}
                     onOpenSettings={openSettings}
                   />
+                ) : id === 'chat' ? (
+                  <MobileHomeChatTab bottomInset={contentBottom} />
                 ) : id === 'bots' ? (
                   <MobileHomeBotsTab
                     data={data}
