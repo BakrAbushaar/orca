@@ -86,19 +86,22 @@ it.each([
   ['caller', false, false],
   ['clients', false, true],
   ['all', true, true]
-] as const)('navigation %s asks the host window: %s, clients: %s', async (navigation, host, clients) => {
-  const { runtime, activateWorktree } = runtimeWith(true, true)
-  const notifyClients = withoutHostNavigation(runtime)
-  const result = await runtime.activateManagedWorktree(`id:${WORKTREE_ID}`, { navigation })
-  if (host) {
-    expect(result.hostWindow).toBe('requested')
-    expect(activateWorktree).toHaveBeenCalledTimes(1)
-  } else {
-    expect(result).not.toHaveProperty('hostWindow')
-    expect(activateWorktree).not.toHaveBeenCalled()
+] as const)(
+  'navigation %s asks the host window: %s, clients: %s',
+  async (navigation, host, clients) => {
+    const { runtime, activateWorktree } = runtimeWith(true, true)
+    const notifyClients = withoutHostNavigation(runtime)
+    const result = await runtime.activateManagedWorktree(`id:${WORKTREE_ID}`, { navigation })
+    if (host) {
+      expect(result.hostWindow).toBe('requested')
+      expect(activateWorktree).toHaveBeenCalledTimes(1)
+    } else {
+      expect(result).not.toHaveProperty('hostWindow')
+      expect(activateWorktree).not.toHaveBeenCalled()
+    }
+    expect(notifyClients).toHaveBeenCalledTimes(clients ? 1 : 0)
   }
-  expect(notifyClients).toHaveBeenCalledTimes(clients ? 1 : 0)
-})
+)
 
 it('never asks the host window for a paired caller that names no navigation', async () => {
   const { runtime, activateWorktree } = runtimeWith(true, true)

@@ -36,6 +36,6 @@ it('reports a focus as requested, never as done, and a refused one without guess
   const focus = { handle: 'term_scan', tabId: 'tab', worktreeId: 'repo::/scan', navigated: true }
   expect(formatTerminalFocus({ focus })).toBe('Requested focus for terminal term_scan (tab tab).')
   expect(formatTerminalFocus({ focus: { ...focus, navigated: false } })).toBe(
-    'No Orca window took the focus request for terminal term_scan (tab tab): none was open, it refused the request, or a newer request replaced it.'
+    'Focus request for terminal term_scan (tab tab) did not go through: no Orca window was open, the request could not be submitted, or a newer request replaced it.'
   )
 })
