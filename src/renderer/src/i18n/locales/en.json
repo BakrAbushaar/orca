@@ -31537,5 +31537,27 @@
       "badJson": "Check the pasted JSON: it doesn’t parse.",
       "none": "Orca found no server it can add. SSE servers, servers with their own OAuth client or tool filters, and values read from the environment (${VAR}) aren’t supported."
     }
+  },
+  "statusBar": {
+    "attention": {
+      "agents": "Agents",
+      "updates": "Updates",
+      "thisComputer": "This computer",
+      "resume": "Resume",
+      "resumeAll": "Resume all",
+      "retry": "Retry",
+      "open": "Open",
+      "orca": "Orca",
+      "servers": "Servers",
+      "skills": "Skills",
+      "agentClis": "Agent CLIs",
+      "resumingProgress": "Resuming {{done}}/{{total}}",
+      "updatesCount_one": "{{count}} update",
+      "updatesCount_other": "{{count}} updates",
+      "ariaWithMore": "{{headline}}, more waiting",
+      "toCheck": "{{count}} to check",
+      "failed": "{{count}} failed",
+      "resumed": "{{count}} resumed"
+    }
   }
 }

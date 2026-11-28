@@ -1,0 +1,141 @@
+import { useMemo, useState, useSyncExternalStore } from 'react'
+import { useTranslate } from '@/i18n/use-translate'
+import { useAppStore } from '@/store/index'
+import { useAgentCliUpdateGroups } from '@/components/agent-cli-update/use-agent-cli-update-groups'
+import {
+  localNativeChatRestartStore,
+  useLocalRestartOffersEnabled,
+  useNativeChatRestartOffer,
+  useNativeChatRestartRun
+} from '../../native-chat-recovery/offers/native-chat-resume-on-restart-store'
+import type { NativeChatRestartStore } from '../../native-chat-recovery/offers/native-chat-restart-runtime-store'
+import type { NativeChatRestartOffer } from '../../native-chat-recovery/offers/native-chat-restart-host-offer'
+import { useNativeChatRestartRuntimes } from '../../native-chat-recovery/offers/native-chat-restart-runtimes'
+import type { ResumeRun } from '../../native-chat-recovery/runs/native-chat-resume-run'
+import { useLatestSkillUpdateRun } from '../../skills/freshness/skill-update-run-store'
+import type { AgentCliUpdateGroup } from '../updates/AgentCliUpdateList'
+import { resumeHostHasItems, summarizeResumeHost, type ResumeHostSummary } from './attention-summary'
+import {
+  agentCliUpdatesNotice,
+  appUpdateNotice,
+  serverUpdatesNotice,
+  skillUpdateNotice,
+  type AttentionUpdateNotice
+} from './attention-update-notices'
+
+export type AttentionHost = Readonly<{
+  key: string
+  /** Null for this computer. */
+  name: string | null
+  /** The pill only resumes, retries and reopens the host's resume list. */
+  store: Pick<NativeChatRestartStore, 'continueNativeChatRestartOffer' | 'reopenNativeChatRestartOffer'>
+  summary: ResumeHostSummary
+}>
+
+export type StatusBarAttention = Readonly<{
+  hosts: readonly AttentionHost[]
+  notices: readonly AttentionUpdateNotice[]
+  cliGroups: readonly AgentCliUpdateGroup[]
+}>
+
+type StoreSnapshot = Readonly<{ offer: NativeChatRestartOffer; run: ResumeRun | null }>
+
+// Keyed by the runtime list, so every paired computer is read through one subscription.
+const snapshotCache = new WeakMap<readonly NativeChatRestartStore[], readonly StoreSnapshot[]>()
+
+/** The same list object while its stores are the same, so subscriptions survive re-renders. */
+function useStableStores(stores: readonly NativeChatRestartStore[]): readonly NativeChatRestartStore[] {
+  const [stable, setStable] = useState(stores)
+  const same = stable.length === stores.length && stable.every((store, i) => store === stores[i])
+  if (!same) {
+    setStable(stores)
+  }
+  return same ? stable : stores
+}
+
+function useRestartStoreSnapshots(
+  stores: readonly NativeChatRestartStore[]
+): readonly StoreSnapshot[] {
+  const source = useMemo(
+    () => ({
+      subscribe: (listener: () => void) => {
+        const unsubscribes = stores.map((store) => store.subscribe(listener))
+        return () => unsubscribes.forEach((unsubscribe) => unsubscribe())
+      },
+      read: (): readonly StoreSnapshot[] => {
+        const next = stores.map((store) => ({
+          offer: store.getNativeChatRestartOffer(),
+          run: store.getNativeChatRestartRun()
+        }))
+        const previous = snapshotCache.get(stores)
+        if (
+          previous?.length === next.length &&
+          previous.every((entry, i) => entry.offer === next[i]!.offer && entry.run === next[i]!.run)
+        ) {
+          return previous
+        }
+        snapshotCache.set(stores, next)
+        return next
+      }
+    }),
+    [stores]
+  )
+  return useSyncExternalStore(source.subscribe, source.read, source.read)
+}
+
+/** Everything the status bar's attention pill reports: agents to resume per computer, and updates. */
+export function useStatusBarAttention(): StatusBarAttention {
+  const t = useTranslate()
+  const localEnabled = useLocalRestartOffersEnabled()
+  // Also starts this launch's resume offer, as the status bar always has.
+  const localOffer = useNativeChatRestartOffer(localEnabled, localNativeChatRestartStore)
+  const localRun = useNativeChatRestartRun(localNativeChatRestartStore)
+  const runtimes = useNativeChatRestartRuntimes()
+  const remote = useRestartStoreSnapshots(useStableStores(runtimes.map((runtime) => runtime.store)))
+
+  const updateStatus = useAppStore((state) => state.updateStatus)
+  const serverUpdates = useAppStore((state) => state.remoteServerUpdates)
+  const serversRunning = useAppStore((state) => state.remoteServerUpdatesRunning)
+  const skillRun = useLatestSkillUpdateRun()
+  const cliGroups = useAgentCliUpdateGroups()
+
+  const hosts = useMemo(() => {
+    const all: AttentionHost[] = []
+    if (localEnabled) {
+      all.push({
+        key: 'local',
+        name: null,
+        store: localNativeChatRestartStore,
+        summary: summarizeResumeHost(localOffer, localRun)
+      })
+    }
+    runtimes.forEach((runtime, index) => {
+      const snapshot = remote[index]
+      if (snapshot) {
+        all.push({
+          key: runtime.environment.id,
+          name: runtime.environment.name,
+          store: runtime.store,
+          summary: summarizeResumeHost(snapshot.offer, snapshot.run)
+        })
+      }
+    })
+    return all.filter((host) => resumeHostHasItems(host.summary))
+  }, [localEnabled, localOffer, localRun, runtimes, remote])
+
+  const notices = useMemo(
+    () =>
+      [
+        appUpdateNotice(updateStatus, t),
+        agentCliUpdatesNotice(
+          cliGroups.flatMap((group) => group.rows),
+          t
+        ),
+        serverUpdatesNotice([...serverUpdates.values()], serversRunning, t),
+        skillUpdateNotice(skillRun, t)
+      ].filter((notice): notice is AttentionUpdateNotice => notice !== null),
+    [updateStatus, cliGroups, serverUpdates, serversRunning, skillRun, t]
+  )
+
+  return { hosts, notices, cliGroups }
+}
