@@ -1,96 +1,32 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
-import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
-import { callStructuredAgentSession } from '@/runtime/native-chat/requests/structured-agent-session-call'
-import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
-import type {
-  AgentSessionMcpOperation,
-  AgentSessionMcpResult
-} from '../../../../../shared/agent-session/options/protocol/agent-session-mcp'
-import {
-  createAgentSessionMcpPanelHook,
-  type AgentSessionMcpPanelState
-} from '../../../../../shared/agent-session/view/use-agent-session-mcp-panel'
+import type { AgentSessionMcpPanelState } from '../../../../../shared/agent-session/view/use-agent-session-mcp-panel'
 import {
   groupAgentSessionMcpServers,
   ORCA_MCP_SOURCE
 } from '../../../../../shared/agent-session/view/agent-session-mcp-server-presentation'
-import { MCP_SERVERS_RUNTIME_CAPABILITY } from '../../../../../shared/mcp-servers/mcp-servers'
-import { useStructuredAgentSessionHostCapability } from '@/runtime/native-chat/host-capabilities/structured-agent-session-host-capability'
-import { openMcpServersSettings } from '@/components/settings/navigation/open-mcp-servers-settings'
 import { NativeChatComposerTabStrip } from '../composer/controls/NativeChatComposerTabStrip'
-import { useStructuredAgentSessionHostExecutionPhase } from '../session/status/structured-agent-session-status-hooks'
 import { mcpSourceLabel, mcpTraySummary } from './native-chat-mcp-server-text'
 import { NativeChatMcpServerRow, type McpServerAction } from './NativeChatMcpServerRow'
 import { useDeferredPending } from './use-deferred-pending'
-
-const useAgentSessionMcpPanel = createAgentSessionMcpPanelHook({
-  useCallback,
-  useEffect,
-  useRef,
-  useState
-})
-
-// Sign-in belongs in the user's browser, where their accounts are.
-const openSignInPage = (url: string): void => {
-  openAppHttpLink(url, { destination: 'system' })
-}
+import {
+  useNativeChatMcpServers,
+  type NativeChatMcpServersArgs
+} from './use-native-chat-mcp-servers'
 
 /** `/mcp`'s tray on the composer's top edge; each opening mounts a fresh read of the chat's servers. */
 export function NativeChatMcpTray({
-  sessionId,
-  target,
-  agentLabel,
-  opens,
-  onClose
-}: {
-  sessionId: string
-  target: RuntimeClientTarget
-  agentLabel: string
-  opens: number
-  onClose: () => void
-}): React.JSX.Element {
-  const call = useCallback(
-    (operation: AgentSessionMcpOperation) =>
-      callStructuredAgentSession<AgentSessionMcpResult>(target, 'agentSession.mcp', {
-        sessionId,
-        operation
-      }),
-    [sessionId, target]
-  )
-  // An agent at rest has no servers to list; re-read once it starts or stops.
-  const phase = useStructuredAgentSessionHostExecutionPhase(sessionId, target)
-  const panel = useAgentSessionMcpPanel(call, openSignInPage, `${opens}:${phase}`)
-  const readAgain = panel.retry
-  const [retrying, setRetrying] = useState(false)
-  // Only a host whose MCP servers are on has a settings page for them.
-  const managed = useStructuredAgentSessionHostCapability(target, MCP_SERVERS_RUNTIME_CAPABILITY)
-  const retry = useCallback(() => {
-    setRetrying(true)
-    void readAgain().finally(() => setRetrying(false))
-  }, [readAgain])
-  return (
-    <NativeChatMcpTrayView
-      state={panel}
-      agentLabel={agentLabel}
-      runtime={target.kind === 'local' ? 'local' : 'remote'}
-      run={(operation) => void panel.run(operation)}
-      retry={retry}
-      retrying={retrying}
-      dismissSignIn={panel.dismissSignIn}
-      openUrl={openSignInPage}
-      onClose={onClose}
-      {...(managed ? { manageServers: () => openMcpServersSettings(target) } : {})}
-    />
-  )
+  onClose,
+  ...args
+}: NativeChatMcpServersArgs & { onClose: () => void }): React.JSX.Element {
+  return <NativeChatMcpTrayView {...useNativeChatMcpServers(args)} onClose={onClose} />
 }
 
-type McpTrayViewProps = {
+export type McpTrayViewProps = {
   state: AgentSessionMcpPanelState
   agentLabel: string
   runtime: 'local' | 'remote'
@@ -186,7 +122,7 @@ export function NativeChatMcpTrayView(props: McpTrayViewProps): React.JSX.Elemen
 const SEPARATOR = ' · '
 
 /** The header's words after the title: the counts, or the one line a panel-level state needs. */
-function McpTrayStatus({ state }: McpTrayViewProps): React.JSX.Element | null {
+export function McpTrayStatus({ state }: McpTrayViewProps): React.JSX.Element | null {
   const t = useTranslate()
   const loading = useDeferredPending(state.result === null)
   if (state.result === null) {
@@ -231,7 +167,7 @@ function McpTrayStatus({ state }: McpTrayViewProps): React.JSX.Element | null {
   )
 }
 
-function McpTrayList({
+export function McpTrayList({
   state,
   agentLabel,
   runtime,
