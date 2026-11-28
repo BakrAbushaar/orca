@@ -2269,7 +2269,8 @@
       "usage": "用量",
       "agents": "代理程式",
       "bots": "機器人",
-      "chooseComputer": "{{desktop}}，選擇其他電腦"
+      "chooseComputer": "{{desktop}}，選擇其他電腦",
+      "chat": "聊天"
     },
     "usage": {
       "active": "使用中",
@@ -7348,5 +7349,28 @@
     "headerMissing": "請填寫 {{header}} 才能新增此伺服器。",
     "servers": "伺服器",
     "unreadable": "無法開啟已儲存的登入或金鑰。請重新登入。"
+  },
+  "localChat": {
+    "newChat": "新對話",
+    "deleteTitle": "要刪除這個對話嗎？",
+    "cancel": "取消",
+    "delete": "刪除",
+    "emptyTitle": "什麼都能問你的 Mac",
+    "emptyBody": "模型：{{model}}。電腦可以保持關機。",
+    "placeholder": "訊息",
+    "stop": "停止",
+    "send": "傳送",
+    "thinking": "正在思考…",
+    "waiting": "正在等待 Mac…",
+    "failed": "無法連線至模型：{{reason}}",
+    "retry": "重試",
+    "settingsTitle": "聊天設定",
+    "tabEmptyTitle": "與你的 Mac 聊天",
+    "tabEmptyBody": "直接與你 Mac 上的模型對話。電腦可以保持關機。點一下筆形按鈕即可開始。",
+    "serverSection": "伺服器",
+    "serverFooter": "OpenAI 相容的地址，例如 Mac 上的 LM Studio。iPhone 必須能連線到該地址（家用 Wi-Fi 或 Tailscale）。",
+    "modelSection": "模型",
+    "modelsFailed": "無法連線至伺服器：{{reason}}",
+    "modelFooter": "新的對話會使用這個模型。"
   }
 }

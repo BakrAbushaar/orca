@@ -2268,7 +2268,8 @@
       "usage": "使用状況",
       "agents": "Agent",
       "bots": "Bots",
-      "chooseComputer": "{{desktop}}、別のデスクトップを選択"
+      "chooseComputer": "{{desktop}}、別のデスクトップを選択",
+      "chat": "チャット"
     },
     "usage": {
       "active": "使用中",
@@ -7344,5 +7345,28 @@
     "headerMissing": "このサーバーを追加するには、{{header}} を入力してください。",
     "servers": "サーバー",
     "unreadable": "保存されたサインインまたはキーを開けません。もう一度サインインしてください。"
+  },
+  "localChat": {
+    "newChat": "新規チャット",
+    "deleteTitle": "このチャットを削除しますか？",
+    "cancel": "キャンセル",
+    "delete": "削除",
+    "emptyTitle": "Macに何でも質問しましょう",
+    "emptyBody": "モデル：{{model}}。コンピュータは電源オフのままでも使えます。",
+    "placeholder": "メッセージ",
+    "stop": "停止",
+    "send": "送信",
+    "thinking": "考え中…",
+    "waiting": "Mac の応答を待っています…",
+    "failed": "モデルに接続できませんでした：{{reason}}",
+    "retry": "再試行",
+    "settingsTitle": "チャットの設定",
+    "tabEmptyTitle": "Mac とチャット",
+    "tabEmptyBody": "Mac 上のモデルと直接通信します。コンピュータは電源を切ったままで構いません。鉛筆アイコンをタップして始めましょう。",
+    "serverSection": "サーバ",
+    "serverFooter": "OpenAI に対応した形式のアドレスを入力します（例：Mac 上の LM Studio）。iPhone からアクセスできる必要があります（ご家庭の Wi-Fi または Tailscale）。",
+    "modelSection": "モデル",
+    "modelsFailed": "サーバに接続できませんでした：{{reason}}",
+    "modelFooter": "新しいチャットでこのモデルが使用されます。"
   }
 }

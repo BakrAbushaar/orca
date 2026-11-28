@@ -2280,7 +2280,8 @@
       "feed": "피드",
       "usage": "사용량",
       "agents": "에이전트",
-      "chooseComputer": "{{desktop}}, 다른 데스크톱 선택"
+      "chooseComputer": "{{desktop}}, 다른 데스크톱 선택",
+      "chat": "채팅"
     },
     "usage": {
       "active": "사용 중",
@@ -7773,5 +7774,28 @@
     "headerMissing": "이 서버를 추가하려면 {{header}} 값을 입력하세요.",
     "servers": "서버",
     "unreadable": "저장된 로그인 또는 키를 열 수 없습니다. 다시 로그인하세요."
+  },
+  "localChat": {
+    "newChat": "새 채팅",
+    "deleteTitle": "이 채팅을 삭제하시겠습니까?",
+    "cancel": "취소",
+    "delete": "삭제",
+    "emptyTitle": "Mac에 무엇이든 물어보세요",
+    "emptyBody": "모델: {{model}}. 컴퓨터의 전원을 꺼 두어도 됩니다.",
+    "placeholder": "메시지",
+    "stop": "중지",
+    "send": "전송",
+    "thinking": "생각 중…",
+    "waiting": "Mac 응답을 기다리는 중…",
+    "failed": "모델에 연결할 수 없습니다: {{reason}}",
+    "retry": "재시도",
+    "settingsTitle": "채팅 설정",
+    "tabEmptyTitle": "Mac과 채팅하기",
+    "tabEmptyBody": "Mac의 모델과 직접 연결됩니다. 컴퓨터의 전원을 꺼 두어도 됩니다. 연필 아이콘을 탭하여 시작하세요.",
+    "serverSection": "서버",
+    "serverFooter": "OpenAI 호환 주소(예: Mac의 LM Studio)입니다. iPhone에서 해당 주소에 접근할 수 있어야 합니다(가정 Wi-Fi 또는 Tailscale).",
+    "modelSection": "모델",
+    "modelsFailed": "서버에 연결할 수 없습니다: {{reason}}",
+    "modelFooter": "새 채팅에서 이 모델이 사용됩니다."
   }
 }

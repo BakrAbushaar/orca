@@ -2477,7 +2477,8 @@
       "usage": "使用情况",
       "agents": "智能体",
       "bots": "Bots",
-      "chooseComputer": "{{desktop}}，选择其他电脑"
+      "chooseComputer": "{{desktop}}，选择其他电脑",
+      "chat": "聊天"
     },
     "usage": {
       "active": "使用中",
@@ -8742,5 +8743,28 @@
       "home": "托管智能体的主聊天无法删除",
       "workerOwed": "仍有编排在等待此聊天"
     }
+  },
+  "localChat": {
+    "newChat": "新建对话",
+    "deleteTitle": "要删除此对话吗？",
+    "cancel": "取消",
+    "delete": "删除",
+    "emptyTitle": "向你的 Mac 提出任何问题",
+    "emptyBody": "模型：{{model}}。电脑可以保持关机。",
+    "placeholder": "消息",
+    "stop": "停止",
+    "send": "发送",
+    "thinking": "正在思考…",
+    "waiting": "正在等待 Mac…",
+    "failed": "无法连接到模型：{{reason}}",
+    "retry": "重试",
+    "settingsTitle": "聊天设置",
+    "tabEmptyTitle": "与你的 Mac 聊天",
+    "tabEmptyBody": "直接与 Mac 上的模型对话。电脑可以保持关机。轻点笔形按钮即可开始。",
+    "serverSection": "服务器",
+    "serverFooter": "兼容 OpenAI 的地址，例如 Mac 上的 LM Studio。iPhone 必须能够连接到它（家庭 Wi-Fi 或 Tailscale）。",
+    "modelSection": "模型",
+    "modelsFailed": "无法连接到服务器：{{reason}}",
+    "modelFooter": "新对话使用此模型。"
   }
 }
