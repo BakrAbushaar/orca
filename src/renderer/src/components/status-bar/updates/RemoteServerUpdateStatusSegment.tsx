@@ -2,6 +2,7 @@ import type React from 'react'
 import { AlertCircle, CheckCircle2, RefreshCw } from 'lucide-react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useAppStore } from '@/store/index'
+import { useRemoteServerUpdateActionable } from '@/runtime/hosts/updates/use-remote-server-update-actionable'
 import { useTranslate } from '@/i18n/use-translate'
 
 export function RemoteServerUpdateStatusSegment(): React.JSX.Element | null {
@@ -9,8 +10,10 @@ export function RemoteServerUpdateStatusSegment(): React.JSX.Element | null {
   const entryMap = useAppStore((state) => state.remoteServerUpdates)
   const running = useAppStore((state) => state.remoteServerUpdatesRunning)
   const setDialogOpen = useAppStore((state) => state.setRemoteServerUpdateDialogOpen)
+  const actionable = useRemoteServerUpdateActionable()
   const entries = [...entryMap.values()]
-  const failed = entries.filter((entry) => entry.phase === 'failed').length
+  // Its call to action is retry, so a failure on a revoked or replaced server doesn't count.
+  const failed = entries.filter((entry) => entry.phase === 'failed' && actionable(entry)).length
   const updated = entries.filter((entry) => entry.phase === 'updated').length
   const updateCohort = entries.filter((entry) =>
     ['queued', 'checking-update', 'downloading', 'restarting', 'updated', 'failed'].includes(

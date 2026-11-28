@@ -2,21 +2,35 @@ import type { RemoteServerUpdateEntry } from '../../../../../shared/remote-runti
 import type { RuntimeEnvironmentStatus } from '../../../../../shared/remote-runtime/host-status/runtime-host-status'
 
 /**
- * Orders writes to each server's update entry. Every write takes the next number for its server;
- * a check publishes only if no write for that server happened since it began, so a response that
- * sampled the host before an update (or before a removal and re-add) cannot replace newer state.
+ * Orders writes to each server's update entry. Every write takes the next number in one shared
+ * sequence; a check or update publishes only while it holds its server's newest number, so a
+ * response that sampled the host before an update (or before a removal and re-add) cannot replace
+ * newer state. A refresh marks the sequence before listing servers and skips any server written
+ * after that mark, so a failure written while it listed is kept.
  */
 export function createRemoteServerUpdateWriteOrder() {
-  const latest = new Map<string, number>()
+  let sequence = 0
+  const latest = new Map<string, { claim: number; pairing: number | null }>()
   return {
-    /** Claims the next write for this server; earlier claims can no longer publish. */
-    claim(environmentId: string): number {
-      const next = (latest.get(environmentId) ?? 0) + 1
-      latest.set(environmentId, next)
-      return next
+    /** Claims the next write for this server's pairing; earlier claims can no longer publish. */
+    claim(environmentId: string, pairing: number | null): number {
+      sequence += 1
+      latest.set(environmentId, { claim: sequence, pairing })
+      return sequence
     },
     isLatest(environmentId: string, claim: number): boolean {
-      return latest.get(environmentId) === claim
+      return latest.get(environmentId)?.claim === claim
+    },
+    /** The current point in the sequence, for writtenSince. */
+    mark(): number {
+      return sequence
+    },
+    writtenSince(environmentId: string, mark: number): boolean {
+      return (latest.get(environmentId)?.claim ?? 0) > mark
+    },
+    /** The pairing revision the newest write was for: undefined before any write, null if unknown. */
+    pairingOf(environmentId: string): number | null | undefined {
+      return latest.get(environmentId)?.pairing
     }
   }
 }

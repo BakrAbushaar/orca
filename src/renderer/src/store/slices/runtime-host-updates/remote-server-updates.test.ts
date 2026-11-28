@@ -7,8 +7,10 @@ import { createCompatibleRuntimeStatusResponse } from '@/runtime/rpc/testing/run
 import { getRuntimeServerProblemLine } from '@/components/settings/runtime-environments/server-rows/runtime-server-row-meta'
 import { getRuntimeServerVersionText } from '@/components/settings/runtime-environments/server-rows/runtime-server-row-presentation'
 import { createTestStore } from '../../testing/app-store-test-fixture'
+import { withdrawnRemoteServerUpdateKey } from './remote-server-update-eligibility'
 
 const ID = 'env-test'
+const noop = (): void => {}
 const APP_VERSION = '1.3.0'
 
 const SERVER: PublicKnownRuntimeEnvironment = {
@@ -57,22 +59,43 @@ function answerStatus(host: Host | Error): Promise<unknown> {
 /** The next status.get answer; held until released. */
 let nextHost: Host | Error = { runtimeId: 'runtime-old', appVersion: '1.2.0' }
 
+type Gate = { promise: Promise<void>; open: () => void }
+function gate(): Gate {
+  let open = noop
+  const promise = new Promise<void>((resolve) => {
+    open = resolve
+  })
+  return { promise, open }
+}
+/** While set, list and updater answers wait for the test to open them. */
+let listGate: Gate | null = null
+let updaterGate: Gate | null = null
+
 beforeEach(() => {
   statusReads.length = 0
   listed = [SERVER]
   nextHost = { runtimeId: 'runtime-old', appVersion: '1.2.0' }
+  listGate = null
+  updaterGate = null
   vi.stubGlobal('window', {
     setTimeout: (callback: () => void) => setTimeout(callback, 0),
     api: {
       runtimeEnvironments: {
-        list: async () => listed,
+        list: async () => {
+          const answer = listed
+          await listGate?.promise
+          return answer
+        },
         getStatus: () => answerStatus(nextHost),
         // The host's updater refuses, so an Update attempt fails.
-        call: async () => ({
-          id: 'updater',
-          ok: false,
-          error: { code: 'remote_update_failed', message: 'Download failed' }
-        })
+        call: async () => {
+          await updaterGate?.promise
+          return {
+            id: 'updater',
+            ok: false,
+            error: { code: 'remote_update_failed', message: 'Download failed' }
+          }
+        }
       },
       updater: { getVersion: async () => APP_VERSION }
     }
@@ -83,7 +106,7 @@ afterEach(() => {
 })
 
 async function flush(): Promise<void> {
-  for (let index = 0; index < 10; index += 1) {
+  for (let index = 0; index < 20; index += 1) {
     await Promise.resolve()
   }
 }
@@ -98,7 +121,6 @@ async function releaseAll(): Promise<void> {
     await flush()
   }
 }
-const noop = (): void => {}
 
 function hostAnswers(runtimeId: string | null): RuntimeEnvironmentStatus {
   return {
@@ -277,5 +299,186 @@ describe('remote server update entries follow the host', () => {
       phase: 'manual',
       currentVersion: '1.2.0'
     })
+  })
+})
+
+const UPDATER_HOST = { runtimeId: 'runtime-old', updater: true, appVersion: '1.2.0' }
+
+function phase(store: ReturnType<typeof createTestStore>): string | undefined {
+  return store.getState().remoteServerUpdates.get(ID)?.phase
+}
+
+/** The host refused this pairing (revoked or replaced): explicit, unlike lost contact. */
+function publishRefused(
+  store: ReturnType<typeof createTestStore>,
+  blockedReason: 'access-revoked' | 'server-replaced'
+): void {
+  const snapshot = {
+    environmentId: ID,
+    pairingRevision: 1,
+    sequence: 2,
+    checkedAt: 2,
+    status: null,
+    verification: 'blocked' as const,
+    blockedReason,
+    transport: 'disconnected' as const
+  }
+  store.setState({
+    runtimeStatusByEnvironmentId: new Map([[ID, { snapshot, status: null, checkedAt: 2 }]])
+  })
+}
+
+describe('remote server update writes stay ordered', () => {
+  it('keeps a failure written while a refresh was still listing servers', async () => {
+    const store = await refreshed(UPDATER_HOST)
+    expect(phase(store)).toBe('available')
+
+    listGate = gate()
+    const refresh = store.getState().refreshRemoteServerUpdates()
+    await flush()
+    await store.getState().startRemoteServerUpdates([ID])
+    expect(phase(store)).toBe('failed')
+    const reads = statusReads.length
+
+    listGate.open()
+    await flush()
+    await releaseAll()
+    await refresh
+    // The refresh began before the failure, so it neither re-checks nor replaces it.
+    expect(statusReads).toHaveLength(reads)
+    expect(phase(store)).toBe('failed')
+  })
+
+  it('publishes a full refresh in one store write', async () => {
+    const others = ['env-b', 'env-c'].map((id) => ({ ...SERVER, id, name: id }))
+    listed = [SERVER, ...others]
+    const store = createTestStore()
+    nextHost = UPDATER_HOST
+    let writes = 0
+    store.subscribe((state, previous) => {
+      if (state.remoteServerUpdates !== previous.remoteServerUpdates) {
+        writes += 1
+      }
+    })
+    const refresh = store.getState().refreshRemoteServerUpdates()
+    await flush()
+    // Answers land in reverse order.
+    for (const read of statusReads.toReversed()) {
+      read.release()
+      read.release = noop
+    }
+    await flush()
+    await refresh
+    // One write lists the servers, one publishes every result.
+    expect(writes).toBe(2)
+    for (const id of [ID, 'env-b', 'env-c']) {
+      expect(store.getState().remoteServerUpdates.get(id)?.phase).toBe('available')
+    }
+  })
+
+  it('drops progress from an update begun before the server was re-paired under its ID', async () => {
+    const store = await refreshed(UPDATER_HOST)
+    updaterGate = gate()
+    const run = store.getState().startRemoteServerUpdates([ID])
+    await flush()
+    expect(phase(store)).toBe('checking-update')
+
+    // Re-paired: same ID, new pairing. Its entry starts over and is checked again.
+    store.getState().setRuntimeEnvironments([{ ...SERVER, pairingRevision: 2 }])
+    expect(phase(store)).toBe('checking')
+
+    // The old update now fails; that belongs to the old pairing.
+    updaterGate.open()
+    await run
+    expect(phase(store)).toBe('checking')
+
+    await releaseAll()
+    expect(phase(store)).toBe('available')
+  })
+
+  it('does not re-create a removed and re-added server from an update that settles later', async () => {
+    const store = await refreshed(UPDATER_HOST)
+    updaterGate = gate()
+    const run = store.getState().startRemoteServerUpdates([ID])
+    await flush()
+
+    store.getState().setRuntimeEnvironments([])
+    expect(store.getState().remoteServerUpdates.has(ID)).toBe(false)
+    const readded = { ...SERVER, createdAt: 3, updatedAt: 3 }
+    listed = [readded]
+    store.getState().setRuntimeEnvironments(listed)
+
+    updaterGate.open()
+    await run
+    expect(store.getState().remoteServerUpdates.has(ID)).toBe(false)
+
+    const refresh = store.getState().refreshRemoteServerUpdates()
+    await flush()
+    await releaseAll()
+    await refresh
+    expect(phase(store)).toBe('available')
+  })
+
+  it('withdraws Update and Retry once revoked, but not on lost contact', async () => {
+    const store = await refreshed(UPDATER_HOST)
+    const withdrawn = (): string =>
+      withdrawnRemoteServerUpdateKey(
+        store.getState().remoteServerUpdates,
+        store.getState().runtimeStatusByEnvironmentId
+      )
+
+    // Lost contact proves nothing: the entry stays actionable.
+    publishHost(store, null)
+    expect(withdrawn()).toBe('')
+
+    // Revoked mid-update: the failure that follows is recorded, but Retry is withdrawn.
+    updaterGate = gate()
+    const run = store.getState().startRemoteServerUpdates([ID])
+    await flush()
+    publishRefused(store, 'access-revoked')
+    updaterGate.open()
+    await run
+    expect(phase(store)).toBe('failed')
+    expect(withdrawn()).toBe(`${ID}\n`)
+
+    const calls = vi.fn()
+    store.subscribe(calls)
+    await store.getState().startRemoteServerUpdates([ID])
+    expect(calls).not.toHaveBeenCalled()
+
+    publishRefused(store, 'server-replaced')
+    expect(withdrawn()).toBe(`${ID}\n`)
+    await store.getState().startRemoteServerUpdates()
+    expect(phase(store)).toBe('failed')
+    expect(store.getState().remoteServerUpdatesRunning).toBe(false)
+  })
+
+  it('puts a queued update back without starting it once its server is revoked', async () => {
+    const second = { ...SERVER, id: 'env-b', name: 'env-b' }
+    const third = { ...SERVER, id: 'env-c', name: 'env-c' }
+    listed = [SERVER, second, third]
+    const store = await refreshed(UPDATER_HOST)
+    updaterGate = gate()
+    // Two run at once; the third waits in the queue.
+    const run = store.getState().startRemoteServerUpdates([ID, 'env-b', 'env-c'])
+    await flush()
+    expect(store.getState().remoteServerUpdates.get('env-c')?.phase).toBe('queued')
+    const snapshot = {
+      environmentId: 'env-c',
+      pairingRevision: 1,
+      sequence: 2,
+      checkedAt: 2,
+      status: null,
+      verification: 'blocked' as const,
+      blockedReason: 'access-revoked' as const,
+      transport: 'disconnected' as const
+    }
+    store.setState({
+      runtimeStatusByEnvironmentId: new Map([['env-c', { snapshot, status: null, checkedAt: 2 }]])
+    })
+    updaterGate.open()
+    await run
+    expect(store.getState().remoteServerUpdates.get('env-c')?.phase).toBe('available')
+    expect(phase(store)).toBe('failed')
   })
 })
