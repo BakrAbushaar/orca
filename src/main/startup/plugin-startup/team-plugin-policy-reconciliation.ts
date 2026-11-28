@@ -50,6 +50,10 @@ export function watchTeamPluginPolicy(
   }
 
   const reconcile = (): void => {
+    // Why every time: a loaded policy that no longer lists a team catalog frees its storage.
+    void marketplace.reconcileManagedSources().catch((error: unknown) => {
+      console.warn('[plugins] could not reclaim removed team catalogs:', error)
+    })
     const team = getActiveTeamCapabilities()
     const policy = team?.teamPolicy
     const scope = getActiveTeamProfileScope()
