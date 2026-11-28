@@ -27,7 +27,8 @@ export const BOT_REQUEST_OUTCOME_METHOD = defineMethod({
     // The mail notice in the sender's chat only points at the mail; the card shows the answer itself,
     // and names the mail so the chat folds those notices into it.
     const replies = db.getThreadMessagesFor(request.thread_id ?? request.id, request.from_handle)
-    const answer = replies.find((reply) => isBotAnswerTo(reply.payload, messageId))
+    // The newest answer: an acceptance first, then the result, which the card shows once it lands.
+    const answer = replies.findLast((reply) => isBotAnswerTo(reply.payload, messageId))
     return {
       outcome: db.getBotRequestOutcome(messageId),
       answer: answer?.body ?? null,
