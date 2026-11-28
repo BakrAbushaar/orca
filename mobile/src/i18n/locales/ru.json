@@ -1675,7 +1675,8 @@
       "options": "Параметры",
       "startFrom": "Начать с",
       "loadingProjects": "Загрузка проектов…",
-      "newWorkspace": "Новое рабочее пространство"
+      "newWorkspace": "Новое рабочее пространство",
+      "noProjectsYet": "Проектов пока нет"
     },
     "newWorktreeModal": {
       "remoteRepository": "Удалённый репозиторий"
@@ -1683,7 +1684,8 @@
     "newWorktreeModalDrawers": {
       "agent": "Агент",
       "project": "Проект",
-      "runOn": "Запустить на"
+      "runOn": "Запустить на",
+      "addProject": "Добавить проект…"
     },
     "newWorktreeProjectTargetFields": {
       "project": "Проект",
@@ -8651,5 +8653,28 @@
     "enclosingFolder": "Папка выше",
     "chooseADrive": "Выберите диск",
     "selectFolder": "Выбрать папку"
+  },
+  "projectAdmission": {
+    "openFolder": "Открыть папку",
+    "cloneFromUrl": "Клонировать по URL",
+    "newRepository": "Новый репозиторий",
+    "addRepo": "Добавить «{{name}}»",
+    "addAsFolder": "Добавить «{{name}}» как папку",
+    "addProject": "Добавить проект",
+    "computer": "Компьютер",
+    "cloningName": "Клонирование {{name}}",
+    "cloneRepository": "Клонировать репозиторий",
+    "clone": "Клонировать",
+    "cloningElapsed": "Клонирование… {{elapsed}}",
+    "cloneFailed": "Не удалось клонировать {{name}}",
+    "editUrl": "Изменить URL",
+    "repositoryUrl": "URL репозитория",
+    "name": "Имя",
+    "into": "Куда",
+    "cloneTargetTaken": "{{path}} уже существует. Измените имя.",
+    "clonesTo": "Будет клонирован в {{path}}",
+    "create": "Создать",
+    "in": "В",
+    "createsWithGit": "Создаёт {{path}} с Git."
   }
 }
