@@ -2335,7 +2335,8 @@
       "usage": "Uso",
       "agents": "Agentes",
       "bots": "Bots",
-      "chooseComputer": "{{desktop}}, elegir otro escritorio"
+      "chooseComputer": "{{desktop}}, elegir otro escritorio",
+      "chat": "Chat"
     },
     "usage": {
       "active": "Activa",
@@ -7524,5 +7525,29 @@
     "headerMissing": "Rellena {{header}} para añadir este servidor.",
     "servers": "Servidores",
     "unreadable": "El inicio de sesión o la clave guardados no se pueden abrir. Vuelve a iniciar sesión."
+  },
+  "localChat": {
+    "newChat": "Nuevo chat",
+    "deleteTitle": "¿Eliminar este chat?",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "emptyTitle": "Pregúntale cualquier cosa a tu Mac",
+    "emptyBody": "Modelo: {{model}}. Tu computadora puede permanecer apagada.",
+    "placeholder": "Mensaje",
+    "stop": "Detener",
+    "send": "Enviar",
+    "thinking": "Pensando…",
+    "waiting": "Esperando al Mac…",
+    "failed": "No se pudo conectar con el modelo: {{reason}}",
+    "retry": "Reintentar",
+    "settingsTitle": "Ajustes de chat",
+    "tabEmptyTitle": "Chatear con tu Mac",
+    "tabEmptyBody": "Se comunica directamente con el modelo de tu Mac. Tu computadora puede permanecer apagada. Toca el ícono del lápiz para empezar.",
+    "serverSection": "Servidor",
+    "serverFooter": "Una dirección compatible con OpenAI, como LM Studio en tu Mac. El iPhone debe poder conectarse a ella (Wi-Fi de casa o Tailscale).",
+    "modelSection": "Modelo",
+    "modelsFailed": "No se pudo conectar con el servidor: {{reason}}",
+    "modelFooter": "Los chats nuevos usan este modelo.",
+    "emptyReply": "El modelo envió una respuesta vacía."
   }
 }
