@@ -133,7 +133,7 @@ export function NativeChatMcpTray({
   )
 }
 
-type McpTrayViewProps = {
+export type McpTrayViewProps = {
   state: AgentSessionMcpPanelState
   agentLabel: string
   runtime: 'local' | 'remote'
@@ -233,7 +233,7 @@ export function NativeChatMcpTrayView(props: McpTrayViewProps): React.JSX.Elemen
 const SEPARATOR = ' · '
 
 /** The header's words after the title: the counts, or the one line a panel-level state needs. */
-function McpTrayStatus({ state }: McpTrayViewProps): React.JSX.Element | null {
+export function McpTrayStatus({ state }: McpTrayViewProps): React.JSX.Element | null {
   const t = useTranslate()
   const loading = useDeferredPending(state.result === null)
   if (state.result === null) {
@@ -278,7 +278,7 @@ function McpTrayStatus({ state }: McpTrayViewProps): React.JSX.Element | null {
   )
 }
 
-function McpTrayList({
+export function McpTrayList({
   state,
   agentLabel,
   runtime,
