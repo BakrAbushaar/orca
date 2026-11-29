@@ -107,11 +107,13 @@ function LocalTeamRecent({ summary }: { summary: LocalTeamUsageSummary }): React
 export function LocalTeamUsageView({
   result,
   refreshing,
-  onRefresh
+  onRefresh,
+  failed
 }: {
   result: LocalTeamUsageResult | null
   refreshing: boolean
   onRefresh: () => void
+  failed?: boolean
 }): React.JSX.Element {
   const t = useTranslate()
   const intlLocale = useIntlLocale()
@@ -149,6 +151,15 @@ export function LocalTeamUsageView({
         </Button>
       </div>
 
+      {failed ? (
+        <p className="text-xs text-destructive">
+          {t(
+            'auto.components.stats.LocalTeamUsagePane.loadFailed',
+            "Couldn't load local team usage. Try refresh."
+          )}
+        </p>
+      ) : null}
+
       {result?.status === 'not-found' ? (
         <p className="text-sm text-muted-foreground">
           {t(
@@ -159,7 +170,17 @@ export function LocalTeamUsageView({
         </p>
       ) : null}
 
-      {summary && delegated ? (
+      {result?.status === 'ok' && result.failures.length > 0 ? (
+        <p className="text-xs text-destructive">
+          {t(
+            'auto.components.stats.LocalTeamUsagePane.failures',
+            "Couldn't read {{count}} Hermes store(s): {{names}}. Their sessions are left out.",
+            { count: result.failures.length, names: result.failures.join(', ') }
+          )}
+        </p>
+      ) : null}
+
+      {summary && delegated && !(result?.status === 'ok' && result.databases === 0) ? (
         <>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <StatCard
@@ -252,13 +273,18 @@ export function LocalTeamUsageView({
 export function LocalTeamUsagePane(): React.JSX.Element {
   const [result, setResult] = useState<LocalTeamUsageResult | null>(null)
   const [refreshing, setRefreshing] = useState(true)
+  const [failed, setFailed] = useState(false)
   const read = useCallback(() => {
     setRefreshing(true)
+    setFailed(false)
     void window.api.localTeamUsage
       .get()
       .then(setResult)
+      .catch(() => setFailed(true))
       .finally(() => setRefreshing(false))
   }, [])
   useEffect(read, [read])
-  return <LocalTeamUsageView result={result} refreshing={refreshing} onRefresh={read} />
+  return (
+    <LocalTeamUsageView result={result} refreshing={refreshing} onRefresh={read} failed={failed} />
+  )
 }

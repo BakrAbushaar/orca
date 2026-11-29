@@ -6893,7 +6893,9 @@
           "tokens": "tokens",
           "seriesInput": "Input",
           "seriesOutput": "Output",
-          "method": "Savings count every token a handed-over session processed, minus its brief and answer at four characters per token. Each model call re-reads its prompt, so this is generous. Runtime counts only sessions that ended."
+          "method": "Savings count every token a handed-over session processed, minus its brief and answer at four characters per token. Each model call re-reads its prompt, so this is generous. Runtime counts only sessions that ended.",
+          "loadFailed": "Couldn't load local team usage. Try refresh.",
+          "failures": "Couldn't read {{count}} Hermes store(s): {{names}}. Their sessions are left out."
         }
       },
       "sparse": {

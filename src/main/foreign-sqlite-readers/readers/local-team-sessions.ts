@@ -14,17 +14,22 @@ import type { LocalTeamSessionsReadResult, LocalTeamStoreRead } from '../local-t
 const OPEN_TIMEOUT_MS = 1_000
 
 // Brief and answer: the first user message and the last assistant one, what crossed back to the caller.
-const SESSIONS_SQL = `
+function sessionsSql(hasMessages: boolean): string {
+  const briefAndAnswer = hasMessages
+    ? `COALESCE((SELECT length(m.content) FROM messages m
+    WHERE m.session_id = s.id AND m.role = 'user' ORDER BY m.id ASC LIMIT 1), 0) AS brief_chars,
+  COALESCE((SELECT length(m.content) FROM messages m
+    WHERE m.session_id = s.id AND m.role = 'assistant' ORDER BY m.id DESC LIMIT 1), 0) AS answer_chars`
+    : '0 AS brief_chars, 0 AS answer_chars'
+  return `
 SELECT s.id, s.source, s.model, s.started_at, s.ended_at,
   COALESCE(s.input_tokens, 0) AS input_tokens,
   COALESCE(s.output_tokens, 0) AS output_tokens,
   COALESCE(s.tool_call_count, 0) AS tool_calls,
   s.title,
-  COALESCE((SELECT length(m.content) FROM messages m
-    WHERE m.session_id = s.id AND m.role = 'user' ORDER BY m.id ASC LIMIT 1), 0) AS brief_chars,
-  COALESCE((SELECT length(m.content) FROM messages m
-    WHERE m.session_id = s.id AND m.role = 'assistant' ORDER BY m.id DESC LIMIT 1), 0) AS answer_chars
+  ${briefAndAnswer}
 FROM sessions s`
+}
 
 const nullableText = lazyZodSchema(() => z.string().nullable().catch(null))
 const count = lazyZodSchema(() => z.coerce.number().catch(0))
@@ -55,7 +60,10 @@ export function readLocalTeamSessions(dbPath: string, profile: string): LocalTea
   try {
     db = new SyncDatabase(dbPath, { readonly: true, fileMustExist: true, timeout: OPEN_TIMEOUT_MS })
     db.pragma('query_only = ON')
-    const rows = rowsSchema.parse(db.prepare(SESSIONS_SQL).all())
+    const hasMessages =
+      db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'messages'").get() !==
+      undefined
+    const rows = rowsSchema.parse(db.prepare(sessionsSql(hasMessages)).all())
     return {
       status: 'ok',
       rows: rows.map((row) => ({
