@@ -1,5 +1,6 @@
 import { app } from 'electron'
 import { isMacInstallRequested } from '../mac-install/updater-mac-install'
+import { customBuildUpdateMessage, isCustomBuild } from '../custom-build/custom-build'
 import type { UpdateCheckOptions } from '../../../shared/updater/update-status-types'
 import type { ReleaseChannel } from '../../../shared/updater/release-channel'
 import { updaterCodedMessage } from '../../../shared/updater/updater-failure-copy'
@@ -21,6 +22,13 @@ export abstract class UpdaterMenuChecks extends UpdaterScheduling {
     }
     if (!app.isPackaged) {
       this.sendStatus({ state: 'not-available', userInitiated: true })
+      return
+    }
+    if (isCustomBuild()) {
+      // Covers release, pinned and local-build checks: each would install an official build.
+      void customBuildUpdateMessage(app.getVersion()).then((message) =>
+        this.sendStatus({ state: 'error', message, userInitiated: true })
+      )
       return
     }
     const team = this.getTeamUpdatePolicy?.()
