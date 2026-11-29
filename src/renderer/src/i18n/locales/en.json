@@ -23882,6 +23882,17 @@
         "replyingToYouLabel": "Replying to your message",
         "replyingToYouName": "Replying to <name>your message</name>"
       },
+      "sessionMenu": {
+        "environment": "Environment",
+        "label": "Session: {{host}}",
+        "contextPercent": "Context {{percent}}%",
+        "contextUnknown": "Not reported yet. The agent states it after its next response.",
+        "connectors": "Connectors",
+        "openMcpTray": "Sign in and more in /mcp",
+        "connectorsPending": "Available once the chat has started.",
+        "connectorsUnsupported": "This agent’s host doesn’t list its connectors here.",
+        "newSessionElsewhere": "New session on another host…"
+      },
       "harnessSwitch": {
         "switchTo": "Switch to {{agent}}",
         "pendingNextTurn": "Switches to {{agent}} for your next message"
