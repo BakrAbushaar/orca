@@ -2,7 +2,7 @@ import { useNativeChatComposerEditSession } from '../queue/editing/use-native-ch
 import { useNativeChatComposerNotice } from './controls/use-native-chat-composer-notice'
 import { useNativeChatMobileHoldNotice } from '../host-access/use-native-chat-mobile-hold-notice'
 import { forwardRef, useCallback, useState, useRef } from 'react'
-import { useNativeChatSessionMenuSource } from '../session-menu/use-native-chat-session-menu-source'
+import { useSessionPanelSource } from '../session-panel/native-chat-session-panel-registry'
 import { useNativeChatComposerInterrupt } from './submit/use-native-chat-composer-interrupt'
 import { useNativeChatContextUsageSummary } from '../usage/use-native-chat-context-usage-summary'
 import { useNativeChatDraft } from '../drafts/use-native-chat-draft'
@@ -225,7 +225,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       structuredTransport
     })
     const contextUsageSummary = useNativeChatContextUsageSummary(structuredTransport)
-    const sessionMenu = useNativeChatSessionMenuSource(structuredTransport)
+    const sessionMenu = useSessionPanelSource(paneKey, structuredTransport, contextUsageSummary)
 
     const sendStructured = useNativeChatRoomSend(
       useNativeChatStructuredComposerSend({
