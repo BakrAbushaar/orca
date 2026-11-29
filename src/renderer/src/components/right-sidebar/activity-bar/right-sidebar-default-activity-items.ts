@@ -5,6 +5,7 @@ import {
   House,
   ListChecks,
   MessagesSquare,
+  PanelRightOpen,
   Plug,
   Users,
   Workflow
@@ -106,6 +107,12 @@ export function getDefaultRightSidebarActivityItems({
       id: 'vault',
       icon: AgentSessionHistoryIcon,
       title: t('auto.components.right.sidebar.index.aiVaultSessionHistory', 'Agents'),
+      shortcut: ''
+    },
+    {
+      id: 'session',
+      icon: PanelRightOpen,
+      title: t('auto.components.right.sidebar.index.nativeChatSession', 'Session'),
       shortcut: ''
     },
     {

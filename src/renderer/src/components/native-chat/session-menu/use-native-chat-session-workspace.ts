@@ -2,6 +2,7 @@ import { useShallow } from 'zustand/react/shallow'
 import { useAppStore } from '@/store'
 import { findKnownWorktreeById } from '@/store/slices/worktrees/listing/detected-worktree-meta'
 import { resolveWorkspaceDirectory } from '@/lib/workspace/paths/workspace-directory'
+import { resolveWorktreeBranchLabel } from '@/lib/workspace/display/worktree-default-display-name'
 import {
   getWorktreeExecutionHostId,
   type ExecutionHostId
@@ -11,10 +12,17 @@ import type { Repo } from '../../../../../shared/repository/repo-types'
 export type NativeChatSessionWorkspace = {
   hostId: ExecutionHostId | null
   folder: string | null
+  /** Checked-out branch; null for folders and detached or unknown worktrees. */
+  branch: string | null
   repo: Repo | null
 }
 
-const NO_WORKSPACE: NativeChatSessionWorkspace = { hostId: null, folder: null, repo: null }
+const NO_WORKSPACE: NativeChatSessionWorkspace = {
+  hostId: null,
+  folder: null,
+  branch: null,
+  repo: null
+}
 
 /** Where this chat's workspace lives: its host, its folder, and the project it belongs to. */
 export function useNativeChatSessionWorkspace(
@@ -32,6 +40,7 @@ export function useNativeChatSessionWorkspace(
       return {
         hostId: worktree ? getWorktreeExecutionHostId(worktree, repo ?? undefined) : null,
         folder: resolveWorkspaceDirectory(state, worktreeId),
+        branch: (worktree ? resolveWorktreeBranchLabel(worktree) : '') || null,
         repo
       }
     })

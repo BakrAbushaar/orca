@@ -1,4 +1,4 @@
-import { ArrowUpRight, FolderOpen, Monitor, Server } from 'lucide-react'
+import { ArrowUpRight, FolderOpen, GitBranch, Monitor, Server } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'
 import { getRepoWorkspaceCreationTargetHint } from '@/lib/workspace/creation/project-host-workspace-target'
@@ -21,10 +21,13 @@ export function SessionMenuHostIcon({
 export function NativeChatSessionEnvironmentSection({
   workspace,
   host,
+  showBranch = false,
   onDone
 }: {
   workspace: NativeChatSessionWorkspace
   host: SessionMenuHost & { label: string }
+  /** The docked Session tab has room for the branch; the composer popover stays compact. */
+  showBranch?: boolean
   onDone: () => void
 }): React.JSX.Element {
   const t = useTranslate()
@@ -64,6 +67,15 @@ export function NativeChatSessionEnvironmentSection({
           <span className="min-w-0 truncate text-left [direction:rtl]">
             <span dir="ltr">{workspace.folder}</span>
           </span>
+        </div>
+      ) : null}
+      {showBranch && workspace.branch ? (
+        <div
+          className="mt-1 flex items-center gap-2 text-xs text-muted-foreground"
+          title={workspace.branch}
+        >
+          <GitBranch className="size-3.5 shrink-0" aria-hidden="true" />
+          <span className="min-w-0 truncate">{workspace.branch}</span>
         </div>
       ) : null}
       <button
