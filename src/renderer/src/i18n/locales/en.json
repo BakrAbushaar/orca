@@ -23878,7 +23878,17 @@
         "connectors": "Connectors",
         "openMcpTray": "Sign in and more in /mcp",
         "connectorsPending": "Available once the chat has started.",
-        "connectorsUnsupported": "This agent’s host doesn’t list its connectors here.",
+        "hermesProfile": "Hermes profile: {{profile}}",
+        "mcpServers": "MCP servers",
+        "sshHosts": "SSH",
+        "noSsh": "No SSH in this chat yet.",
+        "sshReachable": "Also reachable: {{hosts}}",
+        "viaSsh": "via ssh {{host}}",
+        "connectorOff": "off",
+        "connectorRunning": "running now",
+        "connectorUsed": "{{count}}× · {{ago}} ago",
+        "connectorFailed": "{{count}} failed",
+        "lastTool": "Last: {{tool}}",
         "newSessionElsewhere": "New session on another host…"
       },
       "sessionPanel": {
