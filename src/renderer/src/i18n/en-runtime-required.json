@@ -3080,6 +3080,10 @@
         "unknownOption": "Unknown session option: {{id}}",
         "valueRequired": "This option requires a value."
       },
+      "sessionPanel": {
+        "files_one": "{{count}} file changed",
+        "files_other": "{{count}} files changed"
+      },
       "slackMirror": {
         "channel": "Also posts to {{channel}} thread",
         "detailChannel": "Your messages and {{bot}}'s replies. Everyone in {{channel}} can see them. Tool calls and workers stay in Orca.",
