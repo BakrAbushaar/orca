@@ -69,6 +69,8 @@ export type TerminalState = {
       /** Absent when the startup carries only spawn env, e.g. a paired viewer's plain terminal (#39852). */
       command?: string
       delivery?: 'terminal-paste'
+      /** With terminal-paste: false pastes the command and leaves it unsubmitted for the user. */
+      submit?: false
       startupCommandDelivery?: StartupCommandDelivery
       env?: Record<string, string>
       envToDelete?: string[]
