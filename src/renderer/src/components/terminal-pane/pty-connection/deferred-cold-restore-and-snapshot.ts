@@ -163,6 +163,11 @@ export function bindDeferredColdRestoreAndSnapshot(session: ConnectPanePtySessio
     if (result.status !== 'pasted' || !current() || !isStartupPasteTargetCurrent(ptyId)) {
       return false
     }
+    // A command pasted for the user to review (Run from a chat code block) waits for their Enter.
+    if (session.paneStartup?.submit === false) {
+      session.pane.terminal.focus()
+      return true
+    }
     return session.transport.sendInput('\r', 'launch')
   }
   session.schedulePendingStartupCommandDelivery = (): void => {

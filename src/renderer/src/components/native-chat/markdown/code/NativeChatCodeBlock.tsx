@@ -1,6 +1,7 @@
 // @protected-copy: preserve code controls used by approval prompts.
 import React, { useContext, useEffect, useRef, useState } from 'react'
-import { WrapText } from 'lucide-react'
+import { Play, WrapText } from 'lucide-react'
+import { toast } from 'sonner'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { getCodeFenceLanguageLabel } from './code-fence-language-label'
@@ -11,6 +12,10 @@ import { NativeChatHighlightedCode } from './NativeChatHighlightedCode'
 import { NativeChatHtmlPreview, NativeChatHtmlViewToggle } from './NativeChatHtmlPreview'
 import { isHtmlDocumentCodeBlock } from '../../../../../../shared/markdown/html-document-fences'
 import { observeTranscriptVisibility } from '../../media/images/native-chat-image-visibility'
+import {
+  isShellFenceLanguage,
+  openCommandInNewTerminal
+} from '@/lib/terminal/open-command-in-new-terminal'
 
 /** Code fences need their own copy target rather than the whole chat message. */
 export function NativeChatCodeBlock({
@@ -51,6 +56,9 @@ export function NativeChatCodeBlock({
   const colored = useSeenOnScreen(content, highlights && deferHighlight && !previewing)
   const actions = code ? (
     <>
+      {isShellFenceLanguage(language) && code.trim() ? (
+        <NativeChatCodeRunButton code={code} />
+      ) : null}
       <NativeChatCodeWrapButton wrapped={wrapped} onToggle={() => setWrapped(!wrapped)} />
       <NativeChatCopyButton
         platformLineEndings
@@ -141,6 +149,33 @@ function useSeenOnScreen(node: React.RefObject<HTMLElement | null>, waits: boole
     })
   }, [node, waits, seen])
   return seen || !waits
+}
+
+/** Shell fences: opens a new terminal tab with the command pasted at the prompt, not yet run. */
+function NativeChatCodeRunButton({ code }: { code: string }): React.JSX.Element {
+  const t = useTranslate()
+  const label = t('components.native-chat.runInTerminal', 'Open in a new terminal')
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        if (!openCommandInNewTerminal(code)) {
+          toast.error(
+            t(
+              'components.native-chat.runInTerminalUnavailable',
+              'Open a workspace first to run this in a terminal.'
+            )
+          )
+        }
+      }}
+      aria-label={label}
+      title={label}
+      data-native-chat-code-run=""
+      className="flex size-6 shrink-0 items-center justify-center rounded-md text-chat-foreground-faint transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <Play className="size-3.5" />
+    </button>
+  )
 }
 
 function NativeChatCodeWrapButton({
