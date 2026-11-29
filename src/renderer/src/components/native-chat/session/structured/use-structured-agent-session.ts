@@ -43,6 +43,7 @@ import { hostStatesTurnScopes } from '../../../../../../shared/native-chat/trans
 import { useStructuredAgentSessionRewind } from '../../messages/actions/use-structured-agent-session-rewind'
 import { useStructuredAgentSessionTranscriptPending } from './delivery/use-structured-agent-session-transcript-pending'
 import { useStructuredAgentSessionTranscript } from './use-structured-agent-session-transcript'
+import { usePublishNativeChatToolCalls } from '../../session-panel/native-chat-session-tool-calls'
 
 export function useStructuredAgentSession(args: StructuredAgentSessionViewArgs) {
   const {
@@ -88,6 +89,8 @@ export function useStructuredAgentSession(args: StructuredAgentSessionViewArgs) 
   const legacyLaunchStop = useStructuredLegacyLaunchStop(sessionId)
   const transportState = useStructuredAgentSessionTransportState(state, transportEnabled)
   const journalItems = transportState.journalItems
+  // The Session tab's connector activity: which MCP servers and SSH hosts this chat reached.
+  usePublishNativeChatToolCalls(sessionId, journalItems)
   const {
     conversationCommands,
     compactInstructions,
