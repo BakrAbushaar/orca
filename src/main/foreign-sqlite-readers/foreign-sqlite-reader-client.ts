@@ -6,6 +6,11 @@ import {
   type CursorDesktopProfileReadResult
 } from './cursor-profile-result'
 import {
+  localTeamSessionsReadFailure,
+  parseLocalTeamSessionsReadResult,
+  type LocalTeamSessionsReadResult
+} from './local-team-sessions-result'
+import {
   openCodeBinderSessionsFailure,
   parseOpenCodeBinderSessions,
   type BinderSessionRow,
@@ -28,12 +33,14 @@ import {
 const READ_TIMEOUT_MS: Record<ForeignSqliteReaderKind, number> = {
   // Allow margin beyond observed 4–6s WAL-index rebuilds.
   cursorProfile: 10_000,
+  localTeamSessions: 15_000,
   openCodeBinderSessions: 60_000,
   openCodePromptFailure: 2_000
 }
 // Keep workers alive across nearby reads without pinning an idle isolate permanently.
 const DEFAULT_IDLE_TEARDOWN_MS: Record<ForeignSqliteReaderKind, number> = {
   cursorProfile: 30_000,
+  localTeamSessions: 30_000,
   // Unchanged binder polls skip the worker via file stats, so 30s covers active bursts.
   openCodeBinderSessions: 30_000,
   openCodePromptFailure: 30_000
@@ -138,6 +145,7 @@ export class ForeignSqliteReaderLane<T> {
 
 export class ForeignSqliteReaderClient {
   private readonly cursorProfile: ForeignSqliteReaderLane<CursorDesktopProfileReadResult>
+  private readonly localTeamSessions: ForeignSqliteReaderLane<LocalTeamSessionsReadResult>
   private readonly openCodeBinderSessions: ForeignSqliteReaderLane<BinderSessionRow[]>
   private readonly openCodePromptFailure: ForeignSqliteReaderLane<OpenCodePromptFailureResult>
 
@@ -159,6 +167,12 @@ export class ForeignSqliteReaderClient {
       cursorProfileReadFailure,
       settings('cursorProfile')
     )
+    this.localTeamSessions = new ForeignSqliteReaderLane(
+      'localTeamSessions',
+      parseLocalTeamSessionsReadResult,
+      localTeamSessionsReadFailure,
+      settings('localTeamSessions')
+    )
     this.openCodeBinderSessions = new ForeignSqliteReaderLane(
       'openCodeBinderSessions',
       parseOpenCodeBinderSessions,
@@ -175,6 +189,14 @@ export class ForeignSqliteReaderClient {
 
   readCursorProfile(dbPath: string): Promise<CursorDesktopProfileReadResult> {
     return this.cursorProfile.read(dbPath, (id) => ({ id, kind: 'cursorProfile', dbPath }))
+  }
+
+  readLocalTeamSessions(hermesHome: string | null): Promise<LocalTeamSessionsReadResult> {
+    return this.localTeamSessions.read(hermesHome ?? '', (id) => ({
+      id,
+      kind: 'localTeamSessions',
+      hermesHome
+    }))
   }
 
   /** Return oldest-first sessions after cursor, or [] if the worker cannot answer. */
@@ -201,6 +223,7 @@ export class ForeignSqliteReaderClient {
 
   dispose(): void {
     this.cursorProfile.dispose()
+    this.localTeamSessions.dispose()
     this.openCodeBinderSessions.dispose()
     this.openCodePromptFailure.dispose()
   }
