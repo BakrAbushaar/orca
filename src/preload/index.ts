@@ -87,6 +87,7 @@ import { runtimeApi } from './api/runtime/runtime-bridge'
 import { runtimeEnvironmentsApi } from './api/runtime/runtime-environments-bridge'
 import { rateLimitsApi } from './api/agent-usage/rate-limits-bridge'
 import { localTeamUsageApi } from './api/agent-usage/local-team-usage-bridge'
+import { hermesConnectorsApi } from './api/agent-usage/hermes-connectors-bridge'
 import { opencodeGoCredentialsApi } from './api/agent-accounts/opencode-go-credentials-bridge'
 import { minimaxCredentialsApi } from './api/agent-accounts/minimax-credentials-bridge'
 import { zcodePlanCredentialsApi } from './api/agent-accounts/zcode-plan-credentials-bridge'
@@ -204,6 +205,7 @@ const api = {
   runtimeEnvironments: runtimeEnvironmentsApi,
   rateLimits: rateLimitsApi,
   localTeamUsage: localTeamUsageApi,
+  hermesConnectors: hermesConnectorsApi,
   opencodeGoCredentials: opencodeGoCredentialsApi,
   minimaxCredentials: minimaxCredentialsApi,
   zcodePlanCredentials: zcodePlanCredentialsApi,

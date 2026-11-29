@@ -224,8 +224,8 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       paneKey,
       structuredTransport
     })
-    const contextUsageSummary = useNativeChatContextUsageSummary(structuredTransport)
-    const sessionMenu = useSessionPanelSource(paneKey, structuredTransport, contextUsageSummary)
+    const usageSummary = useNativeChatContextUsageSummary(structuredTransport)
+    const sessionMenu = useSessionPanelSource(paneKey, structuredTransport, usageSummary, agent)
 
     const sendStructured = useNativeChatRoomSend(
       useNativeChatStructuredComposerSend({
@@ -407,7 +407,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
             onStop={interrupt}
             sessionOptionsSurface={sessionOptions.surface}
             sessionOptionsSnapshot={sessionOptions.snapshot}
-            contextUsage={contextUsageSummary}
+            contextUsage={usageSummary}
             sessionMenu={sessionMenu}
             sessionOptionsPickerRequest={structuredTransport?.optionPickerRequest ?? null}
             agent={agent}
