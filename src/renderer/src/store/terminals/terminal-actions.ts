@@ -233,6 +233,8 @@ export type TerminalActions = {
     startup: {
       command?: string
       delivery?: 'terminal-paste'
+      /** With terminal-paste: false pastes the command and leaves it unsubmitted for the user. */
+      submit?: false
       startupCommandDelivery?: StartupCommandDelivery
       env?: Record<string, string>
       envToDelete?: string[]
@@ -261,6 +263,8 @@ export type TerminalActions = {
   ) => {
     command?: string
     delivery?: 'terminal-paste'
+    /** With terminal-paste: false pastes the command and leaves it unsubmitted for the user. */
+    submit?: false
     startupCommandDelivery?: StartupCommandDelivery
     env?: Record<string, string>
     envToDelete?: string[]
