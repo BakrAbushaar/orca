@@ -502,7 +502,7 @@
 7 src/main/filesystem/owner-only-durable-file-write.ts # Windows only: the addon load (realpathSync, once per process) and a sync DACL read per staged file, plus a second after a failed check; I/O is async
 4 src/main/filesystem/rolling-file-backup.ts # stageRollingFileBackup + commit (same sync copy and rename); the staged-copy rmSync moved into removeFileWithWindowsRetry so Windows AV locks are retried
 1 src/main/foreign-sqlite-readers/foreign-sqlite-reader-entry-path.ts
-5 src/main/foreign-sqlite-readers/foreign-sqlite-reader-spawn.ts
+6 src/main/foreign-sqlite-readers/foreign-sqlite-reader-spawn.ts # localTeamSessions worker read; the only sync call is the shared worker factory existsSync before spawn
 1 src/main/git/command-runner/git-environment/git-ssh-policy-env.ts
 1 src/main/git/command-runner/git-exec-file-sync.ts
 3 src/main/git/command-runner/git-exec-file.ts
@@ -615,6 +615,7 @@
 1 src/main/ipc/filesystem/watchers/wsl-watcher-spawn.ts
 2 src/main/ipc/hooks/register-worktree-hook-file-handlers.ts
 1 src/main/ipc/linear/register-handlers.ts
+1 src/main/ipc/local-team-usage.ts # localTeamSessions worker read; the only sync call is the shared worker factory existsSync before spawn
 7 src/main/ipc/notebook.ts
 1 src/main/ipc/notifications/notification-authorization-status.ts
 2 src/main/ipc/notifications/notifications.ts
@@ -726,6 +727,7 @@
 3 src/main/linear/projects/linear-project-queries.ts
 1 src/main/linear/projects/linear-project-team-queries.ts
 5 src/main/linear/teams/linear-team-queries.ts
+1 src/main/local-team-usage/local-team-usage-service.ts # localTeamSessions worker read; the only sync call is the shared worker factory existsSync before spawn
 6 src/main/macos-permissions/macos-tcc-prompt-notice.ts
 7 src/main/managed-data-accounts/credential-capture.ts
 1 src/main/managed-data-accounts/profile-removal.ts

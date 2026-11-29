@@ -6731,7 +6731,8 @@
           "85457c02fe": "Claude",
           "b2cf4310ce": "Overview",
           "grokUsageTab": "Grok",
-          "trackingSince": "Tracking since {{value0}}"
+          "trackingSince": "Tracking since {{value0}}",
+          "localTeamUsageTab": "Local team"
         },
         "UsageOverviewPane": {
           "33f7b043d2": "Providers",
@@ -6866,6 +6867,33 @@
           "remoteCaption": "Stats and usage recorded on {{value0}}. Enable and Refresh act on {{value0}}.",
           "tooOldTitle": "{{value0}} can't report usage yet",
           "tooOldBody": "It runs an older version of Orca. Update Orca on {{value0}} to see its token usage here."
+        },
+        "LocalTeamUsagePane": {
+          "byBot": "Input tokens by bot",
+          "recent": "Latest sessions",
+          "started": "Started",
+          "bot": "Bot",
+          "by": "Started by",
+          "input": "Input",
+          "tools": "Tool calls",
+          "byAgent": "An agent",
+          "byYou": "You",
+          "title": "Local team usage",
+          "description": "Hermes bots running on your own models. Work an agent handed them is work its paid model did not do.",
+          "refresh": "Refresh",
+          "notFound": "No Hermes sessions found in {{path}}.",
+          "saved": "Paid-model tokens saved (estimate)",
+          "ratio": "Tokens handled locally per token returned",
+          "runs": "Tasks handed to bots",
+          "runtime": "Bot runtime",
+          "toolCalls": "Bot tool calls",
+          "allTokens": "All local input tokens",
+          "daily": "Daily usage",
+          "dailyDescription": "Input and output tokens your local models processed each day.",
+          "tokens": "tokens",
+          "seriesInput": "Input",
+          "seriesOutput": "Output",
+          "method": "Savings count every token a handed-over session processed, minus its brief and answer at four characters per token. Each model call re-reads its prompt, so this is generous. Runtime counts only sessions that ended."
         }
       },
       "sparse": {
