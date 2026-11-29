@@ -108,9 +108,10 @@ export function usePublishNativeChatSessionPanelEntry(
 export function useSessionPanelSource(
   paneKey: string,
   transport: NativeChatStructuredComposerTransport | null | undefined,
-  contextUsage: NativeChatContextUsageSummary | null
+  contextUsage: NativeChatContextUsageSummary | null,
+  agent?: string
 ): NativeChatSessionMenuSource | null {
-  const source = useNativeChatSessionMenuSource(transport)
+  const source = useNativeChatSessionMenuSource(transport, agent)
   usePublishNativeChatSessionPanelEntry(paneKey, source, contextUsage)
   return source
 }
