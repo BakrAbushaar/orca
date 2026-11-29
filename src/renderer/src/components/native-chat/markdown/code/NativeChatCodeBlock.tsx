@@ -55,7 +55,12 @@ export function NativeChatCodeBlock({
   if (isShellFenceLanguage(language) && code.trim()) {
     // Running a half-streamed command would run the wrong thing, so Run waits for the fence.
     return (
-      <NativeChatCommandBlock code={code} plain={plain} runnable={!plain && previewAvailable} />
+      <NativeChatCommandBlock
+        code={code}
+        language={language}
+        plain={plain}
+        runnable={!plain && previewAvailable}
+      />
     )
   }
   const actions = code ? (
@@ -152,10 +157,12 @@ function useSeenOnScreen(node: React.RefObject<HTMLElement | null>, waits: boole
 /** Shell fences draw as one compact command row: the command, then Run and Copy. */
 function NativeChatCommandBlock({
   code,
+  language,
   plain,
   runnable
 }: {
   code: string
+  language?: string
   plain: boolean
   runnable: boolean
 }): React.JSX.Element {
@@ -178,7 +185,7 @@ function NativeChatCommandBlock({
         <code>{command}</code>
       </pre>
       <div className="flex shrink-0 items-center gap-0.5">
-        {runnable ? <NativeChatCodeRunButton code={command} /> : null}
+        {runnable ? <NativeChatCodeRunButton code={command} language={language} /> : null}
         <NativeChatCopyButton
           platformLineEndings
           text={command}
@@ -189,15 +196,21 @@ function NativeChatCommandBlock({
   )
 }
 
-/** Opens a new terminal tab in the active workspace and runs the command there. */
-function NativeChatCodeRunButton({ code }: { code: string }): React.JSX.Element {
+/** Opens a new terminal tab in the active workspace and runs the command in the fence's shell. */
+function NativeChatCodeRunButton({
+  code,
+  language
+}: {
+  code: string
+  language?: string
+}): React.JSX.Element {
   const t = useTranslate()
   const label = t('components.native-chat.runInTerminal', 'Run in a new terminal')
   return (
     <button
       type="button"
       onClick={() => {
-        if (!openCommandInNewTerminal(code)) {
+        if (!openCommandInNewTerminal(code, language)) {
           toast.error(
             t(
               'components.native-chat.runInTerminalUnavailable',
