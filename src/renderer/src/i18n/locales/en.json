@@ -16671,7 +16671,8 @@
             "aiVaultSessionHistory": "Agents",
             "folderWorkspaces": "Attached worktrees",
             "parentPrChecks": "PR Checks",
-            "creatingWorkspace": "Available when the workspace is ready"
+            "creatingWorkspace": "Available when the workspace is ready",
+            "nativeChatSession": "Session"
           },
           "right": {
             "panel": {
@@ -23870,6 +23871,16 @@
         "connectorsPending": "Available once the chat has started.",
         "connectorsUnsupported": "This agent’s host doesn’t list its connectors here.",
         "newSessionElsewhere": "New session on another host…"
+      },
+      "sessionPanel": {
+        "changes": "Changes",
+        "noChanges": "No uncommitted changes.",
+        "manyFiles": "Too many files to list",
+        "files_one": "{{count}} file changed",
+        "files_other": "{{count}} files changed",
+        "reviewInSourceControl": "Review, commit or create a PR in Source Control",
+        "emptyTitle": "No chat in focus",
+        "emptyBody": "Open an agent chat to see where it runs, its context and its connectors."
       },
       "harnessSwitch": {
         "switchTo": "Switch to {{agent}}",

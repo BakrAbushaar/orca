@@ -18,7 +18,8 @@ export type FocusedAgentRowHighlightState = Pick<
   | 'migrationUnsupportedByPtyId'
 >
 
-function getActivePaneKeyForWorktree(
+/** The focused pane in that workspace's active tab, whether or not an agent reports from it. */
+export function getActivePaneKeyForWorktree(
   state: FocusedAgentRowHighlightState,
   worktreeId: string
 ): string | null {
