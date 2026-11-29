@@ -1,5 +1,6 @@
 import { app } from 'electron'
 import { isMacInstallRequested } from '../mac-install/updater-mac-install'
+import { isCustomBuild } from '../custom-build/custom-build'
 import { withUpdaterSpan } from '../../observability/instrumentation'
 import {
   AUTO_UPDATE_CHECK_INTERVAL_MS,
@@ -82,7 +83,8 @@ export abstract class UpdaterScheduling extends UpdaterCheckFailure {
     ) {
       return false
     }
-    if (!app.isPackaged) {
+    // A custom build never checks in the background, so nudges and automatic downloads never start.
+    if (!app.isPackaged || isCustomBuild()) {
       this.sendStatus({ state: 'not-available' })
       return false
     }
