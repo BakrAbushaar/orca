@@ -21934,6 +21934,13 @@
         "byteCount_one": "{{count}} byte",
         "byteCount_other": "{{count}} bytes"
       },
+      "liveTool": {
+        "runningPreview": "Running {{preview}}",
+        "runningCommand": "Running a command",
+        "runningNamedPreview": "{{tool}} {{preview}}",
+        "runningNamed": "Using {{tool}}",
+        "more": "+{{count}} more"
+      },
       "status": {
         "responding": "Agent is responding",
         "working": "Working…",
