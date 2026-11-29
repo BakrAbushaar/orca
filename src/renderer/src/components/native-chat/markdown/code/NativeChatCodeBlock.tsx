@@ -12,10 +12,8 @@ import { NativeChatHighlightedCode } from './NativeChatHighlightedCode'
 import { NativeChatHtmlPreview, NativeChatHtmlViewToggle } from './NativeChatHtmlPreview'
 import { isHtmlDocumentCodeBlock } from '../../../../../../shared/markdown/html-document-fences'
 import { observeTranscriptVisibility } from '../../media/images/native-chat-image-visibility'
-import {
-  isShellFenceLanguage,
-  openCommandInNewTerminal
-} from '@/lib/terminal/open-command-in-new-terminal'
+import { openCommandInNewTerminal } from '@/lib/terminal/open-command-in-new-terminal'
+import { isShellFenceLanguage } from '@/lib/terminal/shell-fence-languages'
 
 /** Code fences need their own copy target rather than the whole chat message. */
 export function NativeChatCodeBlock({
@@ -54,11 +52,14 @@ export function NativeChatCodeBlock({
   const content = useRef<HTMLPreElement | null>(null)
   const highlights = Boolean(language && code && !plain)
   const colored = useSeenOnScreen(content, highlights && deferHighlight && !previewing)
+  if (isShellFenceLanguage(language) && code.trim()) {
+    // Running a half-streamed command would run the wrong thing, so Run waits for the fence.
+    return (
+      <NativeChatCommandBlock code={code} plain={plain} runnable={!plain && previewAvailable} />
+    )
+  }
   const actions = code ? (
     <>
-      {isShellFenceLanguage(language) && code.trim() ? (
-        <NativeChatCodeRunButton code={code} />
-      ) : null}
       <NativeChatCodeWrapButton wrapped={wrapped} onToggle={() => setWrapped(!wrapped)} />
       <NativeChatCopyButton
         platformLineEndings
@@ -148,10 +149,50 @@ function useSeenOnScreen(node: React.RefObject<HTMLElement | null>, waits: boole
   return seen || !waits
 }
 
-/** Shell fences: opens a new terminal tab with the command pasted at the prompt, not yet run. */
+/** Shell fences draw as one compact command row: the command, then Run and Copy. */
+function NativeChatCommandBlock({
+  code,
+  plain,
+  runnable
+}: {
+  code: string
+  plain: boolean
+  runnable: boolean
+}): React.JSX.Element {
+  const t = useTranslate()
+  const command = code.replace(/\s+$/, '')
+  return (
+    <div
+      data-native-chat-code-block=""
+      data-native-chat-command-block=""
+      className="my-3 flex min-w-0 max-w-full items-start gap-2 rounded-lg border border-chat-code-border bg-chat-code-surface py-1.5 pr-1.5 pl-3"
+    >
+      <pre
+        data-native-chat-code-content
+        className={cn(
+          // Line height matches the 24px buttons so a one-line command sits level with them.
+          'm-0 min-w-0 flex-1 font-mono text-chat-code leading-6 whitespace-pre-wrap [overflow-wrap:anywhere]',
+          plain ? 'text-chat-code-foreground' : 'text-theme-accent'
+        )}
+      >
+        <code>{command}</code>
+      </pre>
+      <div className="flex shrink-0 items-center gap-0.5">
+        {runnable ? <NativeChatCodeRunButton code={command} /> : null}
+        <NativeChatCopyButton
+          platformLineEndings
+          text={command}
+          label={t('components.native-chat.copyCode', 'Copy code')}
+        />
+      </div>
+    </div>
+  )
+}
+
+/** Opens a new terminal tab in the active workspace and runs the command there. */
 function NativeChatCodeRunButton({ code }: { code: string }): React.JSX.Element {
   const t = useTranslate()
-  const label = t('components.native-chat.runInTerminal', 'Open in a new terminal')
+  const label = t('components.native-chat.runInTerminal', 'Run in a new terminal')
   return (
     <button
       type="button"

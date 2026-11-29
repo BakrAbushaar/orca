@@ -16,8 +16,6 @@ export type PtyPaneStartup = {
   /** Renderer-delivered startup input for callers that need xterm paste
    *  semantics before the submit Enter. */
   delivery?: 'terminal-paste'
-  /** With terminal-paste: false pastes the command and leaves it unsubmitted for the user. */
-  submit?: false
   startupCommandDelivery?: StartupCommandDelivery
   env?: Record<string, string>
   envToDelete?: string[]
