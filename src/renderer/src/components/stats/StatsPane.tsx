@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
-import { BarChart3, Bot, Check, ChevronDown, Clock, GitPullRequest } from 'lucide-react'
+import { BarChart3, Bot, Check, ChevronDown, Clock, Cpu, GitPullRequest } from 'lucide-react'
 import { useAppStore } from '../../store'
 import { StatCard } from './StatCard'
 import { ClaudeUsagePane } from './ClaudeUsagePane'
 import { CodexUsagePane } from './CodexUsagePane'
 import { GrokUsagePane } from './GrokUsagePane'
+import { LocalTeamUsagePane } from './LocalTeamUsagePane'
 import { OpenCodeUsagePane } from './OpenCodeUsagePane'
 import { MuseUsagePane } from './MuseUsagePane'
 import { UsageOverviewPane } from './UsageOverviewPane'
@@ -67,7 +68,7 @@ function formatTrackingSince(
   })
 }
 
-type UsageTab = 'overview' | 'claude' | 'codex' | 'opencode' | 'muse' | 'grok'
+type UsageTab = 'overview' | 'claude' | 'codex' | 'opencode' | 'muse' | 'grok' | 'local-team'
 
 const USAGE_ANALYTICS_OPTIONS = [
   {
@@ -105,12 +106,21 @@ const USAGE_ANALYTICS_OPTIONS = [
     get label() {
       return translate('auto.components.stats.StatsPane.grokUsageTab', 'Grok')
     }
+  },
+  {
+    id: 'local-team',
+    get label() {
+      return translate('auto.components.stats.StatsPane.localTeamUsageTab', 'Local team')
+    }
   }
 ] as const satisfies readonly { id: UsageTab; label: string }[]
 
 function UsageAnalyticsOptionIcon({ tab }: { tab: UsageTab }): React.JSX.Element {
   if (tab === 'overview') {
     return <BarChart3 className="size-3.5 text-muted-foreground" />
+  }
+  if (tab === 'local-team') {
+    return <Cpu className="size-3.5 text-muted-foreground" />
   }
   return <AgentIcon agent={tab} size={14} />
 }
@@ -149,9 +159,9 @@ function StatsPaneContent({
   const fetchStatsSummary = useAppStore((s) => s.fetchStatsSummary)
   const recordFeatureInteraction = useAppStore((s) => s.recordFeatureInteraction)
   const [activeUsageTab, setActiveUsageTab] = useState<UsageTab>('overview')
-  // Grok credits come from this computer's status bar, so a remote host has no Grok tab.
+  // Grok credits and Hermes stores are this computer's, so a remote host has neither tab.
   const usageOptions = hostName
-    ? USAGE_ANALYTICS_OPTIONS.filter((option) => option.id !== 'grok')
+    ? USAGE_ANALYTICS_OPTIONS.filter((option) => option.id !== 'grok' && option.id !== 'local-team')
     : USAGE_ANALYTICS_OPTIONS
   const activeUsageOption =
     usageOptions.find((option) => option.id === activeUsageTab) ?? usageOptions[0]
@@ -267,6 +277,8 @@ function StatsPaneContent({
             <OpenCodeUsagePane />
           ) : activeUsageTab === 'muse' ? (
             <MuseUsagePane />
+          ) : activeUsageTab === 'local-team' ? (
+            <LocalTeamUsagePane />
           ) : (
             <GrokUsagePane />
           )}
