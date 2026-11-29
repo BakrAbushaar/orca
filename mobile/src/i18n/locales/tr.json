@@ -799,7 +799,8 @@
       "attachFailed": "Eklenemedi",
       "disconnected": "Eklenemedi (bağlantı yok)",
       "imageTooLarge": "Görsel eklenemeyecek kadar büyük",
-      "permissionDenied": "Fotoğraf erişim izni reddedildi"
+      "permissionDenied": "Fotoğraf erişim izni reddedildi",
+      "cameraPermissionDenied": "Kamera erişim izni reddedildi"
     },
     "textAttachmentPreview": {
       "unreadableReply": "Ek yanıtı okunamıyor. Tekrar deneyin.",
@@ -2436,7 +2437,8 @@
       "usage": "Kullanım",
       "agents": "Ajanlar",
       "bots": "Botlar",
-      "chooseComputer": "{{desktop}}, başka bir masaüstü seçin"
+      "chooseComputer": "{{desktop}}, başka bir masaüstü seçin",
+      "chat": "Sohbet"
     },
     "usage": {
       "active": "Etkin",
@@ -3416,6 +3418,7 @@
       "commands": "Komutlar",
       "files": "Dosyalar",
       "photos": "Fotoğraflar",
+      "takePhoto": "Fotoğraf çek",
       "skills": "Beceriler",
       "workspaceFile": "Çalışma alanı dosyası",
       "plan": "Önce planla",
@@ -3702,7 +3705,8 @@
       "attachFailed": "Eklenemedi",
       "disconnected": "Eklenemedi (bağlantı kesildi)",
       "imageTooLarge": "Görsel eklenemeyecek kadar büyük",
-      "permissionDenied": "Fotoğraflara erişim izni reddedildi"
+      "permissionDenied": "Fotoğraflara erişim izni reddedildi",
+      "cameraPermissionDenied": "Kamera erişim izni reddedildi"
     },
     "useMarkdownActions": {
       "copyFailed": "Kopyalanamadı",
@@ -3884,6 +3888,7 @@
       "sendKey": "{{label}} gönder",
       "paste": "Yapıştır",
       "photo": "Fotoğraf",
+      "takePhoto": "Fotoğraf çek",
       "file": "Dosya",
       "desktopWidth": "Masaüstü genişliği",
       "phoneWidth": "Telefon genişliği",
@@ -8633,5 +8638,29 @@
     "headerMissing": "Bu sunucuyu eklemek için {{header}} alanını doldurun.",
     "servers": "Sunucular",
     "unreadable": "Kayıtlı oturum açma bilgisi veya anahtar açılamıyor. Yeniden oturum açın."
+  },
+  "localChat": {
+    "newChat": "Yeni sohbet",
+    "deleteTitle": "Bu sohbet silinsin mi?",
+    "cancel": "Vazgeç",
+    "delete": "Sil",
+    "emptyTitle": "Mac'inize her şeyi sorun",
+    "emptyBody": "Model: {{model}}. Bilgisayarınızı kapalı tutabilirsiniz.",
+    "placeholder": "Mesaj",
+    "stop": "Durdur",
+    "send": "Gönder",
+    "thinking": "Düşünüyor…",
+    "waiting": "Mac bekleniyor…",
+    "failed": "Modele ulaşılamadı: {{reason}}",
+    "retry": "Yeniden Dene",
+    "settingsTitle": "Sohbet Ayarları",
+    "tabEmptyTitle": "Mac'inizle sohbet edin",
+    "tabEmptyBody": "Mac'inizdeki modelle doğrudan görüşür. Bilgisayarınızı kapalı tutabilirsiniz. Başlamak için kalem simgesine dokunun.",
+    "serverSection": "Sunucu",
+    "serverFooter": "OpenAI uyumlu bir adres, örneğin Mac'inizdeki LM Studio. Telefonun bu adrese erişebilmesi gerekir (ev Wi-Fi'ı veya Tailscale).",
+    "modelSection": "Model",
+    "modelsFailed": "Sunucuya ulaşılamadı: {{reason}}",
+    "modelFooter": "Yeni sohbetler bu modeli kullanır.",
+    "emptyReply": "Model boş bir yanıt gönderdi."
   }
 }

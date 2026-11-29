@@ -753,7 +753,8 @@
       "attachFailed": "添付に失敗しました。",
       "disconnected": "添付に失敗しました（接続切断）。",
       "imageTooLarge": "画像が大きすぎて添付できません。",
-      "permissionDenied": "写真へのアクセスが拒否されました。"
+      "permissionDenied": "写真へのアクセスが拒否されました。",
+      "cameraPermissionDenied": "カメラへのアクセスが拒否されました。"
     },
     "textAttachmentPreview": {
       "unreadableReply": "添付ファイルの応答を読み取れません。もう一度お試しください。",
@@ -2267,7 +2268,8 @@
       "usage": "使用状況",
       "agents": "Agent",
       "bots": "Bots",
-      "chooseComputer": "{{desktop}}、別のデスクトップを選択"
+      "chooseComputer": "{{desktop}}、別のデスクトップを選択",
+      "chat": "チャット"
     },
     "usage": {
       "active": "使用中",
@@ -3200,6 +3202,7 @@
       "commands": "コマンド",
       "files": "ファイル",
       "photos": "写真",
+      "takePhoto": "写真を撮る",
       "skills": "スキル",
       "workspaceFile": "ワークスペースファイル"
     },
@@ -3470,7 +3473,8 @@
       "attachFailed": "添付に失敗しました。",
       "disconnected": "添付に失敗しました（切断済み）。",
       "imageTooLarge": "画像が大きすぎるため添付できません。",
-      "permissionDenied": "写真へのアクセスが拒否されました。"
+      "permissionDenied": "写真へのアクセスが拒否されました。",
+      "cameraPermissionDenied": "カメラへのアクセスが拒否されました。"
     },
     "useMarkdownActions": {
       "copyFailed": "コピーできませんでした",
@@ -3647,6 +3651,7 @@
       "sendKey": "{{label}}を送信",
       "paste": "貼り付け",
       "photo": "写真",
+      "takePhoto": "写真を撮る",
       "file": "ファイル",
       "desktopWidth": "デスクトップ幅",
       "phoneWidth": "スマートフォン幅",
@@ -7340,5 +7345,29 @@
     "headerMissing": "このサーバーを追加するには、{{header}} を入力してください。",
     "servers": "サーバー",
     "unreadable": "保存されたサインインまたはキーを開けません。もう一度サインインしてください。"
+  },
+  "localChat": {
+    "newChat": "新規チャット",
+    "deleteTitle": "このチャットを削除しますか？",
+    "cancel": "キャンセル",
+    "delete": "削除",
+    "emptyTitle": "Macに何でも質問しましょう",
+    "emptyBody": "モデル：{{model}}。コンピュータは電源オフのままでも使えます。",
+    "placeholder": "メッセージ",
+    "stop": "停止",
+    "send": "送信",
+    "thinking": "考え中…",
+    "waiting": "Mac の応答を待っています…",
+    "failed": "モデルに接続できませんでした：{{reason}}",
+    "retry": "再試行",
+    "settingsTitle": "チャットの設定",
+    "tabEmptyTitle": "Mac とチャット",
+    "tabEmptyBody": "Mac 上のモデルと直接通信します。コンピュータは電源を切ったままで構いません。鉛筆アイコンをタップして始めましょう。",
+    "serverSection": "サーバ",
+    "serverFooter": "OpenAI に対応した形式のアドレスを入力します（例：Mac 上の LM Studio）。iPhone からアクセスできる必要があります（ご家庭の Wi-Fi または Tailscale）。",
+    "modelSection": "モデル",
+    "modelsFailed": "サーバに接続できませんでした：{{reason}}",
+    "modelFooter": "新しいチャットでこのモデルが使用されます。",
+    "emptyReply": "モデルから空の応答が返されました。"
   }
 }

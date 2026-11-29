@@ -863,7 +863,8 @@
       "usage": "Usage",
       "agents": "Agents",
       "bots": "Bots",
-      "chooseComputer": "{{desktop}}, choose another computer"
+      "chooseComputer": "{{desktop}}, choose another computer",
+      "chat": "Chat"
     },
     "usage": {
       "refresh": "Refresh usage",
@@ -2814,6 +2815,7 @@
     },
     "nativeChatAttachActions": {
       "photos": "Photos",
+      "takePhoto": "Take photo",
       "files": "Files",
       "workspaceFile": "Workspace file",
       "skills": "Skills",
@@ -2953,6 +2955,7 @@
     "useImageAttachment": {
       "disconnected": "Attach failed (disconnected)",
       "permissionDenied": "Photo permission denied",
+      "cameraPermissionDenied": "Camera permission denied",
       "imageTooLarge": "Image too large to attach",
       "attachFailed": "Attach failed"
     },
@@ -3273,6 +3276,7 @@
       "sendKey": "Send {{label}}",
       "paste": "Paste",
       "photo": "Photo",
+      "takePhoto": "Take photo",
       "file": "File",
       "desktopWidth": "Desktop width",
       "phoneWidth": "Phone width",
@@ -3478,6 +3482,7 @@
     "useImageUpload": {
       "disconnected": "Attach failed (disconnected)",
       "permissionDenied": "Photo permission denied",
+      "cameraPermissionDenied": "Camera permission denied",
       "imageTooLarge": "Image too large to attach",
       "attachFailed": "Attach failed"
     },
@@ -8738,5 +8743,29 @@
     "headerMissing": "Fill in {{header}} to add this server.",
     "servers": "Servers",
     "unreadable": "Saved sign-in or key can’t be opened. Sign in again."
+  },
+  "localChat": {
+    "newChat": "New chat",
+    "deleteTitle": "Delete this chat?",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "emptyTitle": "Ask your Mac anything",
+    "emptyBody": "Model: {{model}}. Your computer can stay off.",
+    "placeholder": "Message",
+    "stop": "Stop",
+    "send": "Send",
+    "thinking": "Thinking…",
+    "waiting": "Waiting for the Mac…",
+    "failed": "Couldn't reach the model: {{reason}}",
+    "retry": "Retry",
+    "settingsTitle": "Chat settings",
+    "tabEmptyTitle": "Chat with your Mac",
+    "tabEmptyBody": "Talks straight to the model on your Mac. Your computer can stay off. Tap the pen to start.",
+    "serverSection": "Server",
+    "serverFooter": "An OpenAI-compatible address, such as LM Studio on your Mac. The phone must be able to reach it (home Wi-Fi or Tailscale).",
+    "modelSection": "Model",
+    "modelsFailed": "Couldn't reach the server: {{reason}}",
+    "modelFooter": "New chats use this model.",
+    "emptyReply": "The model sent an empty reply."
   }
 }

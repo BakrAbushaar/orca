@@ -757,7 +757,8 @@
       "attachFailed": "Anhängen fehlgeschlagen",
       "disconnected": "Anhängen fehlgeschlagen (nicht verbunden)",
       "imageTooLarge": "Bild zum Anhängen zu groß",
-      "permissionDenied": "Zugriff auf Fotos verweigert"
+      "permissionDenied": "Zugriff auf Fotos verweigert",
+      "cameraPermissionDenied": "Zugriff auf Kamera verweigert"
     },
     "textAttachmentPreview": {
       "unreadableReply": "Die Antwort zum Anhang ist nicht lesbar. Erneut versuchen.",
@@ -2271,7 +2272,8 @@
       "usage": "Nutzung",
       "agents": "Agenten",
       "bots": "Bots",
-      "chooseComputer": "{{desktop}}, anderen Desktop auswählen"
+      "chooseComputer": "{{desktop}}, anderen Desktop auswählen",
+      "chat": "Chat"
     },
     "usage": {
       "active": "Aktiv",
@@ -3208,6 +3210,7 @@
       "commands": "Befehle",
       "files": "Dateien",
       "photos": "Fotos",
+      "takePhoto": "Foto aufnehmen",
       "skills": "Skills",
       "workspaceFile": "Datei im Arbeitsbereich"
     },
@@ -3478,7 +3481,8 @@
       "attachFailed": "Anhängen fehlgeschlagen",
       "disconnected": "Anhängen fehlgeschlagen (Verbindung getrennt)",
       "imageTooLarge": "Bild zu groß zum Anhängen",
-      "permissionDenied": "Zugriff auf Fotos verweigert"
+      "permissionDenied": "Zugriff auf Fotos verweigert",
+      "cameraPermissionDenied": "Zugriff auf Kamera verweigert"
     },
     "useMarkdownActions": {
       "copyFailed": "Kopieren fehlgeschlagen",
@@ -3655,6 +3659,7 @@
       "sendKey": "{{label}} senden",
       "paste": "Einfügen",
       "photo": "Foto",
+      "takePhoto": "Foto aufnehmen",
       "file": "Datei",
       "desktopWidth": "Desktopbreite",
       "phoneWidth": "Telefonbreite",
@@ -7356,5 +7361,29 @@
     "headerMissing": "{{header}} ausfüllen, um diesen Server hinzuzufügen.",
     "servers": "Server",
     "unreadable": "Gespeicherte Anmeldung oder Schlüssel lässt sich nicht öffnen. Erneut anmelden."
+  },
+  "localChat": {
+    "newChat": "Neuer Chat",
+    "deleteTitle": "Diesen Chat löschen?",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "emptyTitle": "Fragen Sie Ihren Mac alles",
+    "emptyBody": "Modell: {{model}}. Ihr Computer kann ausgeschaltet bleiben.",
+    "placeholder": "Nachricht",
+    "stop": "Stopp",
+    "send": "Senden",
+    "thinking": "Denkt nach…",
+    "waiting": "Warten auf den Mac…",
+    "failed": "Das Modell ist nicht erreichbar: {{reason}}",
+    "retry": "Erneut versuchen",
+    "settingsTitle": "Chat-Einstellungen",
+    "tabEmptyTitle": "Mit Ihrem Mac chatten",
+    "tabEmptyBody": "Spricht direkt mit dem Modell auf Ihrem Mac. Ihr Computer kann ausgeschaltet bleiben. Tippen Sie auf den Stift, um zu beginnen.",
+    "serverSection": "Server",
+    "serverFooter": "Eine OpenAI-kompatible Adresse, z. B. LM Studio auf Ihrem Mac. Das iPhone muss sie erreichen können (Wi-Fi zu Hause oder Tailscale).",
+    "modelSection": "Modell",
+    "modelsFailed": "Der Server ist nicht erreichbar: {{reason}}",
+    "modelFooter": "Neue Chats verwenden dieses Modell.",
+    "emptyReply": "Das Modell hat eine leere Antwort gesendet."
   }
 }
