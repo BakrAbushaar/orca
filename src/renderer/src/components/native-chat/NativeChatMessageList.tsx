@@ -21,6 +21,7 @@ import { NativeChatAwaitingInputRow } from './prompts/NativeChatAwaitingInputRow
 import type { RuntimeFileOperationArgs } from '@/runtime/files/runtime-file-client-types'
 import type { NativeChatTurnActivity } from '../../../../shared/native-chat/transcript/turns/native-chat-turn-activity'
 import { NativeChatTurnActivityLine } from './messages/reasoning/NativeChatTurnActivityLine'
+import { useNativeChatLiveTail } from './messages/reasoning/use-native-chat-live-tail'
 import {
   NativeChatTranscriptItems,
   NativeChatWaitingTranscriptItems
@@ -230,6 +231,12 @@ export function NativeChatMessageList({
     }
   })
   const { slots: allSlots, liveLine } = transcript
+  const live = !!liveLine && subagentId === null
+  const tail = useNativeChatLiveTail({
+    live,
+    journalItems,
+    startedAt: turnStatuses.active?.startedAt
+  })
   useNativeChatSideChatForkPointReport(transcript.forkPoint)
   // A message waiting behind the live turn draws after that turn's live activity, not inside it.
   const { slots, waitingSlots } = useMemo(
@@ -410,7 +417,7 @@ export function NativeChatMessageList({
                   newRowsMarker={newRows.marker}
                 />
                 {liveLine ? (
-                  <NativeChatTurnActivityLine line={liveLine} context={rowContext} />
+                  <NativeChatTurnActivityLine line={liveLine} context={rowContext} tail={tail} />
                 ) : tailRow === 'awaiting-input' ? (
                   <NativeChatAwaitingInputRow subject={null} pending />
                 ) : null}
