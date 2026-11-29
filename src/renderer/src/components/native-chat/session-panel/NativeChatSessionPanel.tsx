@@ -9,6 +9,9 @@ import { NativeChatSessionEnvironmentSection } from '../session-menu/NativeChatS
 import { useNativeChatSessionHost } from '../session-menu/use-native-chat-session-host'
 import { useNativeChatSessionWorkspace } from '../session-menu/use-native-chat-session-workspace'
 import { NativeChatSessionChangesSection } from './NativeChatSessionChangesSection'
+import { NativeChatSessionAgentsSection } from './NativeChatSessionAgentsSection'
+import { NativeChatSessionLiveSection } from './NativeChatSessionLiveSection'
+import { NativeChatSessionUsageSection } from './NativeChatSessionUsageSection'
 import {
   pickNativeChatSessionPanelEntry,
   useNativeChatSessionPanelEntries,
@@ -22,7 +25,7 @@ function SessionPanelEmpty(): React.JSX.Element {
   return (
     <div
       data-native-chat-session-panel-empty=""
-      className="flex flex-1 flex-col items-center justify-center gap-2 px-6 text-center"
+      className="flex flex-col items-center justify-center gap-2 px-6 py-8 text-center"
     >
       <MessageSquare className="size-5 text-muted-foreground" aria-hidden="true" />
       <p className="text-sm text-foreground">
@@ -42,10 +45,9 @@ function SessionPanelBody({ entry }: { entry: NativeChatSessionPanelEntry }): Re
   const workspace = useNativeChatSessionWorkspace(entry.source.worktreeId)
   const host = useNativeChatSessionHost(workspace.hostId)
   return (
-    <div
-      data-native-chat-session-panel=""
-      className="scrollbar-sleek min-h-0 flex-1 overflow-y-auto"
-    >
+    <>
+      <NativeChatSessionLiveSection paneKey={entry.paneKey} />
+      <Separator />
       <NativeChatSessionEnvironmentSection
         workspace={workspace}
         host={host}
@@ -59,11 +61,14 @@ function SessionPanelBody({ entry }: { entry: NativeChatSessionPanelEntry }): Re
       {workspace.repo ? (
         <NativeChatSessionChangesSection worktreeId={entry.source.worktreeId} />
       ) : null}
-    </div>
+    </>
   )
 }
 
-/** The right sidebar's Session tab: the focused native chat's environment, context, connectors and changes. */
+/**
+ * The right sidebar's Session tab: what the focused native chat is doing now, its environment,
+ * context, connectors and changes, then plan limits and the local team's day.
+ */
 export function NativeChatSessionPanel(): React.JSX.Element {
   const entries = useNativeChatSessionPanelEntries()
   const activeWorktreeId = useAppStore((state) => state.activeWorktreeId)
@@ -72,13 +77,20 @@ export function NativeChatSessionPanel(): React.JSX.Element {
   )
   const entry = pickNativeChatSessionPanelEntry(entries, focusedPaneKey, activeWorktreeId)
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <div
+      data-native-chat-session-panel=""
+      className="scrollbar-sleek flex min-h-0 flex-1 flex-col overflow-y-auto"
+    >
+      <NativeChatSessionAgentsSection />
+      <Separator />
       {entry ? (
         // A new chat gets fresh connector state instead of the previous chat's list.
         <SessionPanelBody key={`${entry.paneKey}:${entry.source.sessionId}`} entry={entry} />
       ) : (
         <SessionPanelEmpty />
       )}
+      <Separator />
+      <NativeChatSessionUsageSection />
     </div>
   )
 }
