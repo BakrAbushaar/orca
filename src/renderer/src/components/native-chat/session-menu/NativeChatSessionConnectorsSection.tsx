@@ -2,6 +2,7 @@ import { useTranslate } from '@/i18n/use-translate'
 import { McpTrayList, McpTrayStatus } from '../mcp/NativeChatMcpTray'
 import { useNativeChatMcpServers } from '../mcp/use-native-chat-mcp-servers'
 import type { NativeChatSessionMenuSource } from './use-native-chat-session-menu-source'
+import { NativeChatAgentConnectors } from './NativeChatAgentConnectors'
 
 function ConnectorsHeading({ children }: { children?: React.ReactNode }): React.JSX.Element {
   const t = useTranslate()
@@ -70,21 +71,25 @@ export function NativeChatSessionConnectorsSection({
   return (
     <section data-native-chat-session-connectors="" className="px-3 py-2.5">
       {mcpPanel && !source.sessionPending ? (
-        <ConnectorsList source={source} mcpPanel={mcpPanel} onDone={onDone} />
-      ) : (
+        <>
+          <ConnectorsList source={source} mcpPanel={mcpPanel} onDone={onDone} />
+          <NativeChatAgentConnectors sessionId={source.sessionId} agent={source.agent} sshOnly />
+        </>
+      ) : source.sessionPending ? (
         <>
           <ConnectorsHeading />
           <p className="mt-1 text-xs text-muted-foreground">
-            {source.sessionPending
-              ? t(
-                  'components.native-chat.sessionMenu.connectorsPending',
-                  'Available once the chat has started.'
-                )
-              : t(
-                  'components.native-chat.sessionMenu.connectorsUnsupported',
-                  'This agent’s host doesn’t list its connectors here.'
-                )}
+            {t(
+              'components.native-chat.sessionMenu.connectorsPending',
+              'Available once the chat has started.'
+            )}
           </p>
+        </>
+      ) : (
+        // Hosts that don't list connectors (Hermes keeps its own): read them and this chat's calls.
+        <>
+          <ConnectorsHeading />
+          <NativeChatAgentConnectors sessionId={source.sessionId} agent={source.agent} />
         </>
       )}
     </section>

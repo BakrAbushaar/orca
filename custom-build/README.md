@@ -23,6 +23,8 @@ Custom features, one commit each on `custom`:
 7. `feat(right-sidebar)`: live agents, status and usage in the Session tab
 8. `feat(native-chat)`: live tail names the running tool and keeps the clock in view
 9. `feat(native-chat)`: Run button on shell code blocks pastes the command into a new terminal
+10. `feat(right-sidebar)`: Connectors for Hermes chats (profile MCP servers, SSH hosts, what the
+    chat used)
 
 See them with `git log --oneline $(git describe --tags --abbrev=0 --match "v*" --exclude "*-*")..custom`.
 

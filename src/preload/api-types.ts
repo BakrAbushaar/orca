@@ -23,6 +23,7 @@ import type {
 import type { AiVaultApi } from './api/ai-vault/ai-vault-api'
 import type { AppApi, E2EApi, PlatformApi } from './api/app-api'
 import type { LocalTeamUsageResult } from '../shared/local-team-usage/local-team-usage-types'
+import type { HermesConnectorsResult } from '../shared/hermes/hermes-connectors-types'
 import type { AutomationsApi } from './api/automations/automation-api'
 import type { BrowserApi } from './api/browser/browser-api'
 import type { CliApi } from './api/cli-install/cli-install-api'
@@ -187,6 +188,7 @@ export type PreloadApi = {
   runtimeEnvironments: RuntimeApi['runtimeEnvironments']
   rateLimits: RateLimitsApi
   localTeamUsage: { get: () => Promise<LocalTeamUsageResult> }
+  hermesConnectors: { get: () => Promise<HermesConnectorsResult> }
   opencodeGoCredentials: {
     getStatus: () => Promise<{ apiKeyConfigured: boolean }>
     saveApiKey: (key: string) => Promise<{ apiKeyConfigured: boolean }>

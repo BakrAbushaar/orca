@@ -7,13 +7,16 @@ export type NativeChatSessionMenuSource = {
   sessionId: string
   target: RuntimeClientTarget
   worktreeId?: string
+  /** The chat's agent id ('claude', 'hermes', …), when the composer knows it. */
+  agent?: string
   mcpPanel?: NativeChatStructuredComposerTransport['mcpPanel']
   sessionPending?: boolean
 }
 
 /** Stable across renders: the transport object changes per render, the fields the menu reads rarely do. */
 export function useNativeChatSessionMenuSource(
-  transport: NativeChatStructuredComposerTransport | null | undefined
+  transport: NativeChatStructuredComposerTransport | null | undefined,
+  agent?: string
 ): NativeChatSessionMenuSource | null {
   const sessionId = transport?.sessionId
   const environmentId = transport?.runtimeEnvironmentId ?? null
@@ -28,9 +31,10 @@ export function useNativeChatSessionMenuSource(
             sessionId,
             target: environmentId ? { kind: 'environment', environmentId } : { kind: 'local' },
             ...(worktreeId ? { worktreeId } : {}),
+            ...(agent ? { agent } : {}),
             ...(mcpPanel ? { mcpPanel } : {}),
             ...(sessionPending ? { sessionPending } : {})
           },
-    [sessionId, environmentId, worktreeId, mcpPanel, sessionPending]
+    [sessionId, environmentId, worktreeId, agent, mcpPanel, sessionPending]
   )
 }
