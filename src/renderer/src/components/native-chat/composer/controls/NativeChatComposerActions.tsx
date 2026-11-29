@@ -25,6 +25,8 @@ import { NativeChatComposerPrimaryButton } from './NativeChatComposerPrimaryButt
 import { NativeChatAttachButton } from './NativeChatAttachButton'
 import { NativeChatDictationButton } from './NativeChatDictationButton'
 import { NativeChatContextUsageRing } from '../../usage/NativeChatContextUsageRing'
+import { NativeChatSessionMenu } from '../../session-menu/NativeChatSessionMenu'
+import type { NativeChatSessionMenuSource } from '../../session-menu/use-native-chat-session-menu-source'
 import type { NativeChatContextUsageSummary } from '../../../../../../shared/native-chat/native-chat-context-usage-summary'
 import type { NativeChatOptionPickerRequest } from '../../session/options/controls/native-chat-option-picker-request'
 import type { NativeChatSteerChordPreview } from '../../../../../../shared/native-chat/input/composer/use-native-chat-steer-chord-preview'
@@ -67,6 +69,8 @@ export type NativeChatComposerActionsProps = {
   onExitGoalMode?: () => void
   /** Absent until the session has reported or the transcript can estimate. */
   contextUsage?: NativeChatContextUsageSummary | null
+  /** A structured chat's session menu: environment, context and connectors. */
+  sessionMenu?: NativeChatSessionMenuSource | null
   /** The chat's agent, whose permission modes the picker describes. */
   agent?: string
   /** A launch prompt: Attach and dictation are its only controls; launching is the panel's. */
@@ -102,6 +106,7 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
   harnessSwitch,
   onExitGoalMode,
   contextUsage,
+  sessionMenu,
   focusComposer,
   agent,
   launchPrompt = false
@@ -271,6 +276,21 @@ export const NativeChatComposerActions = memo(function NativeChatComposerActions
         />
       )
     },
+    ...(sessionMenu
+      ? [
+          {
+            id: 'session',
+            priority: 1,
+            content: (
+              <NativeChatSessionMenu
+                source={sessionMenu}
+                contextUsage={contextUsage}
+                focusComposer={focusComposer}
+              />
+            )
+          }
+        ]
+      : []),
     ...(contextUsage
       ? [
           {
