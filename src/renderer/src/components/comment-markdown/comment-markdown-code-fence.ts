@@ -2,8 +2,13 @@ import { createContext } from 'react'
 import type { Extension } from 'mdast-util-from-markdown'
 import type { Position } from 'unist'
 import type { Processor } from 'unified'
+import { isShellFenceLanguage } from '@/lib/terminal/shell-fence-languages'
 
 export const MARKDOWN_CLOSING_FENCE = 'dataMarkdownClosingFence'
+
+function tracksClosingFence(lang: string): boolean {
+  return /^html(?:\s|$)/i.test(lang) || isShellFenceLanguage(lang.split(/\s/, 1)[0])
+}
 
 type ClosingFenceCheck = (position: Position | undefined) => boolean
 
@@ -14,7 +19,8 @@ const closingFenceTokens: Extension = {
     codeFencedFenceSequence() {
       // While reading the closing fence, the code body is still buffered in a fragment.
       const node = this.stack.at(-1)?.type === 'fragment' ? this.stack.at(-2) : undefined
-      if (node?.type === 'code' && node.lang && /^html(?:\s|$)/i.test(node.lang)) {
+      // HTML previews and shell Run buttons both wait for their own fence to close.
+      if (node?.type === 'code' && node.lang && tracksClosingFence(node.lang)) {
         node.data ??= {}
         node.data.hProperties = { [MARKDOWN_CLOSING_FENCE]: 'true' }
       }

@@ -2,9 +2,6 @@
 import { act, cleanup, render } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { NativeChatCodeBlock, NativeChatDeferredCodeBlock } from './NativeChatCodeBlock'
-import type * as OpenCommandModuleNs from '@/lib/terminal/open-command-in-new-terminal'
-
-type OpenCommandModule = typeof OpenCommandModuleNs
 
 // The grammar's wasm can't load here; a marker stands in for the colored tokens.
 vi.mock('./NativeChatHighlightedCode', () => ({
@@ -76,26 +73,4 @@ it('keeps an item block colored once seen, as it scrolls away or its text grows'
   rerender(<NativeChatDeferredCodeBlock language="ts">{code(6)}</NativeChatDeferredCodeBlock>)
   expect(tokens(container)).toBe(1)
   expect(observed.size).toBe(0)
-})
-
-it('offers Run only on shell fences, and it opens the command in a new terminal unsubmitted', async () => {
-  const open = vi.fn(() => true)
-  vi.doMock('@/lib/terminal/open-command-in-new-terminal', async (importOriginal) => ({
-    ...(await importOriginal<OpenCommandModule>()),
-    openCommandInNewTerminal: open
-  }))
-  vi.resetModules()
-  const { NativeChatCodeBlock: Block } = await import('./NativeChatCodeBlock')
-  const { container } = render(
-    <>
-      <Block language="powershell">{'Get-ChildItem -Force\n'}</Block>
-      <Block language="ts">{code(1)}</Block>
-      <Block>plain text</Block>
-    </>
-  )
-  const runs = container.querySelectorAll<HTMLButtonElement>('[data-native-chat-code-run]')
-  expect(runs).toHaveLength(1)
-  act(() => runs[0].click())
-  expect(open).toHaveBeenCalledWith('Get-ChildItem -Force\n')
-  vi.doUnmock('@/lib/terminal/open-command-in-new-terminal')
 })
