@@ -31,6 +31,25 @@ export const snippet = defineFixture({
   render: () => block('<div class="card">hi</div>')
 })
 
+const shell = (code: string) => (
+  <div className="native-chat-appearance bg-background p-4">
+    <NativeChatCodeBlock language="powershell" fenceClosed>
+      {code}
+    </NativeChatCodeBlock>
+  </div>
+)
+export const command = defineFixture({
+  width: 560,
+  render: () => shell('C:\\AI\\update-orca.ps1\n')
+})
+export const commandLongNarrow = defineFixture({
+  width: 320,
+  render: () =>
+    shell(
+      'git -C C:\\AI\\src\\orca-desktop-panels log --oneline --graph --decorate -20\nGet-ChildItem -Force'
+    )
+})
+
 const longPath =
   "Error: Cannot find module '/Users/someone/Documents/projects/orca/centralized-notification/out/cli/index.js'\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1145:15)"
 const unlabeled = (code: string) => (
