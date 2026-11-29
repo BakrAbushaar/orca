@@ -17,6 +17,7 @@ import { registerLazyJiraHandlers } from '../jira/lazy-jira-handlers'
 import { registerLazyCrashReportingHandlers } from '../crash-reporting/lazy-crash-reporting-handlers'
 import { registerStatsHandlers } from '../stats'
 import { registerLazyRateLimitHandlers } from '../lazy-rate-limits-handlers'
+import { registerLazyLocalTeamUsageHandlers } from '../lazy-local-team-usage-handlers'
 import { registerRuntimeHandlers } from '../runtime'
 import { registerRuntimeHostHandlers } from './runtime-host-handler-registration'
 import { registerLazyEphemeralVmHandlers } from '../ephemeral-vm/lazy-ephemeral-vm-handlers'
@@ -113,6 +114,7 @@ export async function registerCoreHandlers(
     )
     registerLazyAccountAndDiagnosticIpcHandlers(rateLimits)
     registerLazyRateLimitHandlers(rateLimits, codexAccounts, () => store.getSettings())
+    registerLazyLocalTeamUsageHandlers()
     registerGitHubHandlers(store, stats, runtime)
     registerLazyGitLabHandlers(store)
     registerLazySecondaryIpcHandlers(store, stats, runtime, keybindings)

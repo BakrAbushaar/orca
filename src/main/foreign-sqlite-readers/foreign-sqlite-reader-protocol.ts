@@ -27,8 +27,16 @@ type OpenCodeGoCredentialRequest = {
   dbPath: string
 }
 
+type LocalTeamSessionsRequest = {
+  id: number
+  kind: 'localTeamSessions'
+  /** Null: the default Hermes home, resolved in the worker. */
+  hermesHome: string | null
+}
+
 export type ForeignSqliteReaderRequest =
   | CursorProfileRequest
+  | LocalTeamSessionsRequest
   | OpenCodeBinderSessionsRequest
   | OpenCodePromptFailureRequest
   | OpenCodeGoCredentialRequest
