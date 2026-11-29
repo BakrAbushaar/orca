@@ -231,7 +231,7 @@ export function LocalTeamUsageView({
             />
           ) : null}
 
-          <div className="grid gap-3 lg:grid-cols-2">
+          <div className="grid gap-3">
             <LocalTeamBots summary={summary} />
             <LocalTeamRecent summary={summary} />
           </div>
