@@ -23445,7 +23445,25 @@
         "files_other": "{{count}} files changed",
         "reviewInSourceControl": "Review, commit or create a PR in Source Control",
         "emptyTitle": "No chat in focus",
-        "emptyBody": "Open an agent chat to see where it runs, its context and its connectors."
+        "emptyBody": "Open an agent chat to see where it runs, its context and its connectors.",
+        "live": "Now",
+        "liveUnknown": "Shows what the agent is doing once it reports.",
+        "forDuration": "for {{duration}}",
+        "turnDuration": "turn {{duration}}",
+        "usage": "Usage",
+        "sessionWindow": "5-hour",
+        "weeklyWindow": "Weekly",
+        "resetsIn": "resets in {{duration}}",
+        "localTeam": "Local team (Mac)",
+        "tasksToday": "Tasks today",
+        "tokensToday": "Tokens today",
+        "tokensSaved": "Saved, all time",
+        "latestBot": "Latest: {{bot}}",
+        "allUsage": "All usage in Stats & Usage",
+        "agents": "Agents",
+        "agentCounts": "{{working}} working · {{needsYou}} need you · {{done}} done",
+        "agentsIdle": "No agent is working right now.",
+        "agentsMore": "+{{count}} more"
       }
     },
     "tab": {
