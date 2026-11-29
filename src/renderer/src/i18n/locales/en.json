@@ -22250,6 +22250,8 @@
         "subtitle": "Files are added to your message as paths the agent can read."
       },
       "copyCode": "Copy code",
+      "runInTerminal": "Open in a new terminal",
+      "runInTerminalUnavailable": "Open a workspace first to run this in a terminal.",
       "wrapLines": "Wrap lines",
       "disableLineWrap": "Disable line wrap",
       "htmlPreview": "HTML preview",
