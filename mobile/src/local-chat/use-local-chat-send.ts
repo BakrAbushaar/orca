@@ -65,6 +65,9 @@ export function useLocalChatSend(conversationId: string): {
         }
       })
       flush(true)
+      if (!content && !controller.signal.aborted) {
+        updateLocalChatTurn(conversationId, turnId, { empty: true })
+      }
     } catch (error) {
       flush(true)
       if (!controller.signal.aborted) {
@@ -73,7 +76,12 @@ export function useLocalChatSend(conversationId: string): {
         })
       }
     } finally {
-      updateLocalChatTurn(conversationId, turnId, { pending: false })
+      if (controller.signal.aborted && !content) {
+        // Stopped before any text: drop the empty bubble.
+        removeLocalChatTurn(conversationId, turnId)
+      } else {
+        updateLocalChatTurn(conversationId, turnId, { pending: false })
+      }
       if (abortRef.current === controller) {
         abortRef.current = null
         setBusy(false)

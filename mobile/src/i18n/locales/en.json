@@ -8765,6 +8765,7 @@
     "serverFooter": "An OpenAI-compatible address, such as LM Studio on your Mac. The phone must be able to reach it (home Wi-Fi or Tailscale).",
     "modelSection": "Model",
     "modelsFailed": "Couldn't reach the server: {{reason}}",
-    "modelFooter": "New chats use this model."
+    "modelFooter": "New chats use this model.",
+    "emptyReply": "The model sent an empty reply."
   }
 }

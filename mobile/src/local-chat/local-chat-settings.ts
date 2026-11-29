@@ -35,7 +35,7 @@ export async function saveLocalChatSettings(patch: Partial<LocalChatSettings>): 
   const next = { ...(await loadLocalChatSettings()), ...patch }
   cached = next
   listeners.forEach((listener) => listener(next))
-  await AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify(next))
+  await AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify(next)).catch(() => {})
 }
 
 /** Null until the first read. */

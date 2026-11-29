@@ -7367,6 +7367,7 @@
     "serverFooter": "OpenAI に対応した形式のアドレスを入力します（例：Mac 上の LM Studio）。iPhone からアクセスできる必要があります（ご家庭の Wi-Fi または Tailscale）。",
     "modelSection": "モデル",
     "modelsFailed": "サーバに接続できませんでした：{{reason}}",
-    "modelFooter": "新しいチャットでこのモデルが使用されます。"
+    "modelFooter": "新しいチャットでこのモデルが使用されます。",
+    "emptyReply": "モデルから空の応答が返されました。"
   }
 }

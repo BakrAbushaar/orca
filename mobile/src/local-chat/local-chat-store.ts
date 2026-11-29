@@ -15,6 +15,7 @@ const turnSchema = z.object({
   content: z.string(),
   reasoning: z.string().optional(),
   error: z.string().optional(),
+  empty: z.boolean().optional(),
   pending: z.boolean().optional()
 })
 
@@ -31,12 +32,21 @@ export type LocalChatConversation = z.infer<typeof conversationSchema>
 
 let conversations: readonly LocalChatConversation[] = []
 let loadStarted = false
+let loaded = false
 let saveTimer: ReturnType<typeof setTimeout> | null = null
 const listeners = new Set<() => void>()
 
 function emit(next: readonly LocalChatConversation[]): void {
   conversations = next
   listeners.forEach((listener) => listener())
+  scheduleSave()
+}
+
+function scheduleSave(): void {
+  // Saving before the stored chats are read would overwrite them with only the new ones.
+  if (!loaded) {
+    return
+  }
   if (saveTimer) {
     clearTimeout(saveTimer)
   }
@@ -69,6 +79,10 @@ function ensureLoaded(): void {
       listeners.forEach((listener) => listener())
     })
     .catch(() => {})
+    .finally(() => {
+      loaded = true
+      scheduleSave()
+    })
 }
 
 function subscribe(listener: () => void): () => void {

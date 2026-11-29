@@ -153,12 +153,14 @@ function Turn({ turn, onRetry }: { turn: LocalChatTurn; onRetry: () => void }) {
           </Text>
         </View>
       ) : null}
-      {turn.error ? (
+      {turn.error || turn.empty ? (
         <View style={styles.errorRow}>
           <Text style={styles.errorText}>
-            {t('localChat.failed', "Couldn't reach the model: {{reason}}", {
-              reason: turn.error
-            })}
+            {turn.error
+              ? t('localChat.failed', "Couldn't reach the model: {{reason}}", {
+                  reason: turn.error
+                })
+              : t('localChat.emptyReply', 'The model sent an empty reply.')}
           </Text>
           <Pressable accessibilityRole="button" onPress={onRetry} hitSlop={8}>
             <Text style={styles.retry}>{t('localChat.retry', 'Retry')}</Text>

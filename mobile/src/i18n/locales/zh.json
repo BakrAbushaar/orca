@@ -8765,6 +8765,7 @@
     "serverFooter": "兼容 OpenAI 的地址，例如 Mac 上的 LM Studio。iPhone 必须能够连接到它（家庭 Wi-Fi 或 Tailscale）。",
     "modelSection": "模型",
     "modelsFailed": "无法连接到服务器：{{reason}}",
-    "modelFooter": "新对话使用此模型。"
+    "modelFooter": "新对话使用此模型。",
+    "emptyReply": "模型返回了空回复。"
   }
 }

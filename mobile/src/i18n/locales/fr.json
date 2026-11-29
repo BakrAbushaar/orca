@@ -7547,6 +7547,7 @@
     "serverFooter": "Une adresse compatible OpenAI, comme LM Studio sur votre Mac. L'iPhone doit pouvoir y accéder (Wi-Fi à domicile ou Tailscale).",
     "modelSection": "Modèle",
     "modelsFailed": "Impossible de contacter le serveur : {{reason}}",
-    "modelFooter": "Les nouvelles discussions utilisent ce modèle."
+    "modelFooter": "Les nouvelles discussions utilisent ce modèle.",
+    "emptyReply": "Le modèle a envoyé une réponse vide."
   }
 }

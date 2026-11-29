@@ -7547,6 +7547,7 @@
     "serverFooter": "Una dirección compatible con OpenAI, como LM Studio en tu Mac. El iPhone debe poder conectarse a ella (Wi-Fi de casa o Tailscale).",
     "modelSection": "Modelo",
     "modelsFailed": "No se pudo conectar con el servidor: {{reason}}",
-    "modelFooter": "Los chats nuevos usan este modelo."
+    "modelFooter": "Los chats nuevos usan este modelo.",
+    "emptyReply": "El modelo envió una respuesta vacía."
   }
 }

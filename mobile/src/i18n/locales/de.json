@@ -7383,6 +7383,7 @@
     "serverFooter": "Eine OpenAI-kompatible Adresse, z. B. LM Studio auf Ihrem Mac. Das iPhone muss sie erreichen können (Wi-Fi zu Hause oder Tailscale).",
     "modelSection": "Modell",
     "modelsFailed": "Der Server ist nicht erreichbar: {{reason}}",
-    "modelFooter": "Neue Chats verwenden dieses Modell."
+    "modelFooter": "Neue Chats verwenden dieses Modell.",
+    "emptyReply": "Das Modell hat eine leere Antwort gesendet."
   }
 }

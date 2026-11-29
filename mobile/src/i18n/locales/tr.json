@@ -8660,6 +8660,7 @@
     "serverFooter": "OpenAI uyumlu bir adres, örneğin Mac'inizdeki LM Studio. Telefonun bu adrese erişebilmesi gerekir (ev Wi-Fi'ı veya Tailscale).",
     "modelSection": "Model",
     "modelsFailed": "Sunucuya ulaşılamadı: {{reason}}",
-    "modelFooter": "Yeni sohbetler bu modeli kullanır."
+    "modelFooter": "Yeni sohbetler bu modeli kullanır.",
+    "emptyReply": "Model boş bir yanıt gönderdi."
   }
 }
