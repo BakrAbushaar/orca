@@ -5,6 +5,7 @@ import { spawnWorkerThread } from '../worker-threads/worker-thread-spawn'
 import { currentWorkerEntryLayout } from '../worker-threads/worker-thread-entry-path'
 import type { CursorDesktopProfileReadResult } from './cursor-profile-result'
 import { ForeignSqliteReaderClient } from './foreign-sqlite-reader-client'
+import type { LocalTeamSessionsReadResult } from './local-team-sessions-result'
 import { resolveForeignSqliteReaderEntryPath } from './foreign-sqlite-reader-entry-path'
 import type { BinderSessionRow, OpenCodeSessionCursor } from './opencode-binder-sessions-result'
 import type { OpenCodeGoStoredCredentialRead } from './opencode-go-credential-result'
@@ -115,6 +116,13 @@ export async function readCursorDesktopProfile(
 /** OpenCode writes this database during every session, so a stat stamp would rarely skip the worker. */
 export function readOpenCodeGoCredential(dbPath: string): Promise<OpenCodeGoStoredCredentialRead> {
   return getSharedClient().readOpenCodeGoCredential(dbPath)
+}
+
+/** Session rows of every Hermes profile, found and read in the worker. */
+export function readLocalTeamSessions(
+  hermesHome: string | null
+): Promise<LocalTeamSessionsReadResult> {
+  return getSharedClient().readLocalTeamSessions(hermesHome)
 }
 
 export function readOpenCodePromptFailure(
