@@ -25,6 +25,30 @@ Custom features, one commit each on `custom`:
 9. `feat(native-chat)`: shell code blocks draw as a compact command row; its Run button runs the command in a new terminal
 10. `feat(right-sidebar)`: Connectors for Hermes chats (profile MCP servers, SSH hosts, what the
     chat used)
+11. `feat(native-chat)`: Run opens the shell the code block is written for (PowerShell, cmd)
+12. `feat(right-sidebar)`: local team bot runs show in the Session tab's Agents list
+13. `feat(right-sidebar)`: process flow in the Session tab (with two `style` commits for its look)
+14. `feat(right-sidebar)`: terminals, SSH sessions and machine checks in the Session tab
+    (machines come from `~/.orca/process-map.json`)
+
+Bug fixes on `custom`:
+
+- `fix(right-sidebar)`: machine checks no longer crash Orca at startup (unread HTTP bodies
+  tripped undici's `assert(!this.paused)`); Session tab refreshes no longer pile up; ssh grouped
+  flags such as `-vp 2222` are parsed correctly
+- `build(custom)`: `build.ps1` sets `ORCA_PNPM_GLOBAL_VIRTUAL_STORE=0` so `node_modules` stays
+  project-local; pnpm's shared AppData store left Bun without its Windows binary and the build
+  failed with "Bun 1.4.4 from devDependencies is missing". If that error comes back, delete
+  `node_modules` and run the update again
+- `build(custom)`: `pack.mjs` skips unpacked files the official install lacks when they are under
+  `out/` or Mac-only (official 1.4.283 lists about 3,300 it never installs)
+- Run `install-orca.ps1` from a normal PowerShell window. From inside the Claude app, the official
+  installer's registry and AppData writes land in the app's sandbox, and the installer also
+  closes the script that launched it; if that happens, let the installer finish, then run the
+  script again
+
+The root [README.md](../README.md) has a plain-language list of all of these under
+**Custom features and bug fixes**. Add new features and fixes there too.
 
 See them with `git log --oneline $(git describe --tags --abbrev=0 --match "v*" --exclude "*-*")..custom`.
 
