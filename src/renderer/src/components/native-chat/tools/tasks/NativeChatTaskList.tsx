@@ -107,7 +107,8 @@ export function NativeChatTaskList({
   const completed = nativeChatCompletedTaskCount(list)
   if (presentation === 'composer') {
     return (
-      <Collapsible className="rounded-md border border-border bg-muted/30">
+      // Open by default so the plan and its checks stay in view while the agent works.
+      <Collapsible defaultOpen className="rounded-md border border-border bg-muted/30">
         <CollapsibleTrigger className="group flex w-full items-center gap-1.5 rounded-md px-3 py-2 text-left text-xs text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           <ListChecks aria-hidden className="size-4 shrink-0" />
           <span className="flex-1 font-medium">
