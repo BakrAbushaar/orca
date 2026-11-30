@@ -19,7 +19,12 @@ install it, and how it stays up to date. The official Orca README starts after t
   cmd.exe). Run only appears once the block has finished streaming.
 - **Plan checklist for Claude and Hermes.** The task list above the composer opens by default and
   also reads Hermes plans (ACP plan updates) and Claude Code's TaskCreate/TaskUpdate calls, not
-  only TodoWrite and update_plan.
+  only TodoWrite and update_plan. Every chat that may act also gets a short instruction to plan
+  multi-step work with its task or todo tool, so the checklist shows up for Claude and Hermes.
+- **Readable command steps.** A command the agent described shows its description ("Check bun
+  binary size") on the step row and the live line; the arrow opens the exact command and output.
+- **No Git Bash warning.** Orca marks its Claude hooks as PowerShell when Git Bash isn't
+  installed, so Claude stops warning at every session start.
 
 ### Desktop: right sidebar Explorer
 
