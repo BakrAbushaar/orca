@@ -85,6 +85,8 @@ export type AcpSubagentUpdate = {
   id: string
   state?: NativeChatSubagentState
   label?: string
+  /** The child's role, such as Hermes' delegate `role`. */
+  agentType?: string
   tokens?: number
   /** Spawning provider turn. */
   turn?: string

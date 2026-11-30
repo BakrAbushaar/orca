@@ -97,3 +97,39 @@ export const single = defineFixture({
   width: 560,
   render: () => <Roster roster={{ ...block, agents: block.agents.slice(0, 1) }} />
 })
+
+const crewTasks = [
+  ['benchmarks', 'Edit', 'Cargo.toml'],
+  ['release build', 'Bash', 'cargo build --release'],
+  ['code signing', 'Bash', 'cargo build --release'],
+  ['installers', 'Edit', 'Cargo.toml'],
+  ['crash symbols', 'Bash', 'cargo build --release'],
+  ['smoke tests', 'Bash', 'cargo build --release'],
+  ['map ipc', 'Read', 'src/main/ipc/index.ts'],
+  ['native deps', 'Grep', 'require('],
+  ['window chrome', 'Read', 'src/main/window.ts']
+] as const
+
+export const crew = defineFixture({
+  width: 640,
+  render: () => (
+    <Roster
+      roster={{
+        type: 'subagent-group',
+        groupId: 'turn-crew',
+        agents: crewTasks.map(([label, toolName, input], index) => ({
+          id: `c${index}`,
+          label: `merge: ${label}`,
+          state: index === 2 ? 'completed' : 'working',
+          tokens: 120_000 + index * 9_731,
+          startedAt: now - 1_900_000,
+          ...(index === 2 ? { settledAt: now - 60_000, lastMessage: 'Signed both binaries.' } : {}),
+          agentType: 'general-purpose',
+          model: 'claude-opus-5-5',
+          effort: 'xhigh',
+          operation: { toolName, input }
+        }))
+      }}
+    />
+  )
+})

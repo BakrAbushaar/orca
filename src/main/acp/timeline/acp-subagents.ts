@@ -155,6 +155,7 @@ function subagentEvidence(
         residency: 'background',
         state: update.state === 'idle' ? 'idle' : 'working',
         ...(update.label !== undefined ? { description: boundSubagentLabel(update.label) } : {}),
+        ...(update.agentType !== undefined ? { agentType: update.agentType } : {}),
         ...(update.tokens !== undefined ? { totalTokens: update.tokens } : {}),
         ...(update.ownerId !== undefined ? { ownerId: subagentHandle(update.ownerId).id } : {}),
         // Hashed handles cannot address provider cancellation.
