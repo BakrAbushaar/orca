@@ -198,7 +198,8 @@ export function NativeChatSessionAgentsSection(): React.JSX.Element {
   const hidden = fleet.busy.length + runs.length - SHOWN_ROWS
   return (
     <section data-native-chat-session-agents="" className="space-y-2 px-3 py-2.5">
-      <h3 className="flex items-baseline justify-between gap-2 text-sm">
+      <ProcessFlowView flows={flows} onReveal={revealPane} />
+      <h3 className="flex items-baseline justify-between gap-2 pt-1 text-sm">
         <span className="font-medium text-foreground">
           {t('components.native-chat.sessionPanel.agents', 'Agents')}
         </span>
@@ -214,7 +215,6 @@ export function NativeChatSessionAgentsSection(): React.JSX.Element {
           )}
         </span>
       </h3>
-      <ProcessFlowView flows={flows} onReveal={revealPane} />
       {fleet.busy.length > 0 || runs.length > 0 ? (
         <ul className="-mx-1">
           {fleet.busy.slice(0, SHOWN_ROWS).map((row) => (
