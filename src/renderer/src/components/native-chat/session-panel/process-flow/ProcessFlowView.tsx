@@ -46,13 +46,19 @@ function useReplay(flow: ProcessFlow | undefined): {
 /** The Flows card: running flows as chips, the picked one drawn across its machines, and where it is now. */
 export function ProcessFlowView({
   flows,
+  focusFlowId = null,
   onReveal
 }: {
   flows: readonly ProcessFlow[]
+  /** The flow of the tab in focus; shown until a chip is picked, and again once focus moves. */
+  focusFlowId?: string | null
   onReveal?: (target: ProcessFlowReveal) => void
 }): React.JSX.Element | null {
   const t = useTranslate()
-  const [pickedId, setPickedId] = useState<string | null>(null)
+  // A pick holds only while focus stays where it was made; switching tabs follows the new tab.
+  const [pick, setPick] = useState<{ id: string; focus: string | null } | null>(null)
+  const pickedId = pick && pick.focus === focusFlowId ? pick.id : focusFlowId
+  const setPickedId = (id: string): void => setPick({ id, focus: focusFlowId })
   // A finished flow drops out; fall back to the first so the diagram never goes blank.
   const picked = flows.find((flow) => flow.id === pickedId) ?? flows[0]
   const { shown, replay } = useReplay(picked)
@@ -60,7 +66,8 @@ export function ProcessFlowView({
     return null
   }
   const needsLook = flows.filter((flow) => flow.tone === 'attention').length
-  const current = shown.steps.find((step) => step.state === 'now')
+  // The newest running step: a subagent's call reads as more current than the Task that spawned it.
+  const current = shown.steps.findLast((step) => step.state === 'now')
   return (
     <div data-process-flow="" className="rounded-lg border border-border bg-card">
       <div className="flex items-baseline justify-between gap-2 px-3 pt-2.5 pb-1.5">

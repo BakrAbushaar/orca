@@ -1,9 +1,16 @@
 import type { Translate } from '@/i18n/use-translate'
 import type { LocalTeamSessionRow } from '../../../../../../shared/local-team-usage/local-team-usage-types'
 import type { ProcessMapMachine } from '../../../../../../shared/process-map/process-map-types'
+import type { AgentJournalRenderItem } from '../../../../../../shared/agent-session/journal/agent-session-journal-types'
 
 /** `here` is this computer, `cloud` the provider APIs, `models` the local model server; hosts are `host:<id>`. */
-export type ProcessFlowColumnId = 'here' | 'cloud' | 'models' | `host:${string}`
+export type ProcessFlowColumnId =
+  | 'here'
+  | 'cloud'
+  | 'models'
+  | `host:${string}`
+  /** A subagent's own lane, beside the chat that spawned it. */
+  | `agent:${string}`
 
 export type ProcessFlowColumn = { id: ProcessFlowColumnId; label: string }
 
@@ -66,6 +73,10 @@ export type ProcessFlowAgent = {
   interactivePrompt?: string
   stateStartedAt: number
   subagents: number
+  /** False for the focused chat between turns: its last turn is drawn finished. */
+  working: boolean
+  /** The chat's journal tool calls, when it is a native chat: the turn is drawn call by call. */
+  turnCalls?: readonly AgentJournalRenderItem[]
 }
 
 export type ProcessFlowInput = {

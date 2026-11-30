@@ -19,6 +19,8 @@ import { buildProcessFlows } from './process-flow/process-flow-model'
 import { processFlowAgents, processFlowTerminals } from './process-flow/process-flow-agents'
 import type { ProcessFlowReveal } from './process-flow/process-flow-types'
 import { useProcessMap } from './use-process-map'
+import { useSessionPanelFocus } from './use-session-panel-focus'
+import { useNativeChatToolCalls } from './native-chat-session-tool-calls'
 import { ProcessFlowView } from './process-flow/ProcessFlowView'
 
 const SHOWN_ROWS = 6
@@ -161,10 +163,17 @@ export function NativeChatSessionAgentsSection(): React.JSX.Element {
     [revision, now]
   )
   const processMap = useProcessMap()
+  const focus = useSessionPanelFocus()
+  const focusedChatPane = focus.entry?.paneKey ?? null
+  const focusedCalls = useNativeChatToolCalls(focus.entry?.source.sessionId ?? '')
   const flows = useMemo(() => {
     const state = useAppStore.getState()
     return buildProcessFlows({
-      agents: processFlowAgents(fleet.busy, state),
+      agents: processFlowAgents(
+        fleet.busy,
+        state,
+        focusedChatPane ? { paneKey: focusedChatPane, calls: focusedCalls } : null
+      ),
       runs,
       terminals: processMap ? processFlowTerminals(processMap.terminals, state) : [],
       machines: processMap?.machines ?? [],
@@ -176,7 +185,11 @@ export function NativeChatSessionAgentsSection(): React.JSX.Element {
       },
       t
     })
-  }, [fleet, runs, processMap, now, t])
+  }, [fleet, runs, processMap, focusedChatPane, focusedCalls, now, t])
+  // The focused chat's flow, else the focused terminal's: what the tab you are on is doing.
+  const focusFlowId = flows.find(
+    (flow) => flow.reveal && flow.reveal.paneKey === (focusedChatPane ?? focus.paneKey)
+  )?.id
   const revealPane = ({ paneKey, worktreeId }: ProcessFlowReveal): void => {
     const entry = fleet.busy.find((row) => row.paneKey === paneKey)?.entry
     const parsed = parsePaneKey(paneKey)
@@ -198,7 +211,7 @@ export function NativeChatSessionAgentsSection(): React.JSX.Element {
   const hidden = fleet.busy.length + runs.length - SHOWN_ROWS
   return (
     <section data-native-chat-session-agents="" className="space-y-2 px-3 py-2.5">
-      <ProcessFlowView flows={flows} onReveal={revealPane} />
+      <ProcessFlowView flows={flows} focusFlowId={focusFlowId ?? null} onReveal={revealPane} />
       <h3 className="flex items-baseline justify-between gap-2 pt-1 text-sm">
         <span className="font-medium text-foreground">
           {t('components.native-chat.sessionPanel.agents', 'Agents')}
