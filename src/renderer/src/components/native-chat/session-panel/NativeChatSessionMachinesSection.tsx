@@ -44,7 +44,7 @@ function useMachineSummary(): (machine: ProcessMapMachine) => string {
     const guests = machine.items.filter((item) => item.kind === 'vm' || item.kind === 'container')
     if (guests.length > 0) {
       parts.push(
-        t('components.native-chat.sessionPanel.machines.guests', '{{up}} of {{count}} running', {
+        t('components.native-chat.sessionPanel.machines.vms', '{{up}} of {{count}} VMs running', {
           up: guests.filter((item) => item.state === 'up').length,
           count: guests.length
         })
@@ -54,11 +54,20 @@ function useMachineSummary(): (machine: ProcessMapMachine) => string {
       (item) => item.kind === 'service' || item.kind === 'endpoint'
     )
     if (services.length > 0) {
+      // Name what is down; when nothing is, say all of the configured services answer.
+      const down = services.filter((item) => item.state !== 'up')
       parts.push(
-        t('components.native-chat.sessionPanel.machines.services', '{{up}}/{{count}} services up', {
-          up: services.filter((item) => item.state === 'up').length,
-          count: services.length
-        })
+        down.length === 0
+          ? t(
+              'components.native-chat.sessionPanel.machines.allServices',
+              'all {{count}} services running',
+              {
+                count: services.length
+              }
+            )
+          : t('components.native-chat.sessionPanel.machines.servicesDown', '{{names}} down', {
+              names: down.map((item) => item.label).join(', ')
+            })
       )
     }
     return parts.join(' · ')
@@ -91,12 +100,16 @@ function MachineRow({
         <li
           tabIndex={0}
           data-native-chat-session-machine=""
-          className="flex min-w-0 items-center gap-2 rounded-sm px-1 py-1 text-xs outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex min-w-0 items-start gap-2 rounded-sm px-1 py-1 text-xs outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <StateDot state={machineState(machine)} />
-          <span className="shrink-0 text-foreground">{machine.label}</span>
-          <span className="min-w-0 flex-1 truncate text-right text-muted-foreground">
-            {summary}
+          <span className="flex h-4 items-center">
+            <StateDot state={machineState(machine)} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-foreground">{machine.label}</span>
+            {summary ? (
+              <span className="block truncate text-muted-foreground">{summary}</span>
+            ) : null}
           </span>
         </li>
       </HoverCardTrigger>

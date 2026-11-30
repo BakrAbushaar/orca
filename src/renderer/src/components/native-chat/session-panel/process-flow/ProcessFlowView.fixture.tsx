@@ -4,6 +4,7 @@ import type { LocalTeamSessionRow } from '../../../../../../shared/local-team-us
 import { buildProcessFlows } from './process-flow-model'
 import type { ProcessMapMachine } from '../../../../../../shared/process-map/process-map-types'
 import type { ProcessFlowAgent, ProcessFlowTerminal } from './process-flow-types'
+import type { AgentJournalRenderItem } from '../../../../../../shared/agent-session/journal/agent-session-journal-types'
 import { ProcessFlowView } from './ProcessFlowView'
 
 const NOW = 1_796_000_000_000
@@ -20,7 +21,8 @@ const chat: ProcessFlowAgent = {
   toolName: 'mcp__hermes-team__ask_bot',
   toolInput: '{"bot":"deep","task":"Code review job. Read-only"}',
   stateStartedAt: NOW - 31 * 60_000,
-  subagents: 0
+  subagents: 0,
+  working: true
 }
 
 const remote: ProcessFlowAgent = {
@@ -34,7 +36,8 @@ const remote: ProcessFlowAgent = {
   prompt: 'Rebuild the server',
   interactivePrompt: 'Run cargo build --release?',
   stateStartedAt: NOW - 2 * 60_000,
-  subagents: 0
+  subagents: 0,
+  working: true
 }
 
 const run = (profile: string, minutes: number, tokens: number): LocalTeamSessionRow => ({
@@ -136,6 +139,60 @@ export const sshSession = defineFixture({
           labels: { here: 'Local Windows', cloud: 'Cloud', models: 'Local models' },
           t: translate
         })}
+      />
+    )
+})
+
+const call = (
+  id: string,
+  name: string,
+  input: unknown,
+  state: 'running' | 'completed' | 'failed',
+  agentId?: string
+): AgentJournalRenderItem => ({
+  itemId: id,
+  revision: 1,
+  sequence: Number(id.slice(1)),
+  observedAt: NOW,
+  turnScope: { kind: 'turn', turnItemId: 'turn-7' },
+  ...(agentId ? { agentId } : {}),
+  body: { kind: 'tool-call', name, input, state, durationMs: state === 'running' ? undefined : 900 }
+})
+
+export const turnWithSubagent = defineFixture({
+  width: 400,
+  render: () =>
+    frame(
+      <ProcessFlowView
+        flows={flows(
+          [
+            {
+              ...chat,
+              toolName: undefined,
+              toolInput: undefined,
+              subagents: 1,
+              turnCalls: [
+                call('c1', 'Grep', { pattern: 'focusedPaneKey' }, 'completed'),
+                call('c2', 'Read', { file_path: 'C:/src/NativeChatSessionPanel.tsx' }, 'completed'),
+                call(
+                  'c3',
+                  'Task',
+                  { subagent_type: 'Explore', description: 'find focus' },
+                  'running'
+                ),
+                call('c4', 'Grep', { pattern: 'chatPaneKey' }, 'completed', 'agent-1'),
+                call(
+                  'c5',
+                  'Read',
+                  { file_path: 'C:/src/chat-pane-address.ts' },
+                  'running',
+                  'agent-1'
+                )
+              ]
+            }
+          ],
+          []
+        )}
       />
     )
 })

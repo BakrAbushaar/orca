@@ -23939,7 +23939,6 @@
           "machine": "Machine",
           "inState": "In this state",
           "thinking": "thinking",
-          "decided": "decided the next step",
           "model": "Model",
           "runsOn": "Runs on",
           "needsYou": "waiting for your answer",
@@ -23966,18 +23965,29 @@
           "counts": "{{running}} running · {{needsLook}} need a look",
           "now": "Now: {{step}}",
           "finished": "Finished",
-          "replay": "Replay"
+          "replay": "Replay",
+          "planned": "planned the turn",
+          "answered": "answered",
+          "replied": "replied",
+          "subagent": "Subagent {{n}}",
+          "subagents": "Subagents",
+          "earlier": "+{{count}} earlier",
+          "earlierDetail": "steps this turn",
+          "failed": "failed · {{target}}",
+          "web": "Web",
+          "took": "Took"
         },
         "machines": {
           "unreachable": "Not reachable",
           "noModel": "no model loaded",
-          "guests": "{{up}} of {{count}} running",
-          "services": "{{up}}/{{count}} services up",
           "model": "Model: {{model}}",
           "title": "Machines",
           "reachable": "{{up}} of {{count}} reachable",
           "invalid": "The machine list has an error: {{error}}",
-          "empty": "List your machines in this file to see their state here."
+          "empty": "List your machines in this file to see their state here.",
+          "allServices": "all {{count}} services running",
+          "servicesDown": "{{names}} down",
+          "vms": "{{up}} of {{count}} VMs running"
         }
       },
       "harnessSwitch": {
