@@ -23961,7 +23961,12 @@
           "title": "Title",
           "connection": "Connection",
           "command": "Command",
-          "remote": "remote command"
+          "remote": "remote command",
+          "heading": "Flows",
+          "counts": "{{running}} running · {{needsLook}} need a look",
+          "now": "Now: {{step}}",
+          "finished": "Finished",
+          "replay": "Replay"
         },
         "machines": {
           "unreachable": "Not reachable",

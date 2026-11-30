@@ -62,11 +62,11 @@ const flows = (agents: ProcessFlowAgent[], runs: LocalTeamSessionRow[]) =>
   })
 
 const frame = (children: React.ReactNode): React.JSX.Element => (
-  <div className="w-80 bg-sidebar p-3">{children}</div>
+  <div className="w-96 bg-sidebar p-3">{children}</div>
 )
 
 export const chatWaitingOnBot = defineFixture({
-  width: 340,
+  width: 400,
   render: () => frame(<ProcessFlowView flows={flows([chat], [run('deep', 12, 640_000)])} />)
 })
 
@@ -105,7 +105,7 @@ const devServer: ProcessFlowTerminal = {
 }
 
 export const terminalsAndMachines = defineFixture({
-  width: 340,
+  width: 400,
   render: () =>
     frame(
       <ProcessFlowView
@@ -123,7 +123,7 @@ export const terminalsAndMachines = defineFixture({
 })
 
 export const sshSession = defineFixture({
-  width: 340,
+  width: 400,
   render: () =>
     frame(
       <ProcessFlowView
@@ -141,7 +141,7 @@ export const sshSession = defineFixture({
 })
 
 export const stuckBotAndRemoteQuestion = defineFixture({
-  width: 340,
+  width: 400,
   render: () =>
     frame(
       <ProcessFlowView
