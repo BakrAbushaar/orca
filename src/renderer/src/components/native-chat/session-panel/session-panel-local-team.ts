@@ -18,6 +18,25 @@ export type LocalTeamToday = {
   latest: LocalTeamSessionRow | null
 }
 
+// ask_bot's longest timeout; an unended run older than this crashed rather than still working.
+const RUN_LIMIT_SECONDS = 2 * 60 * 60
+
+/** Bot runs another agent handed over that have not ended yet, oldest first. */
+export function localTeamRunning(
+  summary: LocalTeamUsageSummary,
+  now: number
+): LocalTeamSessionRow[] {
+  const nowSeconds = now / 1000
+  return summary.recent
+    .filter(
+      (row) =>
+        row.source === 'oneshot' &&
+        row.endedAt === null &&
+        nowSeconds - row.startedAt < RUN_LIMIT_SECONDS
+    )
+    .sort((left, right) => left.startedAt - right.startedAt)
+}
+
 export function localTeamToday(summary: LocalTeamUsageSummary, day: string): LocalTeamToday {
   const totals = summary.byDay.find((entry) => entry.day === day)
   const latest = summary.recent[0]

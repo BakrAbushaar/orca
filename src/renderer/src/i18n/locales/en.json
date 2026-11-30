@@ -23478,6 +23478,7 @@
         "tokensToday": "Tokens today",
         "tokensSaved": "Saved, all time",
         "latestBot": "Latest: {{bot}}",
+        "localTeamRun": "local bot on the Mac",
         "allUsage": "All usage in Stats & Usage",
         "agents": "Agents",
         "agentCounts": "{{working}} working · {{needsYou}} need you · {{done}} done",
