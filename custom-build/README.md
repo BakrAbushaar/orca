@@ -57,8 +57,10 @@ See them with `git log --oneline $(git describe --tags --abbrev=0 --match "v*" -
 Orca's own updater is off in this build: it would install the official release over these
 features. Instead:
 
-1. **`C:\AI\update-orca.ps1`** (also runs daily at 04:00 as the _Orca custom update_ scheduled
-   task). Fetches upstream tags, rebases `custom` onto the newest release (tagging a backup first),
+0. The _Orca custom update_ scheduled task runs `update-orca.ps1 -CheckOnly` at 09:00 and 17:00.
+   It changes nothing; it shows a toast, once per version, when a newer release's Windows
+   installer is out. You start the update yourself.
+1. **`C:\AI\update-orca.ps1`**. Fetches upstream tags, rebases `custom` onto the newest release (tagging a backup first),
    builds `out/`, downloads and signature-checks the official installer when the version changed,
    and stages it all in `C:\AI\orca\staged`. Orca keeps running. A toast says when it's ready.
 2. **`C:\AI\install-orca.ps1`**, from a normal PowerShell window (it closes Orca). Runs the
