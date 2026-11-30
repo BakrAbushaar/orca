@@ -105,6 +105,12 @@ export function nativeChatToolLineLabel(
       if (plainCommand?.trim() === fullCommand) {
         commandDetail = plainCommand === target ? null : plainCommand
       }
+      // The agent's own words for the command read cleaner; the exact command opens under the arrow.
+      const description = nativeChatToolInputText(call.input, 'description')
+      if (description) {
+        target = description
+        commandDetail = fullCommand
+      }
     }
     if (running) {
       verb = 'running'
