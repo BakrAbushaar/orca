@@ -340,9 +340,9 @@
   /* The working-state yellow every agent working/monitoring glyph paints. */
   --agent-working: var(--color-yellow-500);
   /* The Session tab's process flow: where work is moving, and where it has stalled or waits on you. */
-  /* Claude's coral for work in motion; yellow, apart from it, for a step that needs a look. */
-  --process-flow-live: #c96442;
-  --process-flow-attention: var(--color-yellow-600);
+  /* The chart blue for work in motion; amber for a step that needs a look. */
+  --process-flow-live: var(--chart-2);
+  --process-flow-attention: var(--color-amber-500);
   /* Legible weight for text/glyphs on a tinted --agent-question surface. */
   --agent-question-text: var(--color-orange-700);
   /* Answer card edge and the outline shared by its option tiles, badges, answer field and Skip. */
@@ -505,8 +505,8 @@
   --ai-action-accent: var(--color-violet-400);
   --agent-question: var(--color-orange-500);
   --agent-question-text: var(--color-orange-300);
-  --process-flow-live: #d97757;
-  --process-flow-attention: var(--color-yellow-400);
+  --process-flow-live: var(--chart-2);
+  --process-flow-attention: var(--color-amber-400);
   --question-card-border-mix: 16%;
   --question-option-border-mix: 12%;
   --unread: var(--color-blue-400);
@@ -2656,16 +2656,18 @@ html.native-shell .app-layout {
   animation: none;
 }
 
-/* The process flow's current step breathes a halo and its incoming edge flows; done steps settle via transitions. */
+/* The process flow's current step glows and breathes, its incoming edge flows; passed steps keep the tone's outline. */
 @keyframes process-flow-halo {
   50% {
-    box-shadow: 0 0 0 1px var(--process-flow-tone);
+    box-shadow:
+      0 0 0 0.5px var(--process-flow-tone),
+      0 0 2px color-mix(in srgb, var(--process-flow-tone) 40%, transparent);
   }
 }
 
 @keyframes process-flow-edge {
   to {
-    stroke-dashoffset: -10;
+    stroke-dashoffset: -9;
   }
 }
 
@@ -2682,59 +2684,30 @@ html.native-shell .app-layout {
 }
 
 .process-flow-step[data-state='done'] {
-  border-color: color-mix(in srgb, var(--process-flow-tone) 32%, var(--border));
+  border-color: var(--process-flow-tone);
 }
 
 .process-flow-step[data-state='now'] {
   border-color: var(--process-flow-tone);
   box-shadow:
-    0 0 0 1px var(--process-flow-tone),
-    0 0 14px color-mix(in srgb, var(--process-flow-tone) 45%, transparent);
-  animation: process-flow-halo 1.6s ease-in-out infinite;
+    0 0 0 0.8px var(--process-flow-tone),
+    0 0 9px color-mix(in srgb, var(--process-flow-tone) 75%, transparent);
+  animation: process-flow-halo 1.2s ease-in-out infinite;
 }
 
 .process-flow-edge[data-state='now'] {
-  stroke-dasharray: 4 6;
-  animation: process-flow-edge 0.8s linear infinite;
-}
-
-/* Claude Code's working spark: the glyph cycles where the work sits. */
-@keyframes process-flow-spark {
-  0% {
-    content: '·';
-  }
-  17% {
-    content: '✢';
-  }
-  33% {
-    content: '✳';
-  }
-  50% {
-    content: '✶';
-  }
-  67% {
-    content: '✻';
-  }
-  83% {
-    content: '✽';
-  }
-}
-
-.process-flow-spark::before {
-  content: '✻';
-  animation: process-flow-spark 1.2s steps(1, end) infinite;
+  stroke-dasharray: 5 4;
+  animation: process-flow-edge 0.6s linear infinite;
 }
 
 .process-flow-step[data-animation-offscreen],
-.process-flow-edge[data-animation-offscreen],
-.process-flow-spark[data-animation-offscreen]::before {
+.process-flow-edge[data-animation-offscreen] {
   animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .process-flow-step,
-  .process-flow-edge,
-  .process-flow-spark::before {
+  .process-flow-edge {
     animation: none !important;
     transition: none;
   }

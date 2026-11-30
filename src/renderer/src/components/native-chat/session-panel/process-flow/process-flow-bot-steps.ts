@@ -53,6 +53,7 @@ export function botSteps(run: LocalTeamSessionRow, input: ProcessFlowInput): Pro
       ),
       state: 'now',
       tone,
+      hop: 'HTTP',
       facts: [
         [
           t('components.native-chat.sessionPanel.flow.tokensIn', 'Tokens in'),

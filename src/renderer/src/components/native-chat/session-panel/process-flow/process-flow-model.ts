@@ -12,32 +12,19 @@ import type {
   ProcessFlowTone
 } from './process-flow-types'
 import { terminalFlowParts } from './process-flow-terminal-steps'
+import { botProfileFromInput, modelHop, toolStepText } from './process-flow-step-text'
 
 const LOCAL_TEAM_TOOL = 'hermes-team'
 const COLUMN_ORDER = (id: ProcessFlowColumnId): number =>
-  id === 'here' ? 0 : id.startsWith('host:') ? 1 : id === 'cloud' ? 2 : 3
-
-function botProfileFromInput(toolInput: string | undefined): string | null {
-  return toolInput ? (/"bot"\s*:\s*"([\w-]+)"/.exec(toolInput)?.[1] ?? null) : null
-}
-
-/** mcp__hermes-team__ask_bot reads as "ask_bot", detailed "deep · <task>"; other tools keep their input. */
-function toolStepText(toolName: string, toolInput = ''): { title: string; detail: string } {
-  const mcp = /^mcp__(.+?)__(.+)$/.exec(toolName)
-  if (!mcp) {
-    return { title: toolName, detail: toolInput }
-  }
-  const bot = botProfileFromInput(toolInput)
-  const task = /"task"\s*:\s*"([^"]*)/.exec(toolInput)?.[1]
-  const detail = bot ? [bot, task].filter(Boolean).join(' · ') : toolInput || mcp[1]!
-  return { title: mcp[2]!, detail }
-}
+  id === 'here' ? 0 : id === 'cloud' ? 1 : id === 'models' ? 2 : 3
+// Every flow keeps these columns in place, so switching flows never moves the machines.
+const FIXED_COLUMNS: readonly ProcessFlowColumnId[] = ['here', 'cloud', 'models']
 
 function columnsFor(
   steps: readonly ProcessFlowStep[],
   labelOf: (id: ProcessFlowColumnId) => string
 ) {
-  const ids = [...new Set(steps.map((step) => step.column))]
+  const ids = [...new Set([...FIXED_COLUMNS, ...steps.map((step) => step.column)])]
   return ids
     .sort((a, b) => COLUMN_ORDER(a) - COLUMN_ORDER(b))
     .map((id) => ({ id, label: labelOf(id) }))
@@ -75,6 +62,7 @@ function agentFlow(
     {
       id: 'agent',
       column: hostColumn,
+      hop: agent.host ? 'SSH' : undefined,
       title: agent.workspace ?? agent.agentLabel,
       detail:
         agent.subagents > 0
@@ -101,6 +89,7 @@ function agentFlow(
     {
       id: 'model',
       column: agent.thinksOn,
+      hop: modelHop(agent),
       title: modelTitle,
       detail: thinking
         ? t('components.native-chat.sessionPanel.flow.thinking', 'thinking')
@@ -164,6 +153,7 @@ function agentFlow(
     {
       id: 'model-after',
       column: agent.thinksOn,
+      hop: modelHop(agent),
       title: modelTitle,
       detail: t('components.native-chat.sessionPanel.flow.readsResult', 'reads the result'),
       state: 'next',
