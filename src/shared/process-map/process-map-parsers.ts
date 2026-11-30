@@ -38,19 +38,20 @@ export function parseSshCommandLine(command: string): SshDestination | null {
     if (!token.startsWith('-') || token === '-') {
       break
     }
-    const letter = token.at(-1)!
-    // A flag cluster like `-tt` takes no value; `-p22` carries its value inline.
-    if (token.length === 2 && SSH_OPTIONS_WITH_VALUE.has(letter)) {
-      if (letter === 'l') {
-        user = tokens[index + 1] ?? null
-      }
-      index += 2
+    // getopt rules: in a cluster like `-tt`, `-vp 22` or `-p22`, the first letter that takes a
+    // value ends the cluster; the rest of the token is that value, or else the next argument is.
+    const letters = token.slice(1)
+    const valueAt = [...letters].findIndex((letter) => SSH_OPTIONS_WITH_VALUE.has(letter))
+    if (valueAt === -1) {
+      index += 1
       continue
     }
-    if (token.startsWith('-l') && token.length > 2) {
-      user = token.slice(2)
+    const inline = letters.slice(valueAt + 1)
+    const value = inline || (tokens[index + 1] ?? null)
+    if (letters[valueAt] === 'l') {
+      user = value
     }
-    index += 1
+    index += inline ? 1 : 2
   }
   const destination = tokens[index]
   if (!destination) {
