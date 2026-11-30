@@ -36,6 +36,8 @@ function liveToolLabel(tool: NativeChatActiveToolDescriptor, t: Translate = tran
       return t('components.native-chat.liveTool.runningPreview', 'Running {{preview}}', {
         preview: tool.preview
       })
+    case 'described':
+      return tool.preview
     case 'runningCommand':
       return t('components.native-chat.liveTool.runningCommand', 'Running a command')
     case 'runningNamedPreview':
