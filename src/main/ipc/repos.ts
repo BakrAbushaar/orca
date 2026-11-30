@@ -6,6 +6,7 @@ import { registerRepoCatalogHandlers } from './repos/repo-catalog-handlers'
 import { registerProjectGroupHandlers } from './repos/project-group-handlers'
 import { registerFolderWorkspaceHandlers } from './repos/folder-workspace-handlers'
 import type { OrcaRuntimeService } from '../runtime/orca-runtime'
+import { startClaudeProjectFolderSync } from '../claude/claude-project-folder-sync'
 
 const PROJECT_HOST_SETUP_CHANNELS = [
   'projectHostSetups:create',
@@ -100,6 +101,11 @@ export function registerRepoHandlers(
       repo: Parameters<typeof runtime.repositoryForkBackfill.resolve>[0]
     ) => runtime.repositoryForkBackfill.resolve(repo)
   }
+  startClaudeProjectFolderSync({
+    mainWindow,
+    store,
+    enqueueMetadata: metadata.enqueueRepositoryMetadata
+  })
   registerProjectGroupHandlers(mainWindow, store, runtime)
   registerFolderWorkspaceHandlers(mainWindow, store, runtime)
   registerLazyIpcHandleGroup(PROJECT_HOST_SETUP_CHANNELS, async (ipc) => {

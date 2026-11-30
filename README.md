@@ -21,6 +21,13 @@ install it, and how it stays up to date. The official Orca README starts after t
   also reads Hermes plans (ACP plan updates) and Claude Code's TaskCreate/TaskUpdate calls, not
   only TodoWrite and update_plan. Every chat that may act also gets a short instruction to plan
   multi-step work with its task or todo tool, so the checklist shows up for Claude and Hermes.
+- **Claude-style task progress.** The docked checklist reads like Claude's: a progress bar and
+  count in the header, a dashed ring for waiting steps, a spinner on the running step and a check
+  when it is done. Works for Claude and Hermes (local model) chats alike.
+- **Claude chats share Orca's folders.** Every folder a Claude Code chat ran in (CLI or the Claude
+  desktop app) is added to Orca as a project at startup and every 5 minutes, so the AI Vault lists
+  those chats beside Orca's and they can be resumed here. Scratch and temp folders are skipped, and
+  a folder removed from Orca is not added back.
 - **Readable command steps.** A command the agent described shows its description ("Check bun
   binary size") on the step row and the live line; the arrow opens the exact command and output.
 - **No Git Bash warning.** Orca marks its Claude hooks as PowerShell when Git Bash isn't
