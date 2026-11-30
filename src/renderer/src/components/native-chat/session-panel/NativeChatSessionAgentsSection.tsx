@@ -11,8 +11,14 @@ import { formatAgentTypeLabel } from '../../../../../shared/agent-status/present
 import { parsePaneKey } from '../../../../../shared/workspace-layout/stable-pane-id'
 import { formatSessionElapsed } from './session-panel-format'
 import { summarizeAgentFleet, type AgentFleetRow } from './session-panel-agent-fleet'
+import type { LocalTeamSessionRow } from '../../../../../shared/local-team-usage/local-team-usage-types'
+import { localTeamRunning } from './session-panel-local-team'
+import { useLocalTeamSummary } from './use-local-team-summary'
 
 const SHOWN_ROWS = 6
+// The hermes-team MCP server's tools; a chat calling one is waiting on a local bot.
+const LOCAL_TEAM_TOOL = 'hermes-team'
+const NO_RUNS: LocalTeamSessionRow[] = []
 
 const readAgentStatuses = () => useAppStore.getState().agentStatusByPaneKey.values()
 
@@ -89,26 +95,64 @@ function AgentFleetRowItem({ row, now }: { row: AgentFleetRow; now: number }): R
   )
 }
 
+function LocalTeamRunRowItem({
+  run,
+  now
+}: {
+  run: LocalTeamSessionRow
+  now: number
+}): React.JSX.Element {
+  const t = useTranslate()
+  const detail =
+    run.title ?? t('components.native-chat.sessionPanel.localTeamRun', 'local bot on the Mac')
+  return (
+    <li
+      data-native-chat-session-local-run=""
+      className="flex min-w-0 items-center gap-2 px-1 py-1 text-xs"
+      title={run.model ? `${detail} · ${run.model}` : detail}
+    >
+      <AgentStateDot state="working" size="sm" title={null} />
+      <AgentIcon agent="hermes" size={12} />
+      <span className="min-w-0 flex-1 truncate">
+        <span className="text-foreground">{run.profile}</span>
+        <span className="text-muted-foreground"> · {detail}</span>
+      </span>
+      <span className="shrink-0 tabular-nums text-muted-foreground">
+        {formatSessionElapsed(now - run.startedAt * 1000)}
+      </span>
+    </li>
+  )
+}
+
 /** How many agents are working or waiting on you across every workspace, and which ones. */
 export function NativeChatSessionAgentsSection(): React.JSX.Element {
   const t = useTranslate()
   const revision = useAgentStatusRevision()
   // A slow tick keeps stale statuses decaying; while anything runs, rows tick each second.
   const slow = useNow(30_000)
-  const anyBusy = useMemo(
-    () => summarizeAgentFleet(readAgentStatuses(), slow).busy.length > 0,
+  const { anyBusy, waitingOnBot } = useMemo(
+    () => {
+      const busy = summarizeAgentFleet(readAgentStatuses(), slow).busy
+      return {
+        anyBusy: busy.length > 0,
+        waitingOnBot: busy.some((row) => row.entry.toolName?.includes(LOCAL_TEAM_TOOL) ?? false)
+      }
+    },
     // The status map is read live; the revision is what changes when it does.
     // oxlint-disable-next-line react-hooks/exhaustive-deps
     [revision, slow]
   )
-  const fast = useNow(1_000, anyBusy)
-  const now = anyBusy ? fast : slow
+  const localTeam = useLocalTeamSummary(waitingOnBot)
+  const runs = localTeam ? localTeamRunning(localTeam, slow) : NO_RUNS
+  const fast = useNow(1_000, anyBusy || runs.length > 0)
+  const now = anyBusy || runs.length > 0 ? fast : slow
   const fleet = useMemo(
     () => summarizeAgentFleet(readAgentStatuses(), now),
     // oxlint-disable-next-line react-hooks/exhaustive-deps
     [revision, now]
   )
-  const hidden = fleet.busy.length - SHOWN_ROWS
+  const shownRuns = runs.slice(0, Math.max(0, SHOWN_ROWS - Math.min(fleet.busy.length, SHOWN_ROWS)))
+  const hidden = fleet.busy.length + runs.length - SHOWN_ROWS
   return (
     <section data-native-chat-session-agents="" className="space-y-1.5 px-3 py-2.5">
       <h3 className="flex items-baseline justify-between gap-2 text-sm">
@@ -120,17 +164,20 @@ export function NativeChatSessionAgentsSection(): React.JSX.Element {
             'components.native-chat.sessionPanel.agentCounts',
             '{{working}} working · {{needsYou}} need you · {{done}} done',
             {
-              working: String(fleet.working),
+              working: String(fleet.working + runs.length),
               needsYou: String(fleet.needsYou),
               done: String(fleet.done)
             }
           )}
         </span>
       </h3>
-      {fleet.busy.length > 0 ? (
+      {fleet.busy.length > 0 || runs.length > 0 ? (
         <ul className="-mx-1">
           {fleet.busy.slice(0, SHOWN_ROWS).map((row) => (
             <AgentFleetRowItem key={row.paneKey} row={row} now={now} />
+          ))}
+          {shownRuns.map((run) => (
+            <LocalTeamRunRowItem key={`${run.profile}:${run.id}`} run={run} now={now} />
           ))}
         </ul>
       ) : (
