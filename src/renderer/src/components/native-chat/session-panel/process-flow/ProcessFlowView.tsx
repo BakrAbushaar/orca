@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
-import type { ProcessFlow } from './process-flow-types'
+import type { ProcessFlow, ProcessFlowReveal } from './process-flow-types'
 import { ProcessFlowDiagram } from './ProcessFlowDiagram'
 
 /** The running flows as chips, and the picked one drawn across its machines. */
@@ -10,7 +10,7 @@ export function ProcessFlowView({
   onReveal
 }: {
   flows: readonly ProcessFlow[]
-  onReveal?: (paneKey: string) => void
+  onReveal?: (target: ProcessFlowReveal) => void
 }): React.JSX.Element | null {
   const t = useTranslate()
   const [pickedId, setPickedId] = useState<string | null>(null)
