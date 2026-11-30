@@ -17,6 +17,7 @@ import { registerLazyCrashReportingHandlers } from '../crash-reporting/lazy-cras
 import { registerStatsHandlers } from '../stats'
 import { registerLazyRateLimitHandlers } from '../lazy-rate-limits-handlers'
 import { registerLazyLocalTeamUsageHandlers } from '../lazy-local-team-usage-handlers'
+import { registerLazyProcessMapHandlers } from '../lazy-process-map-handlers'
 import { registerLazyHermesConnectorsHandlers } from '../lazy-hermes-connectors-handlers'
 import { registerRuntimeHandlers } from '../runtime'
 import { registerRuntimeHostHandlers } from './runtime-host-handler-registration'
@@ -113,6 +114,7 @@ export async function registerCoreHandlers(
     registerLazyAccountAndDiagnosticIpcHandlers(rateLimits)
     registerLazyRateLimitHandlers(rateLimits, codexAccounts, () => store.getSettings())
     registerLazyLocalTeamUsageHandlers()
+    registerLazyProcessMapHandlers()
     registerLazyHermesConnectorsHandlers()
     registerGitHubHandlers(store, stats, runtime)
     registerLazyGitLabHandlers(store)

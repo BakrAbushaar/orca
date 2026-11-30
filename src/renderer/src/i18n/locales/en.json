@@ -23380,7 +23380,24 @@
           "stateNow": "Here now",
           "stateNext": "Not reached yet",
           "state": "State",
-          "flows": "Running flows"
+          "flows": "Running flows",
+          "terminal": "Terminal",
+          "folder": "Folder",
+          "title": "Title",
+          "connection": "Connection",
+          "command": "Command",
+          "remote": "remote command"
+        },
+        "machines": {
+          "unreachable": "Not reachable",
+          "noModel": "no model loaded",
+          "guests": "{{up}} of {{count}} running",
+          "services": "{{up}}/{{count}} services up",
+          "model": "Model: {{model}}",
+          "title": "Machines",
+          "reachable": "{{up}} of {{count}} reachable",
+          "invalid": "The machine list has an error: {{error}}",
+          "empty": "List your machines in this file to see their state here."
         }
       }
     },
