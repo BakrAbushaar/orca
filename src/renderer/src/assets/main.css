@@ -343,8 +343,9 @@
   /* High-contrast amber ink for thin working/monitoring glyphs on light/dark cards. */
   --agent-working-text: var(--color-amber-700);
   /* The Session tab's process flow: where work is moving, and where it has stalled or waits on you. */
-  --process-flow-live: var(--color-emerald-500);
-  --process-flow-attention: var(--agent-question);
+  /* Claude's coral for work in motion; yellow, apart from it, for a step that needs a look. */
+  --process-flow-live: #c96442;
+  --process-flow-attention: var(--color-yellow-600);
   /* Legible weight for text/glyphs on a tinted --agent-question surface. */
   --agent-question-text: var(--color-orange-700);
   /* Answer card edge and the outline shared by its option tiles, badges, answer field and Skip. */
@@ -510,8 +511,8 @@
   --agent-question: var(--color-orange-500);
   --agent-working-text: var(--color-yellow-400);
   --agent-question-text: var(--color-orange-300);
-  --process-flow-live: var(--color-emerald-400);
-  --process-flow-attention: var(--agent-question);
+  --process-flow-live: #d97757;
+  --process-flow-attention: var(--color-yellow-400);
   --question-card-border-mix: 16%;
   --question-option-border-mix: 12%;
   --unread: var(--color-blue-400);
@@ -2937,14 +2938,43 @@ html.native-shell .app-layout {
   animation: process-flow-edge 0.8s linear infinite;
 }
 
+/* Claude Code's working spark: the glyph cycles where the work sits. */
+@keyframes process-flow-spark {
+  0% {
+    content: '·';
+  }
+  17% {
+    content: '✢';
+  }
+  33% {
+    content: '✳';
+  }
+  50% {
+    content: '✶';
+  }
+  67% {
+    content: '✻';
+  }
+  83% {
+    content: '✽';
+  }
+}
+
+.process-flow-spark::before {
+  content: '✻';
+  animation: process-flow-spark 1.2s steps(1, end) infinite;
+}
+
 .process-flow-step[data-animation-offscreen],
-.process-flow-edge[data-animation-offscreen] {
+.process-flow-edge[data-animation-offscreen],
+.process-flow-spark[data-animation-offscreen]::before {
   animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .process-flow-step,
-  .process-flow-edge {
+  .process-flow-edge,
+  .process-flow-spark::before {
     animation: none !important;
     transition: none;
   }
