@@ -1,7 +1,7 @@
 # Custom features and bug fixes
 
 This is a fork of [stablyai/orca](https://github.com/stablyai/orca). The `custom` branch is the
-newest official release (currently **v1.4.283**) plus the changes below, installed on top of the
+newest official release (currently **v1.4.284**) plus the changes below, installed on top of the
 official app as a custom build. [custom-build/README.md](custom-build/README.md) explains the branches, how to build and
 install it, and how it stays up to date. The official Orca README starts after this section.
 
