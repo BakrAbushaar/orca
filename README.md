@@ -24,6 +24,10 @@ install it, and how it stays up to date. The official Orca README starts after t
 - **Claude-style task progress.** The docked checklist reads like Claude's: a progress bar and
   count in the header, a dashed ring for waiting steps, a spinner on the running step and a check
   when it is done. Works for Claude and Hermes (local model) chats alike.
+- **Agent tree.** When a chat starts several subagents, they show as a tree that stays open while
+  they work: each agent's name, role and tokens, then its model, effort and the tool it is running
+  (or its result) on the line under it. Older rows fold behind "+N more agents". Hermes'
+  `delegate_task` children show there too, with their goals, roles, results and failures.
 - **Claude chats share Orca's folders.** Every folder a Claude Code chat ran in (CLI or the Claude
   desktop app) is added to Orca as a project at startup and every 5 minutes, so the AI Vault lists
   those chats beside Orca's and they can be resumed here. Scratch and temp folders are skipped, and
