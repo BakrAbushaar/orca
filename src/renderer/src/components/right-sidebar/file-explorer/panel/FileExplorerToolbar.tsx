@@ -6,9 +6,20 @@ import {
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuSeparator,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
+import {
+  setFileExplorerRightColumn,
+  useFileExplorerRightColumn,
+  type FileExplorerRightColumn
+} from './file-explorer-right-column'
+import { useRightColumnLabel } from './FileExplorerColumnHeaders'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { WorktreeOpenInMenuItems } from '@/components/sidebar/workspace-actions/open/WorktreeOpenInMenu'
 import { translate } from '@/i18n/i18n'
@@ -71,6 +82,8 @@ export function FileExplorerToolbar({
 }: FileExplorerToolbarProps): React.JSX.Element {
   const t = useTranslate()
   const toggleDotfilesShortcut = useOptionalShortcutLabel('fileExplorer.toggleDotfiles')
+  const rightColumn = useFileExplorerRightColumn()
+  const rightColumnLabel = useRightColumnLabel()
   return (
     <div className="flex h-7 min-h-7 items-center gap-1.5 px-2">
       <span
@@ -188,6 +201,25 @@ export function FileExplorerToolbar({
               )}
             </DropdownMenuCheckboxItem>
           ) : null}
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger>
+              {t('fileExplorer.columns.rightColumn', 'Right Column')}
+            </DropdownMenuSubTrigger>
+            <DropdownMenuSubContent>
+              <DropdownMenuRadioGroup
+                value={rightColumn}
+                onValueChange={(value) =>
+                  setFileExplorerRightColumn(value as FileExplorerRightColumn)
+                }
+              >
+                {(['date', 'size', 'lines', 'off'] as const).map((column) => (
+                  <DropdownMenuRadioItem key={column} value={column}>
+                    {rightColumnLabel(column)}
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
           {hostOnly ? null : (
             <>
               <DropdownMenuSeparator />

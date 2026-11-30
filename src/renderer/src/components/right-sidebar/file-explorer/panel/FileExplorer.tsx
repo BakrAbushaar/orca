@@ -24,6 +24,8 @@ import {
 import { FileExplorerBackgroundMenu } from './FileExplorerBackgroundMenu'
 import { FileExplorerFilesTreePane } from '../tree/FileExplorerFilesTreePane'
 import { FileExplorerToolbar } from './FileExplorerToolbar'
+import { FileExplorerBranchRow } from './FileExplorerBranchRow'
+import { FileExplorerColumnHeaders } from './FileExplorerColumnHeaders'
 import { folderRelativePathToIncludeGlob } from '../content-search/file-search-include-pattern'
 import {
   FileExplorerSearchPane,
@@ -256,6 +258,7 @@ function FileExplorerFiles(): React.JSX.Element {
           showDotfiles={showDotfiles}
           onToggleDotfiles={handleToggleDotfiles}
         />
+        {activeRepoSupportsGit ? <FileExplorerBranchRow /> : null}
         {activeWorktree?.isSparse && (
           <FileExplorerScopeNotice
             rootSelect={
@@ -292,26 +295,31 @@ function FileExplorerFiles(): React.JSX.Element {
           rowActions={nameRowActions}
           tree={
             // Kept mounted under results so clearing the query restores its scroll and caches.
-            <FileExplorerFilesTreePane
-              displayRootPath={displayRootPath}
-              activeRepo={activeRepo}
-              worktreePath={worktreePath}
-              explorerView={treeView}
-              activeFileId={activeFileId}
-              tree={tree}
-              selection={selection}
-              paneState={paneState}
-              rowProjection={rowProjection}
-              ignoredByRelativePath={ignoredByRelativePath}
-              rowExpandedPaths={rowExpandedPaths}
-              visibleRowCount={visibleRowCount}
-              handleExplorerBackgroundContextMenuCapture={
-                handleExplorerBackgroundContextMenuCapture
-              }
-              handleExplorerBackgroundDoubleClick={handleExplorerBackgroundDoubleClick}
-              wslHostUnavailable={wslHostUnavailable}
-              stoppedWslHost={stoppedWslHost}
-            />
+            <div className="flex h-full flex-col">
+              <FileExplorerColumnHeaders />
+              <div className="relative min-h-0 flex-1">
+                <FileExplorerFilesTreePane
+                  displayRootPath={displayRootPath}
+                  activeRepo={activeRepo}
+                  worktreePath={worktreePath}
+                  explorerView={treeView}
+                  activeFileId={activeFileId}
+                  tree={tree}
+                  selection={selection}
+                  paneState={paneState}
+                  rowProjection={rowProjection}
+                  ignoredByRelativePath={ignoredByRelativePath}
+                  rowExpandedPaths={rowExpandedPaths}
+                  visibleRowCount={visibleRowCount}
+                  handleExplorerBackgroundContextMenuCapture={
+                    handleExplorerBackgroundContextMenuCapture
+                  }
+                  handleExplorerBackgroundDoubleClick={handleExplorerBackgroundDoubleClick}
+                  wslHostUnavailable={wslHostUnavailable}
+                  stoppedWslHost={stoppedWslHost}
+                />
+              </div>
+            </div>
           }
         />
       </div>

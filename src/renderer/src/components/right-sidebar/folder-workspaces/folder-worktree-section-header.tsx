@@ -23,19 +23,28 @@ type FolderWorktreeSectionHeaderProps = {
   actionsSlotRef: (element: HTMLDivElement | null) => void
 }
 
-function AheadBehind({ ahead, behind }: { ahead?: number; behind?: number }): React.JSX.Element {
+export function AheadBehind({
+  ahead,
+  behind,
+  showZero = false
+}: {
+  ahead?: number
+  behind?: number
+  /** Keep both arrows when a count is 0, so the branch row's layout holds still. */
+  showZero?: boolean
+}): React.JSX.Element {
   return (
     <>
-      {!!ahead && (
+      {(showZero || !!ahead) && (
         <span className="flex shrink-0 items-center tabular-nums">
           <ArrowUp className="size-3" />
-          {ahead}
+          {ahead ?? 0}
         </span>
       )}
-      {!!behind && (
+      {(showZero || !!behind) && (
         <span className="flex shrink-0 items-center tabular-nums">
           <ArrowDown className="size-3" />
-          {behind}
+          {behind ?? 0}
         </span>
       )}
     </>
