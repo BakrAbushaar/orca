@@ -7,6 +7,7 @@ import {
   type NativeHookFormOptions
 } from './hook-settings'
 import { CLAUDE_PRE_TOOL_USE_ANSWER_WAIT_SECONDS } from './claude-hook-decision-script'
+import { isGitBashAvailable } from '../../pty/shell-startup/git-bash'
 
 // Why 130 s: a worker's request waits up to Orca's 122 s hold, past Claude's own 2:00 auto-block.
 const CLAUDE_PERMISSION_HOOK_TIMEOUT_SECONDS = 130
@@ -22,7 +23,10 @@ export function getManagedEventHook(
   options: NativeHookFormOptions = {}
 ): HookCommandConfig {
   if (process.platform === 'win32') {
-    return getManagedLifecycleHook(scriptPath, settings, nativeHookPath, options)
+    return withPowerShellMark(
+      getManagedLifecycleHook(scriptPath, settings, nativeHookPath, options),
+      settings
+    )
   }
   const hook = getPosixManagedEventHook(eventName, scriptPath)
   return eventName === 'PermissionRequest'
@@ -48,6 +52,16 @@ export function getInstalledManagedEventHookForms(
         form(exePath)
       ]
     : [form(null)]
+}
+
+/** Without Git Bash, Claude runs an unmarked hook in PowerShell anyway but warns at every session start. */
+function withPowerShellMark(
+  hook: HookCommandConfig,
+  settings: typeof CLAUDE_HOOK_SETTINGS
+): HookCommandConfig {
+  return settings.configDirName === '.claude' && !hook.shell && !hook.args && !isGitBashAvailable()
+    ? { ...hook, shell: 'powershell' }
+    : hook
 }
 
 /** The POSIX managed entry, local or remote; PreToolUse outlasts the script's wait for Orca. */
