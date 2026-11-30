@@ -14,6 +14,10 @@ import { summarizeAgentFleet, type AgentFleetRow } from './session-panel-agent-f
 import type { LocalTeamSessionRow } from '../../../../../shared/local-team-usage/local-team-usage-types'
 import { localTeamRunning } from './session-panel-local-team'
 import { useLocalTeamSummary } from './use-local-team-summary'
+import { translateLocalExecutionHostLabel } from '@/runtime/hosts/display/execution-host-label'
+import { buildProcessFlows } from './process-flow/process-flow-model'
+import { processFlowAgents } from './process-flow/process-flow-agents'
+import { ProcessFlowView } from './process-flow/ProcessFlowView'
 
 const SHOWN_ROWS = 6
 // The hermes-team MCP server's tools; a chat calling one is waiting on a local bot.
@@ -143,7 +147,10 @@ export function NativeChatSessionAgentsSection(): React.JSX.Element {
     [revision, slow]
   )
   const localTeam = useLocalTeamSummary(waitingOnBot)
-  const runs = localTeam ? localTeamRunning(localTeam, slow) : NO_RUNS
+  const runs = useMemo(
+    () => (localTeam ? localTeamRunning(localTeam, slow) : NO_RUNS),
+    [localTeam, slow]
+  )
   const fast = useNow(1_000, anyBusy || runs.length > 0)
   const now = anyBusy || runs.length > 0 ? fast : slow
   const fleet = useMemo(
@@ -151,10 +158,38 @@ export function NativeChatSessionAgentsSection(): React.JSX.Element {
     // oxlint-disable-next-line react-hooks/exhaustive-deps
     [revision, now]
   )
+  const flows = useMemo(
+    () =>
+      buildProcessFlows({
+        agents: processFlowAgents(fleet.busy, useAppStore.getState()),
+        runs,
+        now,
+        labels: {
+          here: translateLocalExecutionHostLabel(),
+          cloud: t('components.native-chat.sessionPanel.flow.cloud', 'Cloud'),
+          models: t('components.native-chat.sessionPanel.flow.models', 'Local models')
+        },
+        t
+      }),
+    [fleet, runs, now, t]
+  )
+  const revealPane = (paneKey: string): void => {
+    const entry = fleet.busy.find((row) => row.paneKey === paneKey)?.entry
+    const state = useAppStore.getState()
+    const worktree = entry?.worktreeId ? findWorktreeById(state, entry.worktreeId) : null
+    if (entry?.worktreeId && entry.tabId && worktree) {
+      revealDashboardAgent({
+        repoId: worktree.repoId,
+        worktreeId: entry.worktreeId,
+        tabId: entry.tabId,
+        leafId: parsePaneKey(paneKey)?.leafId ?? null
+      })
+    }
+  }
   const shownRuns = runs.slice(0, Math.max(0, SHOWN_ROWS - Math.min(fleet.busy.length, SHOWN_ROWS)))
   const hidden = fleet.busy.length + runs.length - SHOWN_ROWS
   return (
-    <section data-native-chat-session-agents="" className="space-y-1.5 px-3 py-2.5">
+    <section data-native-chat-session-agents="" className="space-y-2 px-3 py-2.5">
       <h3 className="flex items-baseline justify-between gap-2 text-sm">
         <span className="font-medium text-foreground">
           {t('components.native-chat.sessionPanel.agents', 'Agents')}
@@ -171,6 +206,7 @@ export function NativeChatSessionAgentsSection(): React.JSX.Element {
           )}
         </span>
       </h3>
+      <ProcessFlowView flows={flows} onReveal={revealPane} />
       {fleet.busy.length > 0 || runs.length > 0 ? (
         <ul className="-mx-1">
           {fleet.busy.slice(0, SHOWN_ROWS).map((row) => (
