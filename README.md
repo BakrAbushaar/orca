@@ -17,6 +17,17 @@ install it, and how it stays up to date. The official Orca README starts after t
   as a compact command row with Run and Copy. Run opens a new terminal and runs the command, in
   the shell the block is written for (PowerShell blocks in Windows PowerShell, cmd blocks in
   cmd.exe). Run only appears once the block has finished streaming.
+- **Plan checklist for Claude and Hermes.** The task list above the composer opens by default and
+  also reads Hermes plans (ACP plan updates) and Claude Code's TaskCreate/TaskUpdate calls, not
+  only TodoWrite and update_plan.
+
+### Desktop: right sidebar Explorer
+
+- **Branch row.** The branch, how many files changed, and ahead/behind its upstream.
+- **Right column.** Modified date by default; Size, Lines or None from the column header or the
+  More menu. Read only for the rows on screen, locally, over SSH or on a runtime.
+- **Agent activity.** Files the focused chat read or changed in its latest turn are tinted (green
+  for changes), the folders above them too, and running calls shimmer.
 
 ### Desktop: right sidebar Session tab
 
