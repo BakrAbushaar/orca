@@ -42,7 +42,8 @@ export function botSteps(run: LocalTeamSessionRow, input: ProcessFlowInput): Pro
       title:
         run.model && run.model !== 'current'
           ? run.model
-          : t('components.native-chat.sessionPanel.flow.loadedModel', 'Loaded model'),
+          : (input.loadedModel ??
+            t('components.native-chat.sessionPanel.flow.loadedModel', 'Loaded model')),
       detail: t(
         'components.native-chat.sessionPanel.flow.tokensSoFar',
         '{{tokens}} tokens so far',

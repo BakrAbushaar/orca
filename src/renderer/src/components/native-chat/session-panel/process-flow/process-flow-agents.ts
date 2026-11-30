@@ -5,7 +5,27 @@ import { getWorktreeExecutionHostId } from '../../../../../../shared/execution-h
 import { formatAgentTypeLabel } from '../../../../../../shared/agent-status/presentation/agent-type-label'
 import { sessionMenuHost } from '../../session-menu/native-chat-session-menu-hosts'
 import type { AgentFleetRow } from '../session-panel-agent-fleet'
-import type { ProcessFlowAgent } from './process-flow-types'
+import type { ProcessMapTerminal } from '../../../../../../shared/process-map/process-map-types'
+import type { ProcessFlowAgent, ProcessFlowTerminal } from './process-flow-types'
+
+/** This computer's terminals as flow inputs, minus agent panes (those are agent flows already). */
+export function processFlowTerminals(
+  terminals: readonly ProcessMapTerminal[],
+  state: AppState
+): ProcessFlowTerminal[] {
+  const agentPanes = new Set<string>()
+  for (const entry of state.agentStatusByPaneKey.values()) {
+    agentPanes.add(entry.paneKey)
+  }
+  return terminals
+    .filter((terminal) => !terminal.paneKey || !agentPanes.has(terminal.paneKey))
+    .map((terminal) => ({
+      ...terminal,
+      workspace: terminal.worktreeId
+        ? (findWorktreeById(state, terminal.worktreeId)?.displayName ?? null)
+        : null
+    }))
+}
 
 // Agents whose model runs on the local model server rather than a provider's cloud.
 const LOCAL_MODEL_AGENTS: ReadonlySet<string> = new Set(['hermes'])

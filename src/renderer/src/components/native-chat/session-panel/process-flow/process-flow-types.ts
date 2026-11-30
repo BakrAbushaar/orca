@@ -1,5 +1,6 @@
 import type { Translate } from '@/i18n/use-translate'
 import type { LocalTeamSessionRow } from '../../../../../../shared/local-team-usage/local-team-usage-types'
+import type { ProcessMapMachine } from '../../../../../../shared/process-map/process-map-types'
 
 /** `here` is this computer, `cloud` the provider APIs, `models` the local model server; hosts are `host:<id>`. */
 export type ProcessFlowColumnId = 'here' | 'cloud' | 'models' | `host:${string}`
@@ -26,8 +27,25 @@ export type ProcessFlow = {
   tone: ProcessFlowTone
   columns: ProcessFlowColumn[]
   steps: ProcessFlowStep[]
-  /** The agent pane a click on a step reveals, when the flow belongs to one. */
+  /** The pane a click on a step reveals, when the flow belongs to one. */
+  reveal?: ProcessFlowReveal
+}
+
+export type ProcessFlowReveal = { paneKey: string; worktreeId?: string }
+
+/** A terminal running something other than its idle shell. */
+export type ProcessFlowTerminal = {
+  sessionId: string
   paneKey?: string
+  worktreeId?: string
+  workspace: string | null
+  title: string
+  cwd: string
+  program: string
+  command: string
+  sshTarget: string | null
+  sshUser: string | null
+  sshRemoteCommand: string | null
 }
 
 export type ProcessFlowAgent = {
@@ -51,7 +69,11 @@ export type ProcessFlowAgent = {
 export type ProcessFlowInput = {
   agents: readonly ProcessFlowAgent[]
   runs: readonly LocalTeamSessionRow[]
+  terminals?: readonly ProcessFlowTerminal[]
+  machines?: readonly ProcessMapMachine[]
   now: number
   labels: { here: string; cloud: string; models: string }
   t: Translate
+  /** What the model server reports loaded; filled from the machine checks. */
+  loadedModel?: string | null
 }
