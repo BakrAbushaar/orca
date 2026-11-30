@@ -3,6 +3,7 @@ import { readAcpPermissionRequest } from '../protocol/acp-permission-requests'
 import { acpPermissionPresentation } from '../requests/acp-timeline-requests'
 import { acpReplyNoticeFailure } from './acp-reply-notice-failure'
 import type { AcpCompactionReply, AcpDialect, AcpRequestPresentation } from './acp-dialect'
+import { hermesToolSubagents } from './hermes-subagents'
 
 const TOOL_TITLE = /^([a-z][a-z0-9_]*)(?::\s+([\s\S]+)|$)/u
 const COMMAND_PREVIEW = /^\$ ([\s\S]+)$/u
@@ -97,6 +98,7 @@ export const HERMES_ACP_DIALECT: AcpDialect = {
   // A signed-out prompt replies with this sentence, then fails with a generic admitted_turn_failed.
   notification: (method, params) =>
     acpReplyNoticeFailure(method, params, NO_PROVIDER, { notSignedIn: true }),
+  toolSubagents: hermesToolSubagents,
   compactCommand: '/compress',
   // Orca's /compact runs /compress, and /reset would empty the session under the chat's transcript.
   withheldCommands: ['compress', 'reset'],

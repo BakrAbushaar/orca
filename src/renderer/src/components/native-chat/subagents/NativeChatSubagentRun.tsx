@@ -25,6 +25,7 @@ import {
   sayNativeChatSubagentGroupWith
 } from './native-chat-subagent-group-words-text'
 import { sayNativeChatSessionOptionTranslated as sayOption } from '../session/options/controls/native-chat-session-option-labels-text'
+import { NativeChatSubagentTree } from './NativeChatSubagentTree'
 
 /** Leaf so the shared 1s clock re-renders only the digits, never the roster. */
 export function SubagentElapsed({
@@ -143,8 +144,9 @@ export function NativeChatSubagentRun({
   const { working, headline, verdict, alertState, alert, clockStartedAt } = header
   const summary = alert === null ? verdict : `${verdict} +${alert}`
   return (
-    // Closed until the reader opens it: a turn can start many subagents, and the reply matters more.
+    // Open while they work, like a CLI's agent tree; it folds once every one has settled.
     <NativeChatEventRow
+      defaultOpen={working}
       icon={<Bot aria-hidden className="size-3.5" />}
       badge={
         working ? 'running' : (alertState ?? header.verdictState) === 'failed' ? 'failed' : null
@@ -154,9 +156,7 @@ export function NativeChatSubagentRun({
         disclosureId === undefined ? undefined : `subagent-roster:${disclosureId}:${block.groupId}`
       }
       detailsAreRows
-      details={
-        <NativeChatSubagentRows block={block} disclosureId={disclosureId} onOpen={onOpenSubagent} />
-      }
+      details={<NativeChatSubagentTree agents={block.agents} onOpen={onOpenSubagent} />}
     >
       <span className="text-chat-foreground">{headline}</span>
       <span className="tabular-nums">
