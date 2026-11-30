@@ -9,26 +9,11 @@ import type {
 } from './process-flow-types'
 
 const HEADER = 22
-const ROW = 50
-const STEP_HEIGHT = 36
-const GUTTER_PX = 6
+const ROW = 46
+const STEP_HEIGHT = 32
+const GUTTER_PX = 10
 
 type Placed = { step: ProcessFlowStep; x: number; y: number }
-
-/** A hop between machines names its link; steps on one machine need no label. */
-function hopLabel(from: ProcessFlowColumnId, to: ProcessFlowColumnId): string | null {
-  if (from === to) {
-    return null
-  }
-  const pair = [from, to]
-  if (pair.includes('cloud')) {
-    return 'API'
-  }
-  if (pair.includes('models')) {
-    return 'HTTP'
-  }
-  return pair.some((column) => column.startsWith('host:')) ? 'SSH' : null
-}
 
 function StepDetails({ step, machine }: { step: ProcessFlowStep; machine: string }) {
   const t = useTranslate()
@@ -64,19 +49,6 @@ function StepDetails({ step, machine }: { step: ProcessFlowStep; machine: string
       </dl>
       {step.note ? <p className="text-process-flow-attention">{step.note}</p> : null}
     </div>
-  )
-}
-
-/** Claude Code's working spark, in the step's tone. */
-export function ProcessFlowSpark({ tone }: { tone: ProcessFlowStep['tone'] }): React.JSX.Element {
-  return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        'process-flow-spark inline-block w-2.5 shrink-0 text-center leading-none',
-        tone === 'attention' ? 'text-process-flow-attention' : 'text-process-flow-live'
-      )}
-    />
   )
 }
 
@@ -161,9 +133,9 @@ export function ProcessFlowDiagram({
                   : to.step.tone === 'attention'
                     ? 'stroke-process-flow-attention'
                     : 'stroke-process-flow-live',
-                state === 'done' && 'opacity-50'
+                state === 'done' && 'opacity-65'
               )}
-              strokeWidth={1.25}
+              strokeWidth={1.3}
               vectorEffect="non-scaling-stroke"
             />
           )
@@ -171,14 +143,14 @@ export function ProcessFlowDiagram({
       </svg>
       {placed.slice(1).map((to, index) => {
         const from = placed[index]!
-        const label = hopLabel(from.step.column, to.step.column)
+        const label = from.step.column === to.step.column ? null : to.step.hop
         if (!label) {
           return null
         }
         return (
           <span
             key={`hop:${to.step.id}`}
-            className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-sm bg-card px-1 font-mono text-3xs text-muted-foreground"
+            className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-sm bg-card px-1 text-3xs whitespace-nowrap text-muted-foreground"
             style={{
               left: `${(from.x + to.x) / 2}%`,
               top: `${(from.y + STEP_HEIGHT + to.y) / 2}px`
@@ -200,8 +172,8 @@ export function ProcessFlowDiagram({
               aria-disabled={!reveal}
               onClick={reveal}
               className={cn(
-                'process-flow-step absolute flex flex-col justify-center rounded-md border border-border bg-card px-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:cursor-default',
-                step.state === 'next' && 'opacity-45',
+                'process-flow-step absolute flex flex-col justify-center rounded-md border border-border bg-muted px-1.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:cursor-default',
+                step.state === 'next' && 'opacity-35',
                 reveal && 'hover:bg-accent'
               )}
               style={{
@@ -211,12 +183,9 @@ export function ProcessFlowDiagram({
                 height: `${STEP_HEIGHT}px`
               }}
             >
-              <span className="flex min-w-0 items-center gap-1 text-2xs font-medium leading-4 text-foreground">
-                {step.state === 'now' ? <ProcessFlowSpark tone={step.tone} /> : null}
-                <span className="truncate">{step.title}</span>
-              </span>
+              <span className="truncate text-2xs leading-3.5 text-foreground">{step.title}</span>
               {step.detail ? (
-                <span className="truncate text-3xs leading-3.5 text-muted-foreground">
+                <span className="truncate text-3xs leading-3 text-muted-foreground">
                   {step.detail}
                 </span>
               ) : null}

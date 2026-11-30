@@ -19,6 +19,8 @@ export type ProcessFlowStep = {
   tone: ProcessFlowTone
   facts: readonly (readonly [label: string, value: string])[]
   note?: string
+  /** The link the edge into this step crosses ("Claude API", "HTTP", "SSH"); unlabelled when absent. */
+  hop?: string
 }
 
 export type ProcessFlow = {
