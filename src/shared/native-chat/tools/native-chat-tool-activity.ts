@@ -1,12 +1,15 @@
 // Shared tool activity/copy for direct English mobile rows and desktop i18n fallbacks.
 
 import { createToolInputDisplay } from './native-chat-tool-summary'
+import { nativeChatToolInputText } from './native-chat-tool-input-text'
 import { isToolCallBlock, type NativeChatBlock } from '../native-chat-types'
 
 type NativeChatToolCallBlock = Extract<NativeChatBlock, { type: 'tool-call' }>
 
 export const NATIVE_CHAT_TOOL_ACTIVITY_COPY = {
   runningPreview: 'Running {{preview}}',
+  /** A command the agent described in its own words: the words alone. */
+  described: '{{preview}}',
   runningCommand: 'Running command',
   runningNamedPreview: 'Running {{toolName}} {{preview}}',
   runningNamed: 'Running {{toolName}}',
@@ -45,7 +48,7 @@ export function isCommandToolName(name: string): boolean {
 }
 
 export type NativeChatActiveToolDescriptor = {
-  key: 'runningPreview' | 'runningCommand' | 'runningNamedPreview' | 'runningNamed'
+  key: 'runningPreview' | 'described' | 'runningCommand' | 'runningNamedPreview' | 'runningNamed'
   toolName: string
   preview: string
   isCommand: boolean
@@ -57,6 +60,10 @@ export function describeActiveToolCall(
 ): NativeChatActiveToolDescriptor {
   const preview = createToolInputDisplay(call.input).label
   const isCommand = isCommandToolName(call.name)
+  const description = isCommand ? nativeChatToolInputText(call.input, 'description') : null
+  if (description) {
+    return { key: 'described', toolName: call.name, preview: description, isCommand }
+  }
   const key = isCommand
     ? preview
       ? 'runningPreview'
