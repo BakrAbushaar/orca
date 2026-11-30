@@ -10,6 +10,7 @@ import { useNativeChatSessionHost } from '../session-menu/use-native-chat-sessio
 import { useNativeChatSessionWorkspace } from '../session-menu/use-native-chat-session-workspace'
 import { NativeChatSessionChangesSection } from './NativeChatSessionChangesSection'
 import { NativeChatSessionAgentsSection } from './NativeChatSessionAgentsSection'
+import { NativeChatSessionMachinesSection } from './NativeChatSessionMachinesSection'
 import { NativeChatSessionLiveSection } from './NativeChatSessionLiveSection'
 import { NativeChatSessionUsageSection } from './NativeChatSessionUsageSection'
 import {
@@ -82,6 +83,8 @@ export function NativeChatSessionPanel(): React.JSX.Element {
       className="scrollbar-sleek flex min-h-0 flex-1 flex-col overflow-y-auto"
     >
       <NativeChatSessionAgentsSection />
+      <Separator />
+      <NativeChatSessionMachinesSection />
       <Separator />
       {entry ? (
         // A new chat gets fresh connector state instead of the previous chat's list.

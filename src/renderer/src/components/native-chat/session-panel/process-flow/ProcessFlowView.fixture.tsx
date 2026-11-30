@@ -2,7 +2,8 @@ import { defineFixture } from '../../../../component-fixtures/component-fixture'
 import { translate } from '@/i18n/i18n'
 import type { LocalTeamSessionRow } from '../../../../../../shared/local-team-usage/local-team-usage-types'
 import { buildProcessFlows } from './process-flow-model'
-import type { ProcessFlowAgent } from './process-flow-types'
+import type { ProcessMapMachine } from '../../../../../../shared/process-map/process-map-types'
+import type { ProcessFlowAgent, ProcessFlowTerminal } from './process-flow-types'
 import { ProcessFlowView } from './ProcessFlowView'
 
 const NOW = 1_796_000_000_000
@@ -67,6 +68,76 @@ const frame = (children: React.ReactNode): React.JSX.Element => (
 export const chatWaitingOnBot = defineFixture({
   width: 340,
   render: () => frame(<ProcessFlowView flows={flows([chat], [run('deep', 12, 640_000)])} />)
+})
+
+const MAC: ProcessMapMachine = {
+  id: 'mac',
+  label: 'Mac Studio',
+  sshNames: ['mac', '192.168.1.240'],
+  reachable: true,
+  modelServer: { loadedModel: 'qwen3.8-27b-uncensored' },
+  items: []
+}
+
+const sshTerminal: ProcessFlowTerminal = {
+  sessionId: 'pty-3',
+  paneKey: 'tab-3:leaf-1',
+  workspace: 'LocalAI',
+  title: 'pwsh',
+  cwd: 'C:\\Users\\me\\LocalAI',
+  program: 'ssh',
+  command: 'ssh mac htop -d 5',
+  sshTarget: 'mac',
+  sshUser: null,
+  sshRemoteCommand: 'htop -d 5'
+}
+
+const devServer: ProcessFlowTerminal = {
+  sessionId: 'pty-4',
+  workspace: 'orca',
+  title: 'pwsh',
+  cwd: 'C:\\src\\orca',
+  program: 'node',
+  command: 'node node_modules/vite/bin/vite.js --port 5173',
+  sshTarget: null,
+  sshUser: null,
+  sshRemoteCommand: null
+}
+
+export const terminalsAndMachines = defineFixture({
+  width: 340,
+  render: () =>
+    frame(
+      <ProcessFlowView
+        flows={buildProcessFlows({
+          agents: [],
+          runs: [run('general', 3, 41_000)],
+          terminals: [sshTerminal, devServer],
+          machines: [MAC],
+          now: NOW,
+          labels: { here: 'Local Windows', cloud: 'Cloud', models: 'Local models' },
+          t: translate
+        })}
+      />
+    )
+})
+
+export const sshSession = defineFixture({
+  width: 340,
+  render: () =>
+    frame(
+      <ProcessFlowView
+        flows={buildProcessFlows({
+          agents: [],
+          runs: [],
+          terminals: [sshTerminal],
+          machines: [MAC],
+          now: NOW,
+          labels: { here: 'Local Windows', cloud: 'Cloud', models: 'Local models' },
+          t: translate
+        })}
+      />
+    )
 })
 
 export const stuckBotAndRemoteQuestion = defineFixture({

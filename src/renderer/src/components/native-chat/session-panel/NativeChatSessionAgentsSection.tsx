@@ -16,7 +16,9 @@ import { localTeamRunning } from './session-panel-local-team'
 import { useLocalTeamSummary } from './use-local-team-summary'
 import { translateLocalExecutionHostLabel } from '@/runtime/hosts/display/execution-host-label'
 import { buildProcessFlows } from './process-flow/process-flow-model'
-import { processFlowAgents } from './process-flow/process-flow-agents'
+import { processFlowAgents, processFlowTerminals } from './process-flow/process-flow-agents'
+import type { ProcessFlowReveal } from './process-flow/process-flow-types'
+import { useProcessMap } from './use-process-map'
 import { ProcessFlowView } from './process-flow/ProcessFlowView'
 
 const SHOWN_ROWS = 6
@@ -158,31 +160,37 @@ export function NativeChatSessionAgentsSection(): React.JSX.Element {
     // oxlint-disable-next-line react-hooks/exhaustive-deps
     [revision, now]
   )
-  const flows = useMemo(
-    () =>
-      buildProcessFlows({
-        agents: processFlowAgents(fleet.busy, useAppStore.getState()),
-        runs,
-        now,
-        labels: {
-          here: translateLocalExecutionHostLabel(),
-          cloud: t('components.native-chat.sessionPanel.flow.cloud', 'Cloud'),
-          models: t('components.native-chat.sessionPanel.flow.models', 'Local models')
-        },
-        t
-      }),
-    [fleet, runs, now, t]
-  )
-  const revealPane = (paneKey: string): void => {
-    const entry = fleet.busy.find((row) => row.paneKey === paneKey)?.entry
+  const processMap = useProcessMap()
+  const flows = useMemo(() => {
     const state = useAppStore.getState()
-    const worktree = entry?.worktreeId ? findWorktreeById(state, entry.worktreeId) : null
-    if (entry?.worktreeId && entry.tabId && worktree) {
+    return buildProcessFlows({
+      agents: processFlowAgents(fleet.busy, state),
+      runs,
+      terminals: processMap ? processFlowTerminals(processMap.terminals, state) : [],
+      machines: processMap?.machines ?? [],
+      now,
+      labels: {
+        here: translateLocalExecutionHostLabel(),
+        cloud: t('components.native-chat.sessionPanel.flow.cloud', 'Cloud'),
+        models: t('components.native-chat.sessionPanel.flow.models', 'Local models')
+      },
+      t
+    })
+  }, [fleet, runs, processMap, now, t])
+  const revealPane = ({ paneKey, worktreeId }: ProcessFlowReveal): void => {
+    const entry = fleet.busy.find((row) => row.paneKey === paneKey)?.entry
+    const parsed = parsePaneKey(paneKey)
+    const ownerWorktreeId = entry?.worktreeId ?? worktreeId
+    const tabId = entry?.tabId ?? parsed?.tabId
+    const worktree = ownerWorktreeId
+      ? findWorktreeById(useAppStore.getState(), ownerWorktreeId)
+      : null
+    if (ownerWorktreeId && tabId && worktree) {
       revealDashboardAgent({
         repoId: worktree.repoId,
-        worktreeId: entry.worktreeId,
-        tabId: entry.tabId,
-        leafId: parsePaneKey(paneKey)?.leafId ?? null
+        worktreeId: ownerWorktreeId,
+        tabId,
+        leafId: parsed?.leafId ?? null
       })
     }
   }

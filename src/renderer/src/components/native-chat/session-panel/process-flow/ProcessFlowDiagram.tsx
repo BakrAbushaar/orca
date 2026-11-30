@@ -1,7 +1,12 @@
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
-import type { ProcessFlow, ProcessFlowColumnId, ProcessFlowStep } from './process-flow-types'
+import type {
+  ProcessFlow,
+  ProcessFlowColumnId,
+  ProcessFlowReveal,
+  ProcessFlowStep
+} from './process-flow-types'
 
 const HEADER = 22
 const ROW = 50
@@ -68,7 +73,7 @@ export function ProcessFlowDiagram({
   onReveal
 }: {
   flow: ProcessFlow
-  onReveal?: (paneKey: string) => void
+  onReveal?: (target: ProcessFlowReveal) => void
 }): React.JSX.Element {
   const columnCount = flow.columns.length
   const width = 100 / columnCount
@@ -82,7 +87,8 @@ export function ProcessFlowDiagram({
     y: HEADER + index * ROW
   }))
   const height = HEADER + flow.steps.length * ROW - (ROW - STEP_HEIGHT)
-  const reveal = flow.paneKey && onReveal ? () => onReveal(flow.paneKey!) : undefined
+  const target = flow.reveal
+  const reveal = target && onReveal ? () => onReveal(target) : undefined
 
   return (
     <div

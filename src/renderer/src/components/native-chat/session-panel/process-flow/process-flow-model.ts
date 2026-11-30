@@ -1,4 +1,4 @@
-﻿import type { LocalTeamSessionRow } from '../../../../../../shared/local-team-usage/local-team-usage-types'
+import type { LocalTeamSessionRow } from '../../../../../../shared/local-team-usage/local-team-usage-types'
 import { subagentModelLabel } from '../../../../../../shared/native-chat/transcript/subagents/native-chat-subagent-entry-detail'
 import { formatSessionElapsed } from '../session-panel-format'
 import { botSteps, isSlowBotRun } from './process-flow-bot-steps'
@@ -7,9 +7,11 @@ import type {
   ProcessFlowAgent,
   ProcessFlowColumnId,
   ProcessFlowInput,
+  ProcessFlowReveal,
   ProcessFlowStep,
   ProcessFlowTone
 } from './process-flow-types'
+import { terminalFlowParts } from './process-flow-terminal-steps'
 
 const LOCAL_TEAM_TOOL = 'hermes-team'
 const COLUMN_ORDER = (id: ProcessFlowColumnId): number =>
@@ -131,7 +133,7 @@ function agentFlow(
       agent.workspace ?? agent.agentLabel,
       steps,
       input,
-      agent
+      agentExtra(agent)
     )
   }
   if (agent.toolName) {
@@ -182,7 +184,13 @@ function agentFlow(
   if (thinking) {
     steps.splice(-2, 1)
   }
-  return finish(`agent:${agent.paneKey}`, agent.workspace ?? agent.agentLabel, steps, input, agent)
+  return finish(
+    `agent:${agent.paneKey}`,
+    agent.workspace ?? agent.agentLabel,
+    steps,
+    input,
+    agentExtra(agent)
+  )
 }
 
 function finish(
@@ -190,7 +198,10 @@ function finish(
   label: string,
   steps: ProcessFlowStep[],
   input: ProcessFlowInput,
-  agent?: ProcessFlowAgent
+  extra: {
+    reveal?: ProcessFlowReveal
+    host?: { column: ProcessFlowColumnId; label: string } | null
+  } = {}
 ): ProcessFlow {
   const { labels } = input
   return {
@@ -211,14 +222,48 @@ function finish(
       if (column === 'models') {
         return labels.models
       }
-      return agent?.host?.label ?? column.slice('host:'.length)
+      return extra.host?.column === column ? extra.host.label : column.slice('host:'.length)
     }),
-    paneKey: agent?.paneKey
+    reveal: extra.reveal
   }
 }
 
+function agentExtra(agent: ProcessFlowAgent) {
+  return {
+    reveal: { paneKey: agent.paneKey },
+    host: agent.host ? { column: `host:${agent.host.id}` as const, label: agent.host.label } : null
+  }
+}
+
+// Idle shells are the terminal waiting, not work worth a flow.
+const SHELLS = new Set([
+  'pwsh',
+  'powershell',
+  'cmd',
+  'bash',
+  'zsh',
+  'fish',
+  'sh',
+  'dash',
+  'nu',
+  'wsl'
+])
+
+/** Fills the model server's real name and loaded model from the machine checks. */
+function withMachineFacts(input: ProcessFlowInput): ProcessFlowInput {
+  const server = input.machines?.find((machine) => machine.modelServer)
+  return server
+    ? {
+        ...input,
+        labels: { ...input.labels, models: server.label },
+        loadedModel: server.modelServer?.loadedModel ?? input.loadedModel
+      }
+    : input
+}
+
 /** Every running agent and local bot task as a flow across the machines it touches; needs-you first. */
-export function buildProcessFlows(input: ProcessFlowInput): ProcessFlow[] {
+export function buildProcessFlows(rawInput: ProcessFlowInput): ProcessFlow[] {
+  const input = withMachineFacts(rawInput)
   const unclaimed = [...input.runs]
   const claim = (profile: string | null): LocalTeamSessionRow | null => {
     const index = unclaimed.findIndex((run) => profile === null || run.profile === profile)
@@ -243,6 +288,20 @@ export function buildProcessFlows(input: ProcessFlowInput): ProcessFlow[] {
       facts: []
     })
     flows.push(finish(`bot:${run.profile}:${run.id}`, `Hermes · ${run.profile}`, steps, input))
+  }
+  for (const terminal of input.terminals ?? []) {
+    if (!terminal.sshTarget && SHELLS.has(terminal.program)) {
+      continue
+    }
+    const parts = terminalFlowParts(terminal, input)
+    flows.push(
+      finish(`terminal:${terminal.sessionId}`, parts.label, parts.steps, input, {
+        reveal: terminal.paneKey
+          ? { paneKey: terminal.paneKey, worktreeId: terminal.worktreeId }
+          : undefined,
+        host: parts.host
+      })
+    )
   }
   return flows.sort((a, b) => Number(b.tone === 'attention') - Number(a.tone === 'attention'))
 }
