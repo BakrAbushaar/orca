@@ -108,6 +108,8 @@
   --color-agent-working: var(--agent-working);
   --color-agent-working-text: var(--agent-working-text);
   --color-agent-question-text: var(--agent-question-text);
+  --color-process-flow-live: var(--process-flow-live);
+  --color-process-flow-attention: var(--process-flow-attention);
   --color-question-card-border: var(--question-card-border);
   --color-question-option-border: var(--question-option-border);
   --color-chat-focus-ring: var(--chat-focus-ring);
@@ -340,6 +342,9 @@
   --agent-working: var(--color-yellow-500);
   /* High-contrast amber ink for thin working/monitoring glyphs on light/dark cards. */
   --agent-working-text: var(--color-amber-700);
+  /* The Session tab's process flow: where work is moving, and where it has stalled or waits on you. */
+  --process-flow-live: var(--color-emerald-500);
+  --process-flow-attention: var(--agent-question);
   /* Legible weight for text/glyphs on a tinted --agent-question surface. */
   --agent-question-text: var(--color-orange-700);
   /* Answer card edge and the outline shared by its option tiles, badges, answer field and Skip. */
@@ -505,6 +510,8 @@
   --agent-question: var(--color-orange-500);
   --agent-working-text: var(--color-yellow-400);
   --agent-question-text: var(--color-orange-300);
+  --process-flow-live: var(--color-emerald-400);
+  --process-flow-attention: var(--agent-question);
   --question-card-border-mix: 16%;
   --question-option-border-mix: 12%;
   --unread: var(--color-blue-400);
@@ -2886,6 +2893,61 @@ html.native-shell .app-layout {
 /* Offscreen, the cells drop the wave instead of pausing it, so the reveal re-anchors their phase. */
 .worker-dock-dot-grid[data-animation-offscreen] > * {
   animation: none;
+}
+
+/* The process flow's current step breathes a halo and its incoming edge flows; done steps settle via transitions. */
+@keyframes process-flow-halo {
+  50% {
+    box-shadow: 0 0 0 1px var(--process-flow-tone);
+  }
+}
+
+@keyframes process-flow-edge {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+.process-flow-step {
+  --process-flow-tone: var(--process-flow-live);
+  transition:
+    border-color 400ms ease,
+    box-shadow 400ms ease,
+    opacity 400ms ease;
+}
+
+.process-flow-step[data-tone='attention'] {
+  --process-flow-tone: var(--process-flow-attention);
+}
+
+.process-flow-step[data-state='done'] {
+  border-color: color-mix(in srgb, var(--process-flow-tone) 32%, var(--border));
+}
+
+.process-flow-step[data-state='now'] {
+  border-color: var(--process-flow-tone);
+  box-shadow:
+    0 0 0 1px var(--process-flow-tone),
+    0 0 14px color-mix(in srgb, var(--process-flow-tone) 45%, transparent);
+  animation: process-flow-halo 1.6s ease-in-out infinite;
+}
+
+.process-flow-edge[data-state='now'] {
+  stroke-dasharray: 4 6;
+  animation: process-flow-edge 0.8s linear infinite;
+}
+
+.process-flow-step[data-animation-offscreen],
+.process-flow-edge[data-animation-offscreen] {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-flow-step,
+  .process-flow-edge {
+    animation: none !important;
+    transition: none;
+  }
 }
 
 /* Virtual-list rows outside the viewport (overscan included) pause only endless loops; finite animations still finish. */
