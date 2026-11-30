@@ -24,6 +24,8 @@ import { FileExplorerFilesTreePane } from '../tree/FileExplorerFilesTreePane'
 import { FileExplorerNameFilter } from './FileExplorerNameFilter'
 import { FileExplorerQueryStrip } from './FileExplorerQueryStrip'
 import { FileExplorerToolbar } from './FileExplorerToolbar'
+import { FileExplorerBranchRow } from './FileExplorerBranchRow'
+import { FileExplorerColumnHeaders } from './FileExplorerColumnHeaders'
 import { SearchFilters } from '../content-search/SearchFilters'
 import { SearchQueryRow } from '../content-search/SearchQueryRow'
 import { SearchResultsPane } from '../content-search/SearchResultsPane'
@@ -265,6 +267,7 @@ function FileExplorerFiles(): React.JSX.Element {
           showDotfiles={showDotfiles}
           onToggleDotfiles={handleToggleDotfiles}
         />
+        {activeRepoSupportsGit ? <FileExplorerBranchRow /> : null}
         {activeWorktree?.isSparse && (
           <FileExplorerScopeNotice
             rootSelect={
@@ -308,6 +311,7 @@ function FileExplorerFiles(): React.JSX.Element {
             </div>
           </div>
         </FileExplorerQueryStrip>
+        {isFilesViewActive ? <FileExplorerColumnHeaders /> : null}
         {/* Layer Files/Contents in one body slot to retain heavy virtualized panes at full height. */}
         <div className="relative min-h-0 flex-1 overflow-hidden">
           <FileExplorerFilesTreePane
