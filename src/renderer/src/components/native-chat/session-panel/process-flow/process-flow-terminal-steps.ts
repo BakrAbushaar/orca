@@ -21,6 +21,10 @@ function sshHost(
   const machine = input.machines?.find((each) =>
     each.sshNames.some((name) => name.toLowerCase() === wanted)
   )
+  // The model server already has its own column; an SSH session to it lands there too.
+  if (machine?.modelServer) {
+    return { column: 'models', label: machine.label }
+  }
   return machine
     ? { column: `host:machine:${machine.id}`, label: machine.label }
     : { column: `host:ssh:${target}`, label: target }
@@ -67,6 +71,7 @@ export function terminalFlowParts(
       detail: who,
       state: remote ? 'done' : 'now',
       tone: 'live',
+      hop: 'SSH',
       facts: [
         [t('components.native-chat.sessionPanel.flow.connection', 'Connection'), `ssh ${who}`],
         [t('components.native-chat.sessionPanel.flow.command', 'Command'), terminal.command]
