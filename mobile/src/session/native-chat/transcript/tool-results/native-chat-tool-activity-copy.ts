@@ -12,6 +12,7 @@ export function nativeChatToolActivityCopy(
 ) {
   return {
     runningPreview: t('chat.toolActivity.runningPreview', 'Running {{preview}}', values),
+    described: values?.preview ?? '',
     runningCommand: t('chat.toolActivity.runningCommand', 'Running command'),
     runningNamedPreview: t(
       'chat.toolActivity.runningNamedPreview',
