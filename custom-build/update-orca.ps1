@@ -1,9 +1,11 @@
 # Moves the custom branch onto the newest official Orca release, builds it, and stages it.
 # Orca keeps running; install the staged build with install-orca.ps1 (C:\AI\install-orca.ps1).
-# Runs daily from the "Orca custom update" scheduled task. State: C:\AI\orca\custom-build-status.json
+# The "Orca custom update" scheduled task runs it with -CheckOnly, which only announces new releases.
+# State: C:\AI\orca\custom-build-status.json
 param(
-  [switch]$Force,  # rebuild and restage even when nothing changed
-  [switch]$Quiet   # no console summary (scheduled runs); a toast still reports the result
+  [switch]$Force,     # rebuild and restage even when nothing changed
+  [switch]$Quiet,     # no console summary (scheduled runs); a toast still reports the result
+  [switch]$CheckOnly  # toast once per new release whose Windows installer is out; changes nothing else
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
@@ -62,6 +64,33 @@ function Test-OfficialBase($version) {
   $marker = "$root\app\resources\app.asar.official.version"
   (Test-Path "$root\app\resources\app.asar.official") -and (Test-Path $marker) -and
     ("$(Get-Content $marker -Raw)".Trim() -eq $version)
+}
+
+if ($CheckOnly) {
+  # ls-remote instead of fetch: no ref locks, so it can't collide with work in the checkout.
+  $latest = Invoke-Git ls-remote --tags --refs upstream 'v*' | ForEach-Object { ($_ -split 'refs/tags/')[1] } |
+    Where-Object { $_ -match '^v\d+\.\d+\.\d+$' } | Sort-Object { [version]$_.TrimStart('v') } -Descending | Select-Object -First 1
+  if (-not $latest) { throw 'no release tags found upstream' }
+  $base = Invoke-Git describe --tags --abbrev=0 --match 'v*' --exclude '*-*' $branch
+  $version = $latest.TrimStart('v')
+  $status = Read-Status
+  if ([version]$version -le [version]$base.TrimStart('v')) {
+    if (-not $Quiet) { Write-Host "No new release: custom is on $base." }
+    exit 0
+  }
+  try {
+    Invoke-WebRequest -UseBasicParsing -Method Head "https://github.com/stablyai/orca/releases/download/$latest/orca-windows-setup.exe" | Out-Null
+  } catch {
+    if (-not $Quiet) { Write-Host "$latest is tagged but its Windows installer isn't published yet." }
+    exit 0
+  }
+  if ($status -and $status.notifiedVersion -eq $version) {
+    if (-not $Quiet) { Write-Host "Orca $version is available (already notified)." }
+    exit 0
+  }
+  Write-Status @{ availableVersion = $version; notifiedVersion = $version }
+  Notify "Orca $version is out" "You're on $($base.TrimStart('v')). When your features are pushed, run C:\AI\update-orca.ps1"
+  exit 0
 }
 
 try {
