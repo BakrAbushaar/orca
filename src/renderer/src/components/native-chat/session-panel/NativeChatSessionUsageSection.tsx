@@ -1,20 +1,16 @@
-import { useEffect, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { useAppStore } from '@/store'
 import { useNow } from '@/lib/window-activity/use-now'
-import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
 import { useOwnerUsageRateLimits } from '../../status-bar/usage/use-owner-usage-rate-limits'
 import type {
   ProviderRateLimits,
   RateLimitWindow
 } from '../../../../../shared/agent-usage/rate-limits/rate-limit-types'
-import type { LocalTeamUsageSummary } from '../../../../../shared/local-team-usage/local-team-usage-types'
 import { formatCompactTokens, formatResetIn } from './session-panel-format'
 import { localTeamToday, todayKey } from './session-panel-local-team'
-
-const LOCAL_TEAM_REFRESH_MS = 60_000
+import { useLocalTeamSummary } from './use-local-team-summary'
 
 const PROVIDER_LABELS: Record<ProviderRateLimits['provider'], string> = {
   claude: 'Claude',
@@ -116,41 +112,6 @@ function PlanLimits({ now }: { now: number }): React.JSX.Element | null {
       ))}
     </div>
   )
-}
-
-/** The Hermes bots' day on the Mac, re-read every minute while the tab is open. */
-function useLocalTeamSummary(): LocalTeamUsageSummary | null {
-  const [summary, setSummary] = useState<LocalTeamUsageSummary | null>(null)
-  useEffect(() => {
-    // The web client's api has no local team bridge.
-    const api: typeof window.api.localTeamUsage | undefined = window.api.localTeamUsage
-    if (!api) {
-      return
-    }
-    let disposed = false
-    const read = (): void => {
-      void api
-        .get()
-        .then((result) => {
-          if (!disposed && result.status === 'ok') {
-            setSummary(result.summary)
-          }
-        })
-        .catch(() => undefined)
-    }
-    read()
-    // Paused while the window is hidden and slowed while unfocused; catches up when shown.
-    const stop = installWindowVisibilityInterval({
-      run: read,
-      intervalMs: LOCAL_TEAM_REFRESH_MS,
-      slowWhileUnfocused: true
-    })
-    return () => {
-      disposed = true
-      stop()
-    }
-  }, [])
-  return summary
 }
 
 function LocalTeamToday({ now }: { now: number }): React.JSX.Element | null {
