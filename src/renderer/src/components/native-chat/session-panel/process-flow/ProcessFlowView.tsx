@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { ProcessFlow, ProcessFlowReveal } from './process-flow-types'
-import { ProcessFlowDiagram } from './ProcessFlowDiagram'
+import { ProcessFlowDiagram, ProcessFlowSpark } from './ProcessFlowDiagram'
 
 /** The running flows as chips, and the picked one drawn across its machines. */
 export function ProcessFlowView({
@@ -19,6 +19,7 @@ export function ProcessFlowView({
   }
   // A finished flow drops out; fall back to the first so the diagram never goes blank.
   const picked = flows.find((flow) => flow.id === pickedId) ?? flows[0]!
+  const current = picked.steps.find((step) => step.state === 'now')
   return (
     <div data-process-flow="" className="space-y-2">
       {flows.length > 1 ? (
@@ -56,6 +57,17 @@ export function ProcessFlowView({
         </div>
       ) : null}
       <ProcessFlowDiagram key={picked.id} flow={picked} onReveal={onReveal} />
+      {current ? (
+        <p
+          data-process-flow-status=""
+          aria-live="polite"
+          className="flex min-w-0 items-center gap-1.5 text-2xs text-muted-foreground"
+        >
+          <ProcessFlowSpark tone={current.tone} />
+          <span className="shrink-0 text-foreground">{current.title}</span>
+          {current.detail ? <span className="min-w-0 truncate">· {current.detail}</span> : null}
+        </p>
+      ) : null}
     </div>
   )
 }

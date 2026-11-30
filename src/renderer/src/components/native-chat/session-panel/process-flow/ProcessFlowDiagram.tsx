@@ -67,6 +67,19 @@ function StepDetails({ step, machine }: { step: ProcessFlowStep; machine: string
   )
 }
 
+/** Claude Code's working spark, in the step's tone. */
+export function ProcessFlowSpark({ tone }: { tone: ProcessFlowStep['tone'] }): React.JSX.Element {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        'process-flow-spark inline-block w-2.5 shrink-0 text-center leading-none',
+        tone === 'attention' ? 'text-process-flow-attention' : 'text-process-flow-live'
+      )}
+    />
+  )
+}
+
 /** One flow drawn down the machines it crosses: passed steps settle, the current one glows. */
 export function ProcessFlowDiagram({
   flow,
@@ -198,8 +211,9 @@ export function ProcessFlowDiagram({
                 height: `${STEP_HEIGHT}px`
               }}
             >
-              <span className="truncate text-2xs font-medium leading-4 text-foreground">
-                {step.title}
+              <span className="flex min-w-0 items-center gap-1 text-2xs font-medium leading-4 text-foreground">
+                {step.state === 'now' ? <ProcessFlowSpark tone={step.tone} /> : null}
+                <span className="truncate">{step.title}</span>
               </span>
               {step.detail ? (
                 <span className="truncate text-3xs leading-3.5 text-muted-foreground">
