@@ -1,8 +1,6 @@
 import { MessageSquare } from 'lucide-react'
 import { Separator } from '@/components/ui/separator'
 import { useTranslate } from '@/i18n/use-translate'
-import { useAppStore } from '@/store'
-import { getActivePaneKeyForWorktree } from '../../sidebar/workspace-card/activity/focused-agent-row-highlight'
 import { NativeChatSessionConnectorsSection } from '../session-menu/NativeChatSessionConnectorsSection'
 import { NativeChatSessionContextSection } from '../session-menu/NativeChatSessionContextSection'
 import { NativeChatSessionEnvironmentSection } from '../session-menu/NativeChatSessionEnvironmentSection'
@@ -13,11 +11,8 @@ import { NativeChatSessionAgentsSection } from './NativeChatSessionAgentsSection
 import { NativeChatSessionMachinesSection } from './NativeChatSessionMachinesSection'
 import { NativeChatSessionLiveSection } from './NativeChatSessionLiveSection'
 import { NativeChatSessionUsageSection } from './NativeChatSessionUsageSection'
-import {
-  pickNativeChatSessionPanelEntry,
-  useNativeChatSessionPanelEntries,
-  type NativeChatSessionPanelEntry
-} from './native-chat-session-panel-registry'
+import type { NativeChatSessionPanelEntry } from './native-chat-session-panel-registry'
+import { useSessionPanelFocus } from './use-session-panel-focus'
 
 const noop = (): void => {}
 
@@ -71,12 +66,7 @@ function SessionPanelBody({ entry }: { entry: NativeChatSessionPanelEntry }): Re
  * context, connectors and changes, then plan limits and the local team's day.
  */
 export function NativeChatSessionPanel(): React.JSX.Element {
-  const entries = useNativeChatSessionPanelEntries()
-  const activeWorktreeId = useAppStore((state) => state.activeWorktreeId)
-  const focusedPaneKey = useAppStore((state) =>
-    state.activeWorktreeId ? getActivePaneKeyForWorktree(state, state.activeWorktreeId) : null
-  )
-  const entry = pickNativeChatSessionPanelEntry(entries, focusedPaneKey, activeWorktreeId)
+  const { entry } = useSessionPanelFocus()
   return (
     <div
       data-native-chat-session-panel=""
