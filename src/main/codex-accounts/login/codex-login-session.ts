@@ -5,7 +5,7 @@ import { withCliRuntimeOnPath } from '../../../shared/shell/command-resolution/n
 import { CODEX_LOGIN_CANCELLED_MESSAGE } from '../../../shared/agent-accounts/codex/codex-auth-errors'
 import { parseWslUncPath } from '../../../shared/file-access/wsl-paths'
 import { resolveCodexCommand } from '../../codex-cli/command'
-import { codexSpawnEnoent } from '../../codex-cli/windows-only-agent-cli'
+import { assertCodexCliOnWindows, codexSpawnEnoent } from '../../codex-cli/windows-only-agent-cli'
 import { getSpawnArgsForWindows } from '../../../shared/shell/launch/windows-batch-spawn'
 import { runWslProcess } from '../../wsl/execution/wsl-runner'
 import { parseCodexLoginAuthUrl } from './codex-login-auth-url'
@@ -297,6 +297,7 @@ function createHostLoginSpawn(
   interactiveLogin: WindowsHostInteractiveLoginSpawn | null
 } {
   const codexCommand = resolveCodexCommand()
+  assertCodexCliOnWindows(codexCommand)
   const loginArgs = deviceAuth ? ['login', '--device-auth'] : ['login']
   // Windows login needs a console to read paste-code and device-auth prompts.
   const interactiveLogin =
