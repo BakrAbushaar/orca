@@ -26401,6 +26401,25 @@
       "titleRecycleBin": "Couldn't move '{{name}}' to the Recycle Bin. Delete it permanently?",
       "titleTrash": "Couldn't move '{{name}}' to the Trash. Delete it permanently?",
       "description": "This cannot be undone."
+    },
+    "branch": {
+      "changes_one": "{{count}} change",
+      "changes_other": "{{count}} changes",
+      "clean": "no changes",
+      "upstream": "Ahead and behind {{upstream}}"
+    },
+    "columns": {
+      "name": "Name",
+      "modified": "Modified",
+      "size": "Size",
+      "lines": "Lines",
+      "none": "None",
+      "cycle": "Show {{next}} instead",
+      "rightColumn": "Right Column"
+    },
+    "activity": {
+      "write": "Changed by the agent this turn",
+      "read": "Read by the agent this turn"
     }
   },
   "sparsePreset": {

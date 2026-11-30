@@ -15,6 +15,19 @@ import type { FileExplorerRowProjection } from '../tree/file-explorer-row-projec
 import type { RuntimeFileOperationArgs } from '@/runtime/files/runtime-file-client-types'
 import { getFileExplorerOperationExecutionHostId } from '../navigation/file-explorer-operation-owner'
 import type { WorkspaceFileDragSource } from '@/lib/files/drop/workspace-file-drag'
+import { useAppStore } from '@/store/index'
+import { activityPathKey, useFileExplorerAgentActivity } from '../tree/file-explorer-agent-activity'
+import {
+  useFileExplorerRowStats,
+  type FileExplorerRowStat
+} from '../tree/use-file-explorer-row-stats'
+import {
+  formatLines,
+  formatModified,
+  formatSize,
+  useFileExplorerRightColumn,
+  type FileExplorerRightColumn
+} from './file-explorer-right-column'
 
 type FileExplorerVirtualRowsProps = {
   virtualizer: Virtualizer<HTMLDivElement, Element>
@@ -63,6 +76,30 @@ type FileExplorerVirtualRowsProps = {
   dropTargetDir: string | null
   dragSourcePath: string | null
   nativeDropTargetDir: string | null
+  worktreePath?: string | null
+}
+
+function rightColumnText(
+  column: FileExplorerRightColumn,
+  node: TreeNode,
+  stat: FileExplorerRowStat | undefined
+): string | undefined {
+  if (column === 'off') {
+    return undefined
+  }
+  if (!stat || stat.mtime === 0) {
+    return ''
+  }
+  if (column === 'date') {
+    return formatModified(stat.mtime)
+  }
+  if (node.isDirectory) {
+    return ''
+  }
+  if (column === 'size') {
+    return formatSize(stat.size)
+  }
+  return stat.lines == null ? '' : formatLines(stat.lines)
 }
 
 /** Hidden selections still drag; fall back to cached host ownership when the projection omits them. */
@@ -149,8 +186,20 @@ export function FileExplorerVirtualRows(props: FileExplorerVirtualRowsProps): Re
     onNativeDragExpandDir,
     dropTargetDir,
     dragSourcePath,
-    nativeDropTargetDir
+    nativeDropTargetDir,
+    worktreePath = null
   } = props
+  const activeWorktreeId = useAppStore((s) => s.activeWorktreeId)
+  const rightColumn = useFileExplorerRightColumn()
+  const virtualItems = virtualizer.getVirtualItems()
+  const visibleNodes = virtualItems.flatMap((vItem) => {
+    const index =
+      inlineInputIndex >= 0 && vItem.index > inlineInputIndex ? vItem.index - 1 : vItem.index
+    const node = vItem.index === inlineInputIndex ? null : rowProjection.getRowAtIndex(index)
+    return node ? [node] : []
+  })
+  const agentActivity = useFileExplorerAgentActivity(activeWorktreeId, worktreePath)
+  const rowStat = useFileExplorerRowStats(activeWorktreeId, worktreePath, visibleNodes, rightColumn)
 
   const visibleSelectionCount = rowProjection.countVisiblePaths(selectedPaths)
   // Resolve only at dragstart; row virtualization renders on every scroll frame.
@@ -159,7 +208,7 @@ export function FileExplorerVirtualRows(props: FileExplorerVirtualRowsProps): Re
 
   return (
     <div className="relative w-full" style={{ height: `${virtualizer.getTotalSize()}px` }}>
-      {virtualizer.getVirtualItems().map((vItem) => {
+      {virtualItems.map((vItem) => {
         const isInlineRow = inlineInputIndex >= 0 && vItem.index === inlineInputIndex
         const rowIndex =
           !isInlineRow && inlineInputIndex >= 0 && vItem.index > inlineInputIndex
@@ -233,6 +282,10 @@ export function FileExplorerVirtualRows(props: FileExplorerVirtualRowsProps): Re
               nodeStatus={nodeStatus}
               statusColor={nodeStatus ? STATUS_COLORS[nodeStatus] : null}
               isIgnored={isIgnored}
+              rightColumnText={rightColumnText(rightColumn, n, rowStat(n))}
+              agentActivity={
+                agentActivity.size > 0 ? agentActivity.get(activityPathKey(n.path)) : undefined
+              }
               deleteShortcutLabel={deleteShortcutLabel}
               connectionId={connectionId}
               sourceWorkspaceId={sourceWorkspaceId}
