@@ -1,4 +1,5 @@
 // Kept apart from ./command, which many tests mock whole, so error paths always see these.
+import { isAbsolute } from 'node:path'
 /** procfs takes no new entries, so nothing ever exists here. */
 export const WINDOWS_ONLY_AGENT_CLI_DIR = '/proc/orca-agent-cli-installed-only-on-windows'
 
@@ -14,6 +15,15 @@ export function windowsOnlyCliMessage(command: string, agent: string): string | 
 }
 
 /** Codex's spawn ENOENT: missing (bare name, or only a Windows copy), or a found CLI without its Node. */
+/** Windows runs Codex login in a console, which turns a missing CLI into an opaque exit code. */
+export function assertCodexCliOnWindows(command: string): void {
+  if (process.platform === 'win32' && !isAbsolute(command)) {
+    throw new Error(
+      'Codex is not installed on Windows. Install it in Settings > Agents (or run npm install -g @openai/codex), then add the account.'
+    )
+  }
+}
+
 export function codexSpawnEnoent(command: string): { message: string; missing: boolean } {
   const windowsOnly = windowsOnlyCliMessage(command, 'Codex')
   if (windowsOnly) {

@@ -38,10 +38,12 @@ function TreeRow({
           {last ? '└─' : '├─'}
         </span>
         <NativeChatSubagentStatusIcon state={state} />
-        <span className="min-w-0 truncate font-medium text-chat-foreground-strong">
+        <span className="min-w-16 truncate font-medium text-chat-foreground-strong">
           {agent.label}
         </span>
-        {role ? <span className="shrink-0 text-chat-foreground-faint">{` · ${role}`}</span> : null}
+        {role ? (
+          <span className="min-w-0 shrink-[4] truncate text-chat-foreground-faint">{` · ${role}`}</span>
+        ) : null}
         {typeof agent.tokens === 'number' ? (
           <span className="ml-auto shrink-0 pl-2 tabular-nums text-chat-foreground-faint">
             {say('tokens', { value0: formatSubagentTokens(agent.tokens) })}
