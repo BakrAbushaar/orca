@@ -11,10 +11,20 @@ export function createPolledSessionStore<T>(options: {
   const listeners = new Set<() => void>()
   let fastRequests = 0
   let stopPolling: (() => void) | null = null
+  // A read can outlast the fast interval (machine checks wait up to 10 s on SSH); never stack them,
+  // or a slow older answer could land after a newer one.
+  let reading = false
 
   const read = (): void => {
+    if (reading) {
+      return
+    }
+    reading = true
     void options
       .read()
+      .finally(() => {
+        reading = false
+      })
       .then((next) => {
         if (next === null) {
           return

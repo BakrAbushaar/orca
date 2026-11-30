@@ -26,6 +26,19 @@ describe('parseSshCommandLine', () => {
     })
   })
 
+  it('reads option clusters the way getopt does', () => {
+    expect(parseSshCommandLine('ssh -vp 2222 mac')).toEqual({
+      host: 'mac',
+      user: null,
+      remoteCommand: null
+    })
+    expect(parseSshCommandLine('ssh -tlroot pve uptime')).toEqual({
+      host: 'pve',
+      user: 'root',
+      remoteCommand: 'uptime'
+    })
+  })
+
   it('rejects other programs and option-only lines', () => {
     expect(parseSshCommandLine('scp file mac:')).toBeNull()
     expect(parseSshCommandLine('ssh -V')).toBeNull()

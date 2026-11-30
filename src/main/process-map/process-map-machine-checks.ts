@@ -61,10 +61,24 @@ async function runSshSections(
   }
 }
 
+/**
+ * Every response body must be read or cancelled. An unread body leaves undici's parser paused,
+ * and when the server then closes the socket, Node's bundled undici throws
+ * `assert(!this.paused)` from a socket event: an uncaught exception that quits Orca.
+ */
+async function discardBody(response: Response): Promise<void> {
+  try {
+    await response.body?.cancel()
+  } catch {
+    // Already closed or errored: nothing left to release.
+  }
+}
+
 async function readLoadedModel(url: string): Promise<string | null | undefined> {
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(HTTP_TIMEOUT_MS) })
     if (!response.ok) {
+      await discardBody(response)
       return null
     }
     const body: unknown = await response.json()
@@ -83,6 +97,8 @@ async function readLoadedModel(url: string): Promise<string | null | undefined> 
 async function checkEndpoint(label: string, url: string): Promise<ProcessMapItem> {
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(HTTP_TIMEOUT_MS) })
+    // Only the status matters here; release the body so the socket closes cleanly.
+    await discardBody(response)
     return {
       kind: 'endpoint',
       id: url,
