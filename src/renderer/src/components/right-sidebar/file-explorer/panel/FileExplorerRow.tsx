@@ -13,6 +13,7 @@ import {
 import type { GitFileStatus } from '../../../../../../shared/git/status/git-status-types'
 import { STATUS_LABELS } from '../../../../../../shared/git/status/git-status-labels'
 import type { TreeNode } from '../tree/file-explorer-types'
+import type { FileExplorerAgentActivity } from '../tree/file-explorer-agent-activity'
 import { useFileExplorerRowDrag } from '../mutations/useFileExplorerRowDrag'
 import { useTranslate } from '@/i18n/use-translate'
 import { CLOSE_ALL_CONTEXT_MENUS_EVENT } from '@/lib/overlay-interaction/close-all-context-menus'
@@ -33,6 +34,10 @@ export type FileExplorerRowProps = {
   nodeStatus: GitFileStatus | null
   statusColor: string | null
   isIgnored: boolean
+  /** The right column's value: modified date, size or line count. */
+  rightColumnText?: string
+  /** The focused chat read or changed this path (or something inside it) this turn. */
+  agentActivity?: FileExplorerAgentActivity
   deleteShortcutLabel: string
   connectionId?: string | null
   sourceWorkspaceId?: string | null
@@ -81,6 +86,8 @@ export function FileExplorerRow({
   nodeStatus,
   statusColor,
   isIgnored,
+  rightColumnText,
+  agentActivity,
   deleteShortcutLabel,
   connectionId,
   sourceWorkspaceId,
@@ -146,9 +153,25 @@ export function FileExplorerRow({
             'flex w-full items-center gap-1 rounded-sm px-2 py-1 text-left text-xs transition-colors',
             !isSelected && 'hover:bg-accent hover:text-foreground',
             isSelected && 'text-accent-foreground',
-            isFlashing && 'bg-amber-400/20 ring-1 ring-inset ring-amber-400/70'
+            isFlashing && 'bg-amber-400/20 ring-1 ring-inset ring-amber-400/70',
+            agentActivity?.kind === 'read' && !isSelected && 'bg-accent'
           )}
-          style={{ paddingLeft: `${(node.depth - displayDepthOffset) * 16 + 8}px` }}
+          style={{
+            paddingLeft: `${(node.depth - displayDepthOffset) * 16 + 8}px`,
+            ...(agentActivity?.kind === 'write' && !isSelected
+              ? {
+                  backgroundColor:
+                    'color-mix(in srgb, var(--git-decoration-added) 16%, transparent)'
+                }
+              : {})
+          }}
+          title={
+            agentActivity
+              ? agentActivity.kind === 'write'
+                ? t('fileExplorer.activity.write', 'Changed by the agent this turn')
+                : t('fileExplorer.activity.read', 'Read by the agent this turn')
+              : undefined
+          }
           ref={setRowDragNode}
           // The OS-drop owner reads the target folder here at drop time.
           data-file-explorer-drop-dir={rowDropDir}
@@ -229,6 +252,8 @@ export function FileExplorerRow({
             className={cn(
               'truncate',
               isSelected && !nodeStatus && !isIgnored && 'text-accent-foreground',
+              // Stepped shimmer caps repaints; reduced motion turns it off (text-shimmer.css).
+              agentActivity?.running && 'shimmer shimmer-steps-24 shimmer-duration-2400',
               // Reserve space for italic overhang so truncation does not clip the final letter.
               isIgnored && 'italic pr-0.5'
             )}
@@ -263,6 +288,16 @@ export function FileExplorerRow({
               className="ml-auto size-3 shrink-0 mr-2"
               style={{ color: 'var(--git-decoration-ignored)' }}
             />
+          ) : null}
+          {rightColumnText !== undefined ? (
+            <span
+              className={cn(
+                'shrink-0 pr-1 text-right text-[10px] tabular-nums text-muted-foreground',
+                !nodeStatus && !isIgnored && 'ml-auto'
+              )}
+            >
+              {rightColumnText}
+            </span>
           ) : null}
         </button>
       </ContextMenuTrigger>
