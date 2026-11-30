@@ -1,3 +1,74 @@
+# Custom features and bug fixes
+
+This is a fork of [stablyai/orca](https://github.com/stablyai/orca). The `custom` branch is the
+newest official release plus the changes below, installed on top of the official app as a custom
+build. [custom-build/README.md](custom-build/README.md) explains the branches, how to build and
+install it, and how it stays up to date. The official Orca README starts after this section.
+
+### Desktop: chat
+
+- **Session menu in the chat composer.** Shows where the chat runs (this computer, an SSH host or
+  a paired Orca server) and its folder, how much of the context window it has used, and its MCP
+  connectors with on/off switches.
+- **Live status line under a working turn.** Names the tool that is running ("Running pnpm test",
+  "Read src/app.ts"), shows "+N more" for parallel calls, and keeps the turn's clock ticking in
+  view.
+- **Runnable shell code blocks.** Shell code blocks (bash, sh, PowerShell, cmd and similar) draw
+  as a compact command row with Run and Copy. Run opens a new terminal and runs the command, in
+  the shell the block is written for (PowerShell blocks in Windows PowerShell, cmd blocks in
+  cmd.exe). Run only appears once the block has finished streaming.
+
+### Desktop: right sidebar Session tab
+
+- **Session tab** next to Agents, Explorer and Source Control. It follows the focused chat and
+  shows its environment, context usage, connectors and uncommitted changes.
+- **Live agents, status and usage.** How many agents are working, waiting on you or done; the
+  busy ones with their current tool and a timer; what the focused agent is doing now; each
+  provider's 5-hour and weekly usage windows; and the local team's day on the Mac.
+- **Connectors for Hermes chats.** The Hermes profile's MCP servers, the SSH hosts the chat has
+  used (with call counts, failures and "running now"), and the other reachable hosts from
+  `~/.ssh/config`.
+- **Local team bot runs in the Agents list.** Running Hermes bot tasks show as working agents.
+  The list refreshes every 5 s while a chat is waiting on a bot.
+- **Process flow.** Each running agent, bot task and terminal is drawn as a flow across the
+  machines it touches (this computer, SSH hosts, the Claude API, the local model server). It has
+  running and needs-a-look counts, a Now line and Replay.
+- **Machines.** Reads `~/.orca/process-map.json` and checks each machine read-only: the loaded
+  model, Proxmox VMs and containers, launchd/systemd services and HTTP endpoints.
+
+### Desktop: stats
+
+- **Local team usage** in Settings > Stats & Usage. Shows what the Hermes bots on the local
+  models did: tokens saved for the paid model, tasks handed over, runtime, tool calls, daily
+  tokens, tokens by bot and the latest sessions.
+
+### Mobile
+
+- **Take a photo** from the attach menus (chat, the terminal + sheet and the key row).
+- **Chat tab that talks to a local model with no computer paired.** It talks straight to an
+  OpenAI-compatible server such as LM Studio on the Mac, with streaming replies and a model picker.
+
+### Build
+
+- **Custom build scripts and updater off.** Orca's in-app updater is off, because it would
+  install the official release over these changes. `update-orca.ps1` rebases `custom` onto each
+  new release and builds it; `install-orca.ps1` installs that build.
+
+### Bug fixes
+
+- **Orca closed right after opening (2026-11-29).** The Session tab's machine checks read only
+  the status of each HTTP endpoint and left the response unread. When the server then closed the
+  connection, the networking library bundled in Electron (undici 7.30.2) failed an internal
+  check (`assert(!this.paused)`). Nothing caught that error, so Orca quit about two seconds after
+  every launch. The checks now close every response they don't read.
+- **Session tab refreshes could pile up.** A machine check can take 10 s when SSH times out,
+  longer than the 5 s refresh, so an older answer could overwrite a newer one. A refresh now
+  waits for the previous one to finish.
+- **ssh hosts misread from grouped flags.** For a terminal running `ssh -vp 2222 mac`, the
+  Session tab took `2222` as the host. Grouped flags are now read the way ssh reads them.
+
+---
+
 <h1 align="center">
   <a href="https://orca.dev"><img src="resources/build/icon.png" alt="Orca" width="64" valign="middle" /></a> Orca
 </h1>

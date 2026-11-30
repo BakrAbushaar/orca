@@ -25,6 +25,20 @@ Custom features, one commit each on `custom`:
 9. `feat(native-chat)`: shell code blocks draw as a compact command row; its Run button runs the command in a new terminal
 10. `feat(right-sidebar)`: Connectors for Hermes chats (profile MCP servers, SSH hosts, what the
     chat used)
+11. `feat(native-chat)`: Run opens the shell the code block is written for (PowerShell, cmd)
+12. `feat(right-sidebar)`: local team bot runs show in the Session tab's Agents list
+13. `feat(right-sidebar)`: process flow in the Session tab (with two `style` commits for its look)
+14. `feat(right-sidebar)`: terminals, SSH sessions and machine checks in the Session tab
+    (machines come from `~/.orca/process-map.json`)
+
+Bug fixes on `custom`:
+
+- `fix(right-sidebar)`: machine checks no longer crash Orca at startup (unread HTTP bodies
+  tripped undici's `assert(!this.paused)`); Session tab refreshes no longer pile up; ssh grouped
+  flags such as `-vp 2222` are parsed correctly
+
+The root [README.md](../README.md) has a plain-language list of all of these under
+**Custom features and bug fixes**. Add new features and fixes there too.
 
 See them with `git log --oneline $(git describe --tags --abbrev=0 --match "v*" --exclude "*-*")..custom`.
 
