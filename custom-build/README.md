@@ -30,6 +30,8 @@ Custom features, one commit each on `custom`:
 13. `feat(right-sidebar)`: process flow in the Session tab (with two `style` commits for its look)
 14. `feat(right-sidebar)`: terminals, SSH sessions and machine checks in the Session tab
     (machines come from `~/.orca/process-map.json`)
+15. `feat(right-sidebar)`: Flows card folds, and its Screen agent switch runs LocalAI's
+    `screen_agent.py` in a terminal (Off stops it)
 
 Bug fixes on `custom`:
 
