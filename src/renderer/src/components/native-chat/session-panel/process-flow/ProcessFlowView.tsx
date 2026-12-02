@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
+import { ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { ProcessFlow, ProcessFlowReveal } from './process-flow-types'
 import { ProcessFlowDiagram } from './ProcessFlowDiagram'
+import { ScreenAgentToggle } from './ScreenAgentToggle'
 
 const REPLAY_STEP_MS = 650
+const COLLAPSED_KEY = 'orca.processFlow.collapsed'
 
 /** Replays a flow up to where its work sits now: each step lights in turn, then the live state returns. */
 function useReplay(flow: ProcessFlow | undefined): {
@@ -62,26 +65,85 @@ export function ProcessFlowView({
   // A finished flow drops out; fall back to the first so the diagram never goes blank.
   const picked = flows.find((flow) => flow.id === pickedId) ?? flows[0]
   const { shown, replay } = useReplay(picked)
-  if (!picked || !shown) {
-    return null
+  const [collapsed, setCollapsed] = useState(() => localStorage.getItem(COLLAPSED_KEY) === '1')
+  const toggleCollapsed = (): void => {
+    localStorage.setItem(COLLAPSED_KEY, collapsed ? '0' : '1')
+    setCollapsed(!collapsed)
   }
   const needsLook = flows.filter((flow) => flow.tone === 'attention').length
   // The newest running step: a subagent's call reads as more current than the Task that spawned it.
-  const current = shown.steps.findLast((step) => step.state === 'now')
+  const current = shown?.steps.findLast((step) => step.state === 'now')
+  const heading = t('components.native-chat.sessionPanel.flow.heading', 'Flows')
+  // The card stays when nothing runs so its switches are always reachable.
   return (
     <div data-process-flow="" className="rounded-lg border border-border bg-card">
-      <div className="flex items-baseline justify-between gap-2 px-3 pt-2.5 pb-1.5">
-        <span className="text-sm font-medium text-foreground">
-          {t('components.native-chat.sessionPanel.flow.heading', 'Flows')}
-        </span>
-        <span className="text-xs tabular-nums text-muted-foreground" aria-live="polite">
-          {t(
-            'components.native-chat.sessionPanel.flow.counts',
-            '{{running}} running · {{needsLook}} need a look',
-            { running: flows.length, needsLook }
-          )}
-        </span>
+      <div
+        className={cn(
+          'flex items-center justify-between gap-2 px-3 pt-2 pb-1.5',
+          (collapsed || !picked) && 'pb-2'
+        )}
+      >
+        <button
+          type="button"
+          aria-expanded={!collapsed}
+          data-process-flow-collapse=""
+          onClick={toggleCollapsed}
+          className="-ml-1 inline-flex min-w-0 items-center gap-1 rounded-md px-1 text-sm font-medium text-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <ChevronDown
+            aria-hidden="true"
+            className={cn('size-3.5 shrink-0 transition-transform', collapsed && '-rotate-90')}
+          />
+          {heading}
+          <span className="ml-1 truncate text-xs font-normal tabular-nums text-muted-foreground">
+            {t(
+              'components.native-chat.sessionPanel.flow.counts',
+              '{{running}} running · {{needsLook}} need a look',
+              { running: flows.length, needsLook }
+            )}
+          </span>
+        </button>
+        <ScreenAgentToggle />
       </div>
+      {collapsed || !picked || !shown ? null : (
+        <ProcessFlowBody
+          flows={flows}
+          picked={picked}
+          shown={shown}
+          current={current}
+          onPick={(id) => {
+            setPickedId(id)
+            replay()
+          }}
+          onReplay={replay}
+          onReveal={onReveal}
+        />
+      )}
+    </div>
+  )
+}
+
+/** Chips, the picked flow's diagram and where it is now. */
+function ProcessFlowBody({
+  flows,
+  picked,
+  shown,
+  current,
+  onPick,
+  onReplay,
+  onReveal
+}: {
+  flows: readonly ProcessFlow[]
+  picked: ProcessFlow
+  shown: ProcessFlow
+  current: ProcessFlow['steps'][number] | undefined
+  onPick: (id: string) => void
+  onReplay: () => void
+  onReveal?: (target: ProcessFlowReveal) => void
+}): React.JSX.Element {
+  const t = useTranslate()
+  return (
+    <>
       <div
         role="tablist"
         aria-label={t('components.native-chat.sessionPanel.flow.flows', 'Running flows')}
@@ -96,10 +158,7 @@ export function ProcessFlowView({
               role="tab"
               aria-selected={isPicked}
               data-current={isPicked ? 'true' : undefined}
-              onClick={() => {
-                setPickedId(flow.id)
-                replay()
-              }}
+              onClick={() => onPick(flow.id)}
               className={cn(
                 'inline-flex h-5 max-w-[11rem] items-center gap-1.5 rounded-full border px-2 text-2xs outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring',
                 isPicked
@@ -130,10 +189,10 @@ export function ProcessFlowView({
               })
             : t('components.native-chat.sessionPanel.flow.finished', 'Finished')}
         </p>
-        <Button type="button" variant="outline" size="xs" className="shrink-0" onClick={replay}>
+        <Button type="button" variant="outline" size="xs" className="shrink-0" onClick={onReplay}>
           {t('components.native-chat.sessionPanel.flow.replay', 'Replay')}
         </Button>
       </div>
-    </div>
+    </>
   )
 }

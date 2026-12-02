@@ -60,6 +60,11 @@ install it, and how it stays up to date. The official Orca README starts after t
 - **Process flow.** Each running agent, bot task and terminal is drawn as a flow across the
   machines it touches (this computer, SSH hosts, the Claude API, the local model server). It has
   running and needs-a-look counts, a Now line and Replay.
+- **Flows card switches.** The Flows heading folds the card to one line (remembered). Its
+  **Screen agent** switch (Windows) asks what to do and in which window, then runs LocalAI's
+  `scripts/screen_agent.py` in a new terminal, so the local vision model on the Mac drives that
+  window and the run shows as a flow; Off closes the terminal and stops it. Submitting needs an
+  OK on Discord. The card now stays when nothing runs, so the switch is always there.
 - **Machines.** Reads `~/.orca/process-map.json` and checks each machine read-only: the loaded
   model, Proxmox VMs and containers, launchd/systemd services and HTTP endpoints.
 

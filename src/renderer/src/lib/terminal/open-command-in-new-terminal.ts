@@ -13,15 +13,15 @@ export function shellCommandForPaste(code: string): string {
 
 /**
  * Opens a new terminal tab in the active workspace and runs `command` there, in the Windows shell
- * the fence's `language` names (PowerShell, cmd) when the workspace runs on Windows. Returns false
- * when there is no workspace to open it in or the command is empty.
+ * the fence's `language` names (PowerShell, cmd) when the workspace runs on Windows. Returns the new
+ * tab's id, or null when there is no workspace to open it in or the command is empty.
  */
-export function openCommandInNewTerminal(command: string, language?: string): boolean {
+export function openCommandInNewTerminal(command: string, language?: string): string | null {
   const text = shellCommandForPaste(command)
   const store = useAppStore.getState()
   const worktreeId = store.activeWorktreeId
   if (!worktreeId || !text) {
-    return false
+    return null
   }
   // A local Mac/Linux shell would take the override literally; remote hosts drop it unless Windows.
   const shell =
@@ -35,5 +35,5 @@ export function openCommandInNewTerminal(command: string, language?: string): bo
   store.setActiveTabType('terminal', worktreeId)
   // Persist appended order or reconciliation's terminals-first fallback moves the new tab to index zero.
   persistAgentLaunchTabOrder(worktreeId, tab.id)
-  return true
+  return tab.id
 }
