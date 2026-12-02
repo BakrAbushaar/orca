@@ -23975,7 +23975,15 @@
           "earlierDetail": "steps this turn",
           "failed": "failed · {{target}}",
           "web": "Web",
-          "took": "Took"
+          "took": "Took",
+          "screenAgent": "Screen agent",
+          "screenAgentTask": "What should it do?",
+          "screenAgentTaskHint": "Read question 2 and type my draft answer in the box",
+          "screenAgentApp": "In which window",
+          "screenAgentAppHint": "Chrome",
+          "screenAgentNote": "It takes over the mouse and keyboard. Submitting needs your OK on Discord. Turn the switch off to stop it.",
+          "screenAgentStart": "Start",
+          "screenAgentLocalOnly": "Switch to a workspace on this computer first; the screen agent runs here."
         },
         "machines": {
           "unreachable": "Not reachable",
