@@ -5,7 +5,7 @@ import { buildProcessFlows } from './process-flow-model'
 import type { ProcessMapMachine } from '../../../../../../shared/process-map/process-map-types'
 import type { ProcessFlowAgent, ProcessFlowTerminal } from './process-flow-types'
 import type { AgentJournalRenderItem } from '../../../../../../shared/agent-session/journal/agent-session-journal-types'
-import { ProcessFlowView } from './ProcessFlowView'
+import { ProcessFlowOffCard, ProcessFlowView } from './ProcessFlowView'
 
 const NOW = 1_796_000_000_000
 
@@ -71,6 +71,12 @@ const frame = (children: React.ReactNode): React.JSX.Element => (
 export const chatWaitingOnBot = defineFixture({
   width: 400,
   render: () => frame(<ProcessFlowView flows={flows([chat], [run('deep', 12, 640_000)])} />)
+})
+
+// The card's Chart switch turned off: heading and switches only, no chart behind it.
+export const switchedOff = defineFixture({
+  width: 400,
+  render: () => frame(<ProcessFlowOffCard />)
 })
 
 const MAC: ProcessMapMachine = {

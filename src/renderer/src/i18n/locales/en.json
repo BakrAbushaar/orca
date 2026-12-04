@@ -23983,7 +23983,10 @@
           "screenAgentAppHint": "Chrome",
           "screenAgentNote": "It takes over the mouse and keyboard. Submitting needs your OK on Discord. Turn the switch off to stop it.",
           "screenAgentStart": "Start",
-          "screenAgentLocalOnly": "Switch to a workspace on this computer first; the screen agent runs here."
+          "screenAgentLocalOnly": "Switch to a workspace on this computer first; the screen agent runs here.",
+          "chartSwitch": "Chart",
+          "chartSwitchLabel": "Show the flow chart",
+          "off": "Off"
         },
         "machines": {
           "unreachable": "Not reachable",
