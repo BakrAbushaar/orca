@@ -4,6 +4,7 @@ import { agentPlanningInstruction, withPlanningInstruction } from './agent-plann
 describe('planning instruction', () => {
   it("names each agent's own task tool", () => {
     expect(agentPlanningInstruction('claude')).toContain('TaskCreate')
+    expect(agentPlanningInstruction('claude')).toContain('ToolSearch')
     expect(agentPlanningInstruction('codex')).toContain('update_plan')
     expect(agentPlanningInstruction('hermes')).toContain('todo_list')
     expect(agentPlanningInstruction('hermes')).toContain('tool_call')

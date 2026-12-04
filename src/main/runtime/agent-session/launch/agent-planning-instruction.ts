@@ -3,8 +3,9 @@
 const TOOL_STEPS = new Map<string, string>([
   [
     'claude',
-    'create each task with TaskCreate (TodoWrite if that is the tool you have) before you start, ' +
-      'then use TaskUpdate to mark each one in_progress as you start it and completed as soon as it is done'
+    'create each task with TaskCreate (TodoWrite if that is the tool you have; if it is deferred, load ' +
+      'it first with ToolSearch, query "select:TaskCreate,TaskUpdate") before you start, then use ' +
+      'TaskUpdate to mark each one in_progress as you start it and completed as soon as it is done'
   ],
   [
     'codex',
@@ -26,6 +27,7 @@ const ANY_AGENT_STEPS =
 export function agentPlanningInstruction(agent: string): string {
   return (
     `Planning: for any request that takes more than one step, ${TOOL_STEPS.get(agent) ?? ANY_AGENT_STEPS}. ` +
+    'Write the list before any other tool call, even when the steps look small. ' +
     'The user sees this list as a checklist under the chat, so keep it current. ' +
     'Skip it only for a single quick answer.'
   )
