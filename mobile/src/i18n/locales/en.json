@@ -2862,7 +2862,21 @@
       "stateIdleCount_one": "{{value0}} stopped",
       "stateIdleCount_other": "{{value0}} stopped",
       "stateUnverifiableCount_one": "{{value0}} with status unavailable",
-      "stateUnverifiableCount_other": "{{value0}} with status unavailable"
+      "stateUnverifiableCount_other": "{{value0}} with status unavailable",
+      "kindAgent": "Agent",
+      "kindWorkflow": "Workflow",
+      "kindShell": "Shell",
+      "kindMonitor": "Monitor",
+      "kindTask": "Task",
+      "sheetOpen": "All tasks",
+      "sheetTitle": "Background tasks",
+      "sheetRunning": "Running",
+      "sheetFinished": "Finished",
+      "sheetTokens": "{{value0}} tokens",
+      "sheetAgent": "Agent",
+      "sheetTokensColumn": "Tokens",
+      "sheetTime": "Time",
+      "sheetEmpty": "No background tasks in this chat."
     },
     "bulkCloseSheetActions": {
       "closeOtherTabs": "Close other tabs"
