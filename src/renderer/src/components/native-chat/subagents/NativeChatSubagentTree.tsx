@@ -6,7 +6,7 @@ import {
   subagentEntryRunsOn,
   subagentRoleLabel
 } from '../../../../../shared/native-chat/transcript/subagents/native-chat-subagent-entry-detail'
-import { formatSubagentTokens } from '../../../../../shared/native-chat/transcript/subagents/native-chat-subagent-group-header'
+import { formatContextTokenCount } from '../../../../../shared/native-chat/native-chat-context-usage-summary'
 import { normalizeSubagentState } from '../../../../../shared/native-chat/transcript/subagents/native-chat-subagent-summary'
 import type { NativeChatSubagentEntry } from '../../../../../shared/native-chat/native-chat-types'
 import { sayNativeChatSessionOptionTranslated as sayOption } from '../session/options/controls/native-chat-session-option-labels-text'
@@ -46,7 +46,7 @@ function TreeRow({
         ) : null}
         {typeof agent.tokens === 'number' ? (
           <span className="ml-auto shrink-0 pl-2 tabular-nums text-chat-foreground-faint">
-            {say('tokens', { value0: formatSubagentTokens(agent.tokens) })}
+            {say('tokens', { value0: formatContextTokenCount(agent.tokens) })}
           </span>
         ) : null}
       </span>
