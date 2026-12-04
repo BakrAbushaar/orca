@@ -1,7 +1,7 @@
 # Custom features and bug fixes
 
 This is a fork of [stablyai/orca](https://github.com/stablyai/orca). The `custom` branch is the
-newest official release (currently **v1.4.284**) plus the changes below, installed on top of the
+newest official release (currently **v1.4.289**) plus the changes below, installed on top of the
 official app as a custom build. [custom-build/README.md](custom-build/README.md) explains the branches, how to build and
 install it, and how it stays up to date. The official Orca README starts after this section.
 
@@ -17,10 +17,12 @@ install it, and how it stays up to date. The official Orca README starts after t
   as a compact command row with Run and Copy. Run opens a new terminal and runs the command, in
   the shell the block is written for (PowerShell blocks in Windows PowerShell, cmd blocks in
   cmd.exe). Run only appears once the block has finished streaming.
-- **Plan checklist for Claude and Hermes.** The task list above the composer opens by default and
-  also reads Hermes plans (ACP plan updates) and Claude Code's TaskCreate/TaskUpdate calls, not
-  only TodoWrite and update_plan. Every chat that may act also gets a short instruction to plan
-  multi-step work with its task or todo tool, so the checklist shows up for Claude and Hermes.
+- **Plan checklist for Claude and Hermes.** The task list above the composer opens by default, on
+  the desktop and on the phone. Besides TodoWrite, update_plan and ACP plan updates, it reads
+  Claude Code's TaskCreate/TaskUpdate calls and Hermes' `todo_list` writes, whether Hermes calls
+  the tool directly or through its `tool_call` bridge. Every chat that may act also gets an
+  instruction to plan multi-step work with its own tool (TaskCreate for Claude, `todo_list` for
+  Hermes, update_plan for Codex), so the checklist shows up for multi-step work.
 - **Claude-style task progress.** The docked checklist reads like Claude's: a progress bar and
   count in the header, a dashed ring for waiting steps, a spinner on the running step and a check
   when it is done. Works for Claude and Hermes (local model) chats alike.
@@ -65,6 +67,10 @@ install it, and how it stays up to date. The official Orca README starts after t
   `scripts/screen_agent.py` in a new terminal, so the local vision model on the Mac drives that
   window and the run shows as a flow; Off closes the terminal and stops it. Submitting needs an
   OK on Discord. The card now stays when nothing runs, so the switch is always there.
+- **Flows on/off switch.** The card's **Chart** switch turns the flow chart off and on, and the
+  choice is kept across restarts. Off unmounts the chart, so its polling, rebuilding and animation
+  stop; the card keeps its heading and both switches. It is separate from the fold, which only
+  hides the chart.
 - **Machines.** Reads `~/.orca/process-map.json` and checks each machine read-only: the loaded
   model, Proxmox VMs and containers, launchd/systemd services and HTTP endpoints.
 
@@ -103,6 +109,10 @@ install it, and how it stays up to date. The official Orca README starts after t
   under `out/` as unpacked but never installs them, so `pack.mjs` stopped with ENOENT.
   `pack.mjs` now skips missing unpacked files only when they are under `out/` (replaced by this
   build) or Mac-only; any other missing file still stops the install.
+- **Hermes chats never showed a plan checklist (2026-12-04).** Hermes renamed its todo tool to
+  `todo_list` and hides it behind its tool search by default, but its ACP adapter still sends a
+  plan update only for the old `todo` name, so Orca never received a plan from a Hermes chat.
+  Orca now reads Hermes' `todo_list` calls itself (see the plan checklist above).
 - **ssh hosts misread from grouped flags.** For a terminal running `ssh -vp 2222 mac`, the
   Session tab took `2222` as the host. Grouped flags are now read the way ssh reads them.
 
