@@ -8,21 +8,10 @@ import type {
   ProviderRateLimits,
   RateLimitWindow
 } from '../../../../../shared/agent-usage/rate-limits/rate-limit-types'
+import { getProviderDisplayName } from '../../../../../shared/agent-usage/display/usage-provider-windows'
 import { formatCompactTokens, formatResetIn } from './session-panel-format'
 import { localTeamToday, todayKey } from './session-panel-local-team'
 import { useLocalTeamSummary } from './use-local-team-summary'
-
-const PROVIDER_LABELS: Record<ProviderRateLimits['provider'], string> = {
-  claude: 'Claude',
-  codex: 'Codex',
-  'opencode-go': 'OpenCode Go',
-  kimi: 'Kimi',
-  minimax: 'MiniMax',
-  grok: 'Grok',
-  cursor: 'Cursor',
-  zcode: 'Z Code',
-  muse: 'Muse'
-}
 
 function UsageMeter({
   label,
@@ -92,7 +81,7 @@ function PlanLimits({ now }: { now: number }): React.JSX.Element | null {
       {providers.map((provider) => (
         <div key={provider.provider} className="space-y-1">
           <p className="text-xs font-medium text-foreground">
-            {PROVIDER_LABELS[provider.provider]}
+            {getProviderDisplayName(provider.provider)}
           </p>
           {provider.session ? (
             <UsageMeter
