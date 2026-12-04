@@ -8,7 +8,7 @@ import { themedStyleSheet, useThemedStyles } from '../../../../theme/themed-styl
 import { useMobileColors } from '../../../../theme/use-mobile-color-scheme'
 import { mobileBackgroundTaskSay } from '../../input/tasks/mobile-background-task-copy'
 import { useMobileTranslation } from '../../../../i18n/use-mobile-translation'
-import { BackgroundTaskKindIcon } from '../../input/tasks/MobileNativeChatBackgroundTasks'
+import { BackgroundTaskKindIcon } from '../../input/tasks/background-task-kind-icon'
 import { scaledType } from './mobile-native-chat-message-styles'
 
 const ICON_SIZE = 14

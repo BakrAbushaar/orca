@@ -8,16 +8,8 @@ import {
   Text,
   View
 } from 'react-native'
-import {
-  Activity,
-  Bot,
-  ChevronDown,
-  CircleHelp,
-  SquareTerminal,
-  Workflow
-} from 'lucide-react-native'
+import { ChevronDown } from 'lucide-react-native'
 import type { AgentChildRowModel } from '../../../../../../src/shared/agent-status/presentation/agent-child-row-model'
-import type { AgentSessionBackgroundTask } from '../../../../../../src/shared/agent-session/background-tasks/agent-session-background-task-wire'
 import { mobileBackgroundTaskSay } from './mobile-background-task-copy'
 import { useMobileTranslation } from '../../../../i18n/use-mobile-translation'
 import { MobilePendingButton } from '../../../../components/controls/MobilePendingButton'
@@ -36,7 +28,7 @@ import {
 } from '../../../../../../src/shared/agent-status/presentation/background-tasks/background-task-roster'
 import { AgentStateDot } from '../../../../agents/presentation/AgentStateDot'
 import { useNow } from '../../../../hooks/use-now'
-import { radii, spacing, typography, type MobilePalette } from '../../../../theme/mobile-theme'
+import { radii, spacing, typography } from '../../../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../../../theme/themed-styles'
 import { useMobileColors } from '../../../../theme/use-mobile-color-scheme'
 import type { MobileStructuredBackgroundTasks } from './use-mobile-structured-background-tasks'
@@ -49,41 +41,11 @@ import {
   mobileAgentChildRowText
 } from '../../../../worktree/agent-lineage/mobile-agent-child-row-text'
 import { trayStripStylesSheet, useTrayStripListStyle } from './mobile-native-chat-tray-strip-styles'
-
-type TaskKind = AgentSessionBackgroundTask['kind']
-
-export function BackgroundTaskKindIcon({
-  kind,
-  size,
-  color
-}: {
-  kind: TaskKind
-  size: number
-  /** Defaults to the strip's tone, where a monitor reads as live. */
-  color?: string
-}): React.JSX.Element {
-  const colors = useMobileColors()
-  const props = { size, color: color ?? kindIconColor(colors, kind), strokeWidth: 2 }
-  switch (kind) {
-    case 'agent':
-      return <Bot {...props} />
-    case 'command':
-      return <SquareTerminal {...props} />
-    case 'monitor':
-      return <Activity {...props} />
-    case 'workflow':
-      return <Workflow {...props} />
-    case 'unknown':
-      return <CircleHelp {...props} />
-  }
-}
+import { BackgroundTaskKindIcon } from './background-task-kind-icon'
+import { MobileBackgroundTasksSheetButton } from './MobileNativeChatBackgroundTasksSheet'
 
 // React Native has no root font; its points stand in for desktop's 16 px rem.
 const NARROW_STRIP_WIDTH = NARROW_BACKGROUND_TASKS_STRIP_REM * 16
-
-function kindIconColor(colors: MobilePalette, kind: TaskKind): string {
-  return kind === 'monitor' ? colors.agentWorking : colors.textMuted
-}
 
 function TaskRow({
   row,
@@ -258,6 +220,12 @@ function MobileNativeChatBackgroundTasksImpl({
             )}
             {view.incomplete && groups.length > 0 ? (
               <Text style={styles.unavailable}>{say('detailsUnavailable')}</Text>
+            ) : null}
+            {groups.length > 0 ? (
+              <MobileBackgroundTasksSheetButton
+                groups={groups}
+                hostClockOffsetMs={rowContext.hostClockOffsetMs}
+              />
             ) : null}
             {view.offersStopAll ? (
               <MobilePendingButton
