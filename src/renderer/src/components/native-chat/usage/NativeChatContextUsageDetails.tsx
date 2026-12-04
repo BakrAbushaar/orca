@@ -12,12 +12,17 @@ export function nativeChatContextUsageLabel(
   usage: NativeChatContextUsageSummary,
   t: Translate
 ): string {
-  const { used, window } = contextUsageRingReadout(usage)
-  return t(
-    'components.native-chat.contextUsage.label',
-    'Context {{used}} of {{window}} tokens, {{percent}}% used',
-    { used, window, percent: String(usage.percentage) }
-  )
+  const { tokens } = contextUsageRingReadout(usage)
+  const percent = String(usage.percentage)
+  return tokens
+    ? t(
+        'components.native-chat.contextUsage.label',
+        'Context {{used}} of {{window}} tokens, {{percent}}% used',
+        { ...tokens, percent }
+      )
+    : t('components.native-chat.contextUsage.percentLabel', 'Context {{percent}}% used', {
+        percent
+      })
 }
 
 /** Deferred rows sit outside the window, so they show tokens rather than a share of it. */
@@ -61,7 +66,7 @@ export function NativeChatContextUsageDetails({
   className?: string
 }): React.JSX.Element {
   const t = useTranslate()
-  const { filled, used, window } = contextUsageRingReadout(usage)
+  const { filled, tokens } = contextUsageRingReadout(usage)
   const rows = keyContextUsageRows(usage.rows)
   const counted = rows.filter(({ row }) => !row.deferred)
   const deferred = rows.filter(({ row }) => row.deferred)
@@ -72,7 +77,7 @@ export function NativeChatContextUsageDetails({
           {title ?? t('components.native-chat.contextUsage.title', 'Context')}
         </span>
         <span className="tabular-nums text-muted-foreground">
-          {used}/{window}
+          {tokens ? `${tokens.used}/${tokens.window}` : `${usage.percentage}%`}
         </span>
       </div>
       <Progress
