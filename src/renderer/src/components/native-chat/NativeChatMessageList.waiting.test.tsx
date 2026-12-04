@@ -56,7 +56,10 @@ const sent = row('ask', 'user', 'Fix the parser.')
 const sending = new Map<string, NativeChatDeliveryNotice>([[sent.id, { sending: true }]])
 
 function activity(): string | null {
-  return document.querySelector('[data-native-chat-turn-activity]')?.textContent ?? null
+  const line = document.querySelector('[data-native-chat-turn-activity]')?.cloneNode(true)
+  // Custom build: the live line also shows the turn's clock; these tests read only its words.
+  ;(line as Element | undefined)?.querySelector('[data-native-chat-turn-clock]')?.remove()
+  return line?.textContent ?? null
 }
 
 it.each([
