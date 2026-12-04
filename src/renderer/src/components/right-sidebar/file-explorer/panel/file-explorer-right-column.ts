@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { getIntlLocale } from '@/i18n/i18n'
 
 export type FileExplorerRightColumn = 'date' | 'size' | 'lines' | 'off'
 
@@ -62,5 +63,5 @@ export function formatSize(bytes: number): string {
 }
 
 export function formatLines(lines: number): string {
-  return lines.toLocaleString()
+  return lines.toLocaleString(getIntlLocale())
 }
