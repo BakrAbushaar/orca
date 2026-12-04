@@ -16,6 +16,9 @@ vi.mock('../pane-layout/terminal-phone-display-mode', () => ({
 // Capture what the wrapper hands the sheet and the key row it embeds.
 vi.mock('./TerminalMoreKeysSheet', () => ({ TerminalMoreKeysSheet: 'Sheet' }))
 vi.mock('./MobileSessionAccessoryKeys', () => ({ MobileSessionAccessoryKeys: 'KeyRow' }))
+vi.mock('../../../platform/media-picking/media-picker', () => ({
+  useMediaPicker: () => ({ canTakePhoto: false })
+}))
 
 // The mocks render hosts by name, which the renderer's element type doesn't model.
 const isHost = (node: { type: unknown }, name: string): boolean => node.type === name
