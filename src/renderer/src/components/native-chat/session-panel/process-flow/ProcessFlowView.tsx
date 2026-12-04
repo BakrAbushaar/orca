@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Switch } from '@/components/ui/switch'
 import { useTranslate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import type { ProcessFlow, ProcessFlowReveal } from './process-flow-types'
 import { ProcessFlowDiagram } from './ProcessFlowDiagram'
 import { ScreenAgentToggle } from './ScreenAgentToggle'
+import { setProcessFlowEnabled } from './process-flow-enabled'
 
 const REPLAY_STEP_MS = 650
 const COLLAPSED_KEY = 'orca.processFlow.collapsed'
@@ -44,6 +46,51 @@ function useReplay(flow: ProcessFlow | undefined): {
     },
     replay: () => setAt(0)
   }
+}
+
+/** The header's right side: the Screen agent switch and the card's own on/off. */
+function ProcessFlowSwitches({ on }: { on: boolean }): React.JSX.Element {
+  const t = useTranslate()
+  return (
+    <div className="flex shrink-0 items-center gap-3">
+      <ScreenAgentToggle />
+      <label className="flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground">
+        {t('components.native-chat.sessionPanel.flow.chartSwitch', 'Chart')}
+        <Switch
+          size="compact"
+          checked={on}
+          aria-label={t(
+            'components.native-chat.sessionPanel.flow.chartSwitchLabel',
+            'Show the flow chart'
+          )}
+          data-process-flow-switch=""
+          onCheckedChange={setProcessFlowEnabled}
+        />
+      </label>
+    </div>
+  )
+}
+
+/** The Flows card switched off: heading and switches only. Nothing behind it polls or animates. */
+export function ProcessFlowOffCard(): React.JSX.Element {
+  const t = useTranslate()
+  return (
+    <div
+      data-process-flow=""
+      data-process-flow-off=""
+      className="rounded-lg border border-border bg-card"
+    >
+      <div className="flex items-center justify-between gap-2 px-3 py-2">
+        <p className="flex min-w-0 items-baseline gap-2 text-sm font-medium text-foreground">
+          {t('components.native-chat.sessionPanel.flow.heading', 'Flows')}
+          <span className="truncate text-xs font-normal text-muted-foreground">
+            {t('components.native-chat.sessionPanel.flow.off', 'Off')}
+          </span>
+        </p>
+        <ProcessFlowSwitches on={false} />
+      </div>
+    </div>
+  )
 }
 
 /** The Flows card: running flows as chips, the picked one drawn across its machines, and where it is now. */
@@ -103,7 +150,7 @@ export function ProcessFlowView({
             )}
           </span>
         </button>
-        <ScreenAgentToggle />
+        <ProcessFlowSwitches on />
       </div>
       {collapsed || !picked || !shown ? null : (
         <ProcessFlowBody

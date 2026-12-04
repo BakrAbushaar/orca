@@ -14,14 +14,9 @@ import { summarizeAgentFleet, type AgentFleetRow } from './session-panel-agent-f
 import type { LocalTeamSessionRow } from '../../../../../shared/local-team-usage/local-team-usage-types'
 import { localTeamRunning } from './session-panel-local-team'
 import { useLocalTeamSummary } from './use-local-team-summary'
-import { translateLocalExecutionHostLabel } from '@/runtime/hosts/display/execution-host-label'
-import { buildProcessFlows } from './process-flow/process-flow-model'
-import { processFlowAgents, processFlowTerminals } from './process-flow/process-flow-agents'
-import type { ProcessFlowReveal } from './process-flow/process-flow-types'
-import { useProcessMap } from './use-process-map'
-import { useSessionPanelFocus } from './use-session-panel-focus'
-import { useNativeChatToolCalls } from './native-chat-session-tool-calls'
-import { ProcessFlowView } from './process-flow/ProcessFlowView'
+import { ProcessFlowOffCard } from './process-flow/ProcessFlowView'
+import { useProcessFlowEnabled } from './process-flow/process-flow-enabled'
+import { NativeChatSessionProcessFlows } from './NativeChatSessionProcessFlows'
 
 const SHOWN_ROWS = 6
 // The hermes-team MCP server's tools; a chat calling one is waiting on a local bot.
@@ -162,56 +157,16 @@ export function NativeChatSessionAgentsSection(): React.JSX.Element {
     // oxlint-disable-next-line react-hooks/exhaustive-deps
     [revision, now]
   )
-  const processMap = useProcessMap()
-  const focus = useSessionPanelFocus()
-  const focusedChatPane = focus.entry?.paneKey ?? null
-  const focusedCalls = useNativeChatToolCalls(focus.entry?.source.sessionId ?? '')
-  const flows = useMemo(() => {
-    const state = useAppStore.getState()
-    return buildProcessFlows({
-      agents: processFlowAgents(
-        fleet.busy,
-        state,
-        focusedChatPane ? { paneKey: focusedChatPane, calls: focusedCalls } : null
-      ),
-      runs,
-      terminals: processMap ? processFlowTerminals(processMap.terminals, state) : [],
-      machines: processMap?.machines ?? [],
-      now,
-      labels: {
-        here: translateLocalExecutionHostLabel(),
-        cloud: t('components.native-chat.sessionPanel.flow.cloud', 'Cloud'),
-        models: t('components.native-chat.sessionPanel.flow.models', 'Local models')
-      },
-      t
-    })
-  }, [fleet, runs, processMap, focusedChatPane, focusedCalls, now, t])
-  // The focused chat's flow, else the focused terminal's: what the tab you are on is doing.
-  const focusFlowId = flows.find(
-    (flow) => flow.reveal && flow.reveal.paneKey === (focusedChatPane ?? focus.paneKey)
-  )?.id
-  const revealPane = ({ paneKey, worktreeId }: ProcessFlowReveal): void => {
-    const entry = fleet.busy.find((row) => row.paneKey === paneKey)?.entry
-    const parsed = parsePaneKey(paneKey)
-    const ownerWorktreeId = entry?.worktreeId ?? worktreeId
-    const tabId = entry?.tabId ?? parsed?.tabId
-    const worktree = ownerWorktreeId
-      ? findWorktreeById(useAppStore.getState(), ownerWorktreeId)
-      : null
-    if (ownerWorktreeId && tabId && worktree) {
-      revealDashboardAgent({
-        repoId: worktree.repoId,
-        worktreeId: ownerWorktreeId,
-        tabId,
-        leafId: parsed?.leafId ?? null
-      })
-    }
-  }
+  const flowsOn = useProcessFlowEnabled()
   const shownRuns = runs.slice(0, Math.max(0, SHOWN_ROWS - Math.min(fleet.busy.length, SHOWN_ROWS)))
   const hidden = fleet.busy.length + runs.length - SHOWN_ROWS
   return (
     <section data-native-chat-session-agents="" className="space-y-2 px-3 py-2.5">
-      <ProcessFlowView flows={flows} focusFlowId={focusFlowId ?? null} onReveal={revealPane} />
+      {flowsOn ? (
+        <NativeChatSessionProcessFlows fleet={fleet} runs={runs} now={now} />
+      ) : (
+        <ProcessFlowOffCard />
+      )}
       <h3 className="flex items-baseline justify-between gap-2 pt-1 text-sm">
         <span className="font-medium text-foreground">
           {t('components.native-chat.sessionPanel.agents', 'Agents')}
