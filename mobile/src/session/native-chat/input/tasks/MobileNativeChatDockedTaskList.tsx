@@ -24,7 +24,8 @@ const MAX_REMEMBERED = 64
 const openByConversation = new Map<string, boolean>()
 
 function useConversationOpen(conversationKey: string): [boolean, (open: boolean) => void] {
-  const [open, setOpen] = useState(() => openByConversation.get(conversationKey) ?? false)
+  // Open until folded, like the desktop's: the plan is what the person wants to see.
+  const [open, setOpen] = useState(() => openByConversation.get(conversationKey) ?? true)
   const remember = (next: boolean): void => {
     openByConversation.delete(conversationKey)
     openByConversation.set(conversationKey, next)
