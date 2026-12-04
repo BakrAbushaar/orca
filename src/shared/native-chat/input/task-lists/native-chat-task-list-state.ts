@@ -3,7 +3,7 @@ import type { NativeChatMessage, NativeChatToolCallBlock } from '../../native-ch
 import { pairToolBlocks } from '../../tools/native-chat-tool-pairs'
 import {
   foldTaskToolCalls,
-  isTaskToolName,
+  isTaskToolCall,
   parseChecklistPlan,
   type TaskToolCall
 } from './native-chat-task-list-sources'
@@ -21,7 +21,7 @@ function callSnapshot(call: NativeChatToolCallBlock): NativeChatTaskList | null 
   return callSnapshots.get(call) ?? null
 }
 
-/** A message's last whole-list snapshot (TodoWrite, update_plan, an ACP plan) and its task-tool edits. */
+/** A message's last whole-list snapshot (TodoWrite, update_plan, an ACP plan) and its task-tool edits (Claude's task tools, Hermes' todo). */
 function messageTasks(message: NativeChatMessage): MessageTasks {
   const cached = messageTaskCache.get(message)
   if (cached) {
@@ -34,7 +34,7 @@ function messageTasks(message: NativeChatMessage): MessageTasks {
       if (!call || call.state === 'failed' || result?.isError) {
         continue
       }
-      if (isTaskToolName(call.name)) {
+      if (isTaskToolCall(call.name, call.input)) {
         taskCalls.push({ name: call.name, input: call.input, output: result?.output })
         continue
       }
@@ -53,7 +53,8 @@ function messageTasks(message: NativeChatMessage): MessageTasks {
 
 /**
  * The plan docked above the composer: the latest accepted snapshot, gone once it is emptied. When
- * Claude's task tools edited the plan after that snapshot, their running fold is the plan instead.
+ * Claude's task tools or Hermes' todo edited the plan after that snapshot, their running fold is
+ * the plan instead.
  */
 export function nativeChatDockedTaskList(
   messages: readonly NativeChatMessage[]
