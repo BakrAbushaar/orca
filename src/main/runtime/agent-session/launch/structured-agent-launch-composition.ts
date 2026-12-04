@@ -236,7 +236,7 @@ async function composedPart<L>(
               )
             : linkedSkills
           // A read-only session only looks around, so it has no work to plan.
-          return readOnly ? own : withPlanningInstruction(own)
+          return readOnly ? own : withPlanningInstruction(own, definition.agent)
         })())
     })(),
     // A read-only session gets none: Look around keeps every tool off.
