@@ -139,7 +139,11 @@ export function NativeChatTurnActivityLine({
           </span>
         ) : null}
         {elapsed ? (
-          <span className="shrink-0 text-xs tabular-nums" aria-hidden="true">
+          <span
+            data-native-chat-turn-clock=""
+            className="shrink-0 text-xs tabular-nums"
+            aria-hidden="true"
+          >
             · {elapsed}
           </span>
         ) : null}
